@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immunoglobulin &amp; TCR V(D)J Gene Rearrangement Lab</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE STYLES (Academic Bio-Lab Aesthetic)
+       ========================================================================= */
+    :root {
+      --navy-900: #0f2942;
+      --navy-800: #163a5f;
+      --navy-700: #1e4d7b;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      /* Segment Color Coding */
+      --seg-v: #2563eb;
+      --seg-v-bg: #dbeafe;
+      --seg-d: #d97706;
+      --seg-d-bg: #fef3c7;
+      --seg-j: #059669;
+      --seg-j-bg: #d1fae5;
+      --seg-c: #7c3aed;
+      --seg-c-bg: #ede9fe;
+      --seg-l: #64748b;
+      --seg-l-bg: #f1f5f9;
+      --rss-12: #0d9488;
+      --rss-12-bg: #ccfbf1;
+      --rss-23: #e11d48;
+      --rss-23-bg: #ffe4e6;
+
+      /* Semantic Colors */
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --info-bg: #eff6ff;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER & NAVIGATION TABS
+       ========================================================================= */
+    header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 1.5rem 1.25rem 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .repertoire-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .repertoire-pill span {
+      color: #5eead4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95rem;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 0.8rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-top-left-radius: var(--radius-md);
+      border-top-right-radius: var(--radius-md);
+      white-space: nowrap;
+      transition: background var(--transition), color var(--transition);
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    .tab-btn.active {
+      background: var(--slate-50);
+      color: var(--navy-900);
+      border-bottom-color: var(--seg-v);
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & COMMON CARDS
+       ========================================================================= */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .card-subtitle {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-marrow { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-thymus { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+    .badge-info { background: var(--info-bg); color: var(--seg-v); border: 1px solid #bfdbfe; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.05rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-700); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--slate-100);
+      border-color: var(--slate-500);
+    }
+
+    .btn-accent {
+      background: var(--seg-v);
+      color: var(--white);
+    }
+    .btn-accent:hover:not(:disabled) { background: #1d4ed8; }
+
+    .btn-success {
+      background: var(--seg-j);
+      color: var(--white);
+    }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chain-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .chain-btn:hover { background: var(--slate-100); }
+    .chain-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    /* Legend Pills */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      margin-bottom: 1rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--slate-100);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* =========================================================================
+       TAB 1: V(D)J BUILDER
+       ========================================================================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: 2fr 1fr; }
+    }
+
+    .dna-track-container {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1rem;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .dna-backbone {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 64px;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .dna-backbone::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 4px;
+      background: var(--slate-300);
+      z-index: 0;
+      transform: translateY(-50%);
+    }
+
+    .dna-group {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      z-index: 1;
+      background: var(--slate-50);
+      padding: 0 0.25rem;
+    }
+
+    .dna-break {
+      z-index: 1;
+      background: var(--slate-50);
+      color: var(--slate-500);
+      font-weight: 700;
+      padding: 0 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .seg-box {
+      position: relative;
+      z-index: 2;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--white);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      user-select: none;
+      text-align: center;
+      min-width: 44px;
+    }
+
+    .seg-box:hover { transform: translateY(-2px); }
+    .seg-box.selected {
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.35);
+      transform: translateY(-3px) scale(1.05);
+      border-color: var(--navy-900);
+    }
+    .seg-box.static { cursor: default; }
+    .seg-box.static:hover { transform: none; }
+
+    .seg-v { background: var(--seg-v); }
+    .seg-d { background: var(--seg-d); }
+    .seg-j { background: var(--seg-j); }
+    .seg-c { background: var(--seg-c); }
+    .seg-l { background: var(--seg-l); font-size: 0.72rem; padding: 0.3rem 0.4rem; min-width: 26px; }
+
+    /* Stage Visualizer */
+    .stage-box {
+      background: var(--white);
+      border: 1px dashed var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .stage-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+    }
+
+    .excision-visual {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 1.25rem;
+      padding: 0.75rem 0;
+    }
+
+    .excised-circle {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 4px dashed var(--slate-500);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      background: var(--slate-50);
+      font-size: 0.76rem;
+      color: var(--slate-700);
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .math-box {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+
+    .math-box h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin-bottom: 0.4rem;
+    }
+
+    .math-equation {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #5eead4;
+    }
+
+    .math-note {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: var(--slate-100);
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       TAB 2: 12/23 RULE LAB
+       ========================================================================= */
+    .rss-anatomy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .rss-anatomy-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .rss-diagram-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .rss-bar {
+      display: flex;
+      align-items: stretch;
+      margin-top: 0.6rem;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .rss-heptamer {
+      background: #be123c;
+      color: var(--white);
+      padding: 0.5rem 0.45rem;
+      flex: 1.1;
+    }
+
+    .rss-spacer-23 {
+      background: var(--rss-23-bg);
+      color: #9f1239;
+      padding: 0.5rem 0.45rem;
+      flex: 1.8;
+      border-top: 2px solid var(--rss-23);
+      border-bottom: 2px solid var(--rss-23);
+    }
+
+    .rss-spacer-12 {
+      background: var(--rss-12-bg);
+      color: #115e59;
+      padding: 0.5rem 0.45rem;
+      flex: 1.2;
+      border-top: 2px solid var(--rss-12);
+      border-bottom: 2px solid var(--rss-12);
+    }
+
+    .rss-nonamer {
+      background: #1d4ed8;
+      color: var(--white);
+      padding: 0.5rem 0.45rem;
+      flex: 1.3;
+    }
+
+    .rss-sandbox-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 1.5rem 1rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    .rss-unit {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rss-unit:hover {
+      transform: translateY(-2px);
+      border-color: var(--slate-300);
+    }
+
+    .rss-unit.selected {
+      border-color: var(--navy-900);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    .tri-right-23, .tri-left-23, .tri-right-12, .tri-left-12 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--white);
+      width: 34px;
+      height: 34px;
+    }
+
+    .tri-right-23 {
+      background: var(--rss-23);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      padding-right: 8px;
+    }
+
+    .tri-left-23 {
+      background: var(--rss-23);
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      padding-left: 8px;
+    }
+
+    .tri-right-12 {
+      background: var(--rss-12);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      padding-right: 8px;
+    }
+
+    .tri-left-12 {
+      background: var(--rss-12);
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      padding-left: 8px;
+    }
+
+    .feedback-banner {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      border-left: 4px solid var(--slate-500);
+      background: var(--slate-100);
+    }
+
+    .feedback-banner.valid {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+      color: #065f46;
+    }
+
+    .feedback-banner.invalid {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+      color: #991b1b;
+    }
+
+    /* =========================================================================
+       TAB 3: ENZYME & JUNCTIONAL LAB
+       ========================================================================= */
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .pipe-btn {
+      padding: 0.6rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    .pipe-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .dual-track {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 720px) {
+      .dual-track { grid-template-columns: 1fr 1fr; }
+    }
+
+    .track-card {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+
+    .track-card.coding { border-top: 4px solid var(--seg-v); }
+    .track-card.signal { border-top: 4px solid var(--rss-12); }
+
+    .nt-sim-stage {
+      background: #0f172a;
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .nt-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin: 0.4rem 0;
+    }
+
+    .nt-base {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .nt-germ { background: #334155; color: #f8fafc; }
+    .nt-p { background: #0d9488; color: #ffffff; border: 1px solid #5eead4; }
+    .nt-n { background: #d97706; color: #ffffff; border: 1px solid #fde68a; }
+    .nt-trim { background: #475569; color: #94a3b8; text-decoration: line-through; opacity: 0.55; }
+    .nt-hairpin {
+      border: 2px solid #38bdf8;
+      border-left: none;
+      border-radius: 0 14px 14px 0;
+      padding: 2px 6px;
+      color: #38bdf8;
+      font-size: 0.75rem;
+    }
+    .nt-hairpin-left {
+      border: 2px solid #38bdf8;
+      border-right: none;
+      border-radius: 14px 0 0 14px;
+      padding: 2px 6px;
+      color: #38bdf8;
+      font-size: 0.75rem;
+    }
+
+    /* =========================================================================
+       TAB 4: CDRs, THEORIES & IG VS TCR
+       ========================================================================= */
+    .cdr-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 4px;
+      background: var(--slate-100);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .cdr-block {
+      flex: 1;
+      min-width: 70px;
+      padding: 0.85rem 0.4rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .cdr-fr {
+      background: #fef08a;
+      color: #713f12;
+    }
+
+    .cdr-hv {
+      background: #dc2626;
+      color: var(--white);
+    }
+
+    .cdr-block:hover { transform: translateY(-2px); }
+    .cdr-block.active {
+      border-color: var(--navy-900);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.25);
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 720px) {
+      .theory-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .theory-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      background: var(--slate-50);
+    }
+
+    /* =========================================================================
+       TAB 5: SELF-CHECK & ORDERING CHALLENGE
+       ========================================================================= */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .order-item.correct { background: var(--success-bg); border-color: var(--success); }
+    .order-item.wrong { background: var(--error-bg); border-color: var(--error); }
+
+    .order-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .order-controls {
+      display: flex;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .order-controls button {
+      padding: 0.3rem 0.55rem;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .order-controls button:hover:not(:disabled) {
+      background: var(--slate-200);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all var(--transition);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--slate-100);
+      border-color: var(--navy-700);
+    }
+
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #991b1b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       HEADER & TAB NAVIGATION
+       ======================================================================= -->
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>Immunoglobulin &amp; TCR V(D)J Gene Rearrangement Lab</h1>
+          <p>Interactive Study Tool &bull; Somatic Recombination, 12/23 Rule, Junctional Diversity &amp; CDRs</p>
+        </div>
+        <div class="repertoire-pill" title="Estimated immunoglobulin repertoire available to an individual">
+          Est. Ig Repertoire: <span>100,000,000,000 (10<sup>11</sup>)</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Study Lab Modules">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab1">1. V(D)J Builder</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab2">2. 12/23 Rule Lab</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab3">3. Enzyme &amp; Junctional Lab</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab4">4. CDRs, Theories &amp; Ig vs. TCR</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab5">5. Self-Check &amp; Ordering</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         TAB 1: V(D)J BUILDER (INTERACTIVE REARRANGEMENT SIMULATOR)
+         ===================================================================== -->
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Interactive V(D)J Rearrangement Simulator</h2>
+            <p class="card-subtitle">Select a receptor chain, pick 1 segment of each type on the germline DNA, and step through recombination, splicing, and translation.</p>
+          </div>
+          <div id="t1-location-badge"></div>
+        </div>
+
+        <!-- Chain Selector -->
+        <div class="btn-group" id="t1-chain-selector" style="margin-bottom: 1rem;">
+          <button class="chain-btn active" data-chain="igK">Ig &kappa; Light</button>
+          <button class="chain-btn" data-chain="igL">Ig &lambda; Light</button>
+          <button class="chain-btn" data-chain="igH">Ig Heavy (H)</button>
+          <button class="chain-btn" data-chain="tcrA">TCR &alpha;</button>
+          <button class="chain-btn" data-chain="tcrB">TCR &beta;</button>
+        </div>
+
+        <!-- Segment Legend -->
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--seg-l)"></span>L = Leader peptide (cleaved off mature protein)</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--seg-v)"></span>V = Variable</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--seg-d)"></span>D = Diversity (as short as 6 nt)</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--seg-j)"></span>J = Joining</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--seg-c)"></span>C = Constant</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left: Interactive Germline Track & Stepper -->
+          <div>
+            <p style="font-size:0.86rem; font-weight:600; color:var(--slate-700); margin-bottom:0.4rem;">
+              Germline DNA Locus &mdash; <span id="t1-pick-instruction">Click 1 V segment and 1 J segment:</span>
+            </p>
+            <div class="dna-track-container">
+              <div class="dna-backbone" id="t1-germline-track"></div>
+            </div>
+
+            <!-- Action Stepper -->
+            <div class="btn-group" style="margin-top: 1rem;" id="t1-step-buttons">
+              <button class="btn btn-primary" id="btn-step-dj" style="display:none;" disabled>Step 1: Join D&ndash;J</button>
+              <button class="btn btn-primary" id="btn-step-vdj" disabled>Step 1: Join V&ndash;J &amp; Excise Loop</button>
+              <button class="btn btn-accent" id="btn-step-rna" disabled>Transcribe &amp; Splice mRNA</button>
+              <button class="btn btn-success" id="btn-step-prot" disabled>Translate &amp; Cleave Leader</button>
+              <button class="btn btn-secondary" id="btn-step-reset">Reset Locus</button>
+            </div>
+
+            <!-- Dynamic Stage Output -->
+            <div class="stage-box" id="t1-stage-output">
+              <div class="stage-title">Current Stage: Germline Configuration</div>
+              <p style="font-size:0.88rem; color:var(--slate-600);">
+                The variable exon region does not exist in the germline; it is encoded by separate DNA segments. Select one segment of each type above to begin somatic recombination.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Locus Counts & Combinatorial Math -->
+          <div>
+            <div class="math-box" style="margin-bottom: 1rem;">
+              <h4>Combinatorial Diversity (This Locus)</h4>
+              <div class="math-equation" id="t1-math-eq">31–35 V &times; 5 J = 155–175</div>
+              <p class="math-note" id="t1-math-note">
+                During recombination in the bone marrow, a developing B cell selects 1 V and 1 J segment. Exact numbers differ from individual to individual.
+              </p>
+            </div>
+
+            <div class="card" style="padding: 1rem; margin-bottom: 0;">
+              <h4 style="font-size:0.9rem; color:var(--navy-900); margin-bottom:0.5rem;">Functional Gene Segments</h4>
+              <table class="data-table" id="t1-counts-table"></table>
+              <p style="font-size:0.78rem; color:var(--slate-500); margin-top:0.6rem;">
+                Note: Exact number of loci per segment differs from individual to individual, and different gene segments can also be oriented in opposite directions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: 12/23 RULE LAB (RSS PAIRING SANDBOX)
+         ===================================================================== -->
+    <section id="tab2" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recombination Signal Sequences (RSS) &amp; The 12/23 Rule</h2>
+            <p class="card-subtitle">DNA rearrangement must happen in the right order (VDJ, not DJV or VVD). Conserved RSS flanking sequences enforce the 12/23 rule.</p>
+          </div>
+          <span class="badge badge-info">12-bp Spacer &harr; 23-bp Spacer Only</span>
+        </div>
+
+        <!-- RSS Structure Diagrams -->
+        <div class="rss-anatomy-grid">
+          <div class="rss-diagram-card">
+            <strong style="font-size:0.88rem; color:var(--rss-23);">23-bp Spacer RSS (Coral Triangle)</strong>
+            <div class="rss-bar">
+              <div class="rss-heptamer">Heptamer (7 nt)<br>CACAGTG</div>
+              <div class="rss-spacer-23">23 non-conserved nt</div>
+              <div class="rss-nonamer">Nonamer (9 nt)<br>ACAAAAACC</div>
+            </div>
+          </div>
+          <div class="rss-diagram-card">
+            <strong style="font-size:0.88rem; color:var(--rss-12);">12-bp Spacer RSS (Teal Triangle)</strong>
+            <div class="rss-bar">
+              <div class="rss-nonamer">Nonamer (9 nt)<br>GGTTTTTGT</div>
+              <div class="rss-spacer-12">12 non-conserved nt</div>
+              <div class="rss-heptamer">Heptamer (7 nt)<br>CACTGTG</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Pairing Sandbox -->
+        <h3 style="font-size:1rem; color:var(--navy-900); margin-bottom:0.5rem;">Interactive 12/23 Pairing Tester</h3>
+        <p style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0.85rem;">
+          Choose a locus, then click any <strong>two gene segments</strong> below to test whether RAG-1:RAG-2 can join them under the 12/23 rule.
+        </p>
+
+        <div class="btn-group" id="t2-chain-selector" style="margin-bottom: 1rem;">
+          <button class="chain-btn active" data-chain="igH">Ig Heavy (H)</button>
+          <button class="chain-btn" data-chain="igK">Ig &kappa; Light</button>
+          <button class="chain-btn" data-chain="igL">Ig &lambda; Light</button>
+          <button class="chain-btn" data-chain="tcrA">TCR &alpha;</button>
+          <button class="chain-btn" data-chain="tcrB">TCR &beta;</button>
+        </div>
+
+        <div class="rss-sandbox-track" id="t2-sandbox-track"></div>
+
+        <div class="feedback-banner" id="t2-feedback">
+          Select two gene segments above to test their flanking RSS spacers.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: ENZYME & JUNCTIONAL DIVERSITY LAB
+         ===================================================================== -->
+    <section id="tab3" class="tab-panel">
+      <!-- Part A: 7-Step Enzymatic Pipeline -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">V(D)J Enzymatic Machinery: 7-Step Pipeline</h2>
+            <p class="card-subtitle">Click through each step to follow both the imprecise Coding Joint and the precise Signal Joint.</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="t3-prev-btn">&larr; Prev</button>
+            <button class="btn btn-primary" id="t3-next-btn">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="pipeline-steps" id="t3-pipeline-nav"></div>
+
+        <div class="dual-track" id="t3-dual-track"></div>
+      </div>
+
+      <!-- Part B: Interactive TdT & Junctional Diversity Simulator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Simulate P- &amp; N-Nucleotides (Junctional Diversity)</h2>
+            <p class="card-subtitle">Watch how Artemis:DNA-PK, TdT, exonuclease, and DNA ligase IV:XRCC4 create a unique CDR3 coding joint every time.</p>
+          </div>
+          <button class="btn btn-secondary" id="nt-reset-btn">Run Again (New Random Joint)</button>
+        </div>
+
+        <div class="btn-group" style="margin-bottom: 0.75rem;">
+          <button class="btn btn-primary" id="nt-step1-btn">1. Open Hairpins (Artemis:DNA-PK)</button>
+          <button class="btn btn-accent" id="nt-step2-btn" disabled>2. Add N-Nucleotides (TdT: 2–5 bases)</button>
+          <button class="btn btn-success" id="nt-step3-btn" disabled>3. Pair, Trim (Exonuclease) &amp; Ligate</button>
+        </div>
+
+        <div class="legend" style="margin-bottom:0.5rem;">
+          <span class="legend-item"><span class="swatch" style="background:#334155"></span>Germline D / J Coding Ends</span>
+          <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>P-nucleotides (Palindromic)</span>
+          <span class="legend-item"><span class="swatch" style="background:#d97706"></span>N-nucleotides (Random by TdT)</span>
+        </div>
+
+        <div class="nt-sim-stage" id="nt-sim-stage"></div>
+        <p id="nt-sim-caption" style="font-size:0.88rem; color:var(--slate-700);"></p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: CDRs, THEORIES & IG VS TCR
+         ===================================================================== -->
+    <section id="tab4" class="tab-panel">
+      <!-- Interactive Variable Region / CDR Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Variable Region &amp; CDR Explorer</h2>
+            <p class="card-subtitle">Toggle between Immunoglobulin (Ig) and T-Cell Receptor (TCR), then click any Framework (FR) or Hypervariable (CDR) region.</p>
+          </div>
+          <div class="btn-group" id="t4-receptor-toggle">
+            <button class="chain-btn active" data-rec="ig">Antibody (Ig)</button>
+            <button class="chain-btn" data-rec="tcr">T-Cell Receptor (TCR)</button>
+          </div>
+        </div>
+
+        <div class="cdr-diagram" id="t4-cdr-diagram">
+          <div class="cdr-block cdr-fr" data-region="fr1">FR1</div>
+          <div class="cdr-block cdr-hv active" data-region="cdr1">HV1<br>(CDR1)</div>
+          <div class="cdr-block cdr-fr" data-region="fr2">FR2</div>
+          <div class="cdr-block cdr-hv" data-region="cdr2">HV2<br>(CDR2)</div>
+          <div class="cdr-block cdr-fr" data-region="fr3">FR3</div>
+          <div class="cdr-block cdr-hv" data-region="cdr3">HV3<br>(CDR3)</div>
+          <div class="cdr-block cdr-fr" data-region="fr4">FR4</div>
+        </div>
+
+        <div class="feedback-banner" id="t4-cdr-info" style="margin-top:0;"></div>
+      </div>
+
+      <!-- Theories Comparison -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">How Do We Generate 100,000,000,000 Antibodies?</h2>
+            <p class="card-subtitle">Virtually any substance can be the target of an antibody response.</p>
+          </div>
+        </div>
+
+        <div class="theory-grid">
+          <div class="theory-card">
+            <h3 style="font-size:1rem; color:var(--navy-900); margin-bottom:0.4rem;">Germline Theory</h3>
+            <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--slate-700);">
+              <li>Proposes there is a different gene for each different Ig chain.</li>
+              <li>Antibody repertoire is largely inherited.</li>
+            </ul>
+          </div>
+          <div class="theory-card" style="border-left:4px solid var(--seg-v);">
+            <h3 style="font-size:1rem; color:var(--navy-900); margin-bottom:0.4rem;">Somatic Diversification Theory</h3>
+            <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--slate-700);">
+              <li>Ig repertoire is generated from a limited number of V regions.</li>
+              <li>V regions undergo alteration within B cells during an individual's lifetime.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feedback-banner valid" style="margin-top:1rem;">
+          <strong>Actual Mechanism:</strong> A small group of inherited genes accounts for the variety of Ig. Genes rearrange during B cell formation in the bone marrow, and diversity is further enhanced by <strong>somatic hypermutation</strong> in mature activated B cells.
+        </div>
+      </div>
+
+      <!-- Ig vs TCR Comparison Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Immunoglobulin (Ig) vs. T-Cell Receptor (TCR)</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Immunoglobulin (Ig)</th>
+                <th>T-Cell Receptor (TCR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Site of Rearrangement</strong></td>
+                <td>Bone marrow (developing B cells)</td>
+                <td>Thymus (developing T cells)</td>
+              </tr>
+              <tr>
+                <td><strong>Chains</strong></td>
+                <td>Light (&kappa; or &lambda;) and Heavy (H)</td>
+                <td>&alpha; and &beta; chains (most T cells), joined by a disulfide bond</td>
+              </tr>
+              <tr>
+                <td><strong>VJ Recombination</strong></td>
+                <td>Light chains (&kappa; and &lambda;) &mdash; 1 joining event</td>
+                <td>TCR &alpha;-chain (V&alpha; &times; 70–80, J&alpha; &times; 61, C&alpha;)</td>
+              </tr>
+              <tr>
+                <td><strong>VDJ Recombination</strong></td>
+                <td>Heavy chain (H) &mdash; 2 joining events (D–J then V–DJ)</td>
+                <td>TCR &beta;-chain (V&beta; &times; 52, D&beta;1/2, J&beta;1 &times; 6 / J&beta;2 &times; 7, C&beta;1/2)</td>
+              </tr>
+              <tr>
+                <td><strong>Recombination Machinery</strong></td>
+                <td>RAG-1:RAG-2, Ku70:Ku80, Artemis:DNA-PK, TdT, DNA ligase IV:XRCC4</td>
+                <td>Exact same protein machinery and 12/23 rule as Ig</td>
+              </tr>
+              <tr>
+                <td><strong>Antigen Recognition</strong></td>
+                <td>CDRs give affinity against its ligand (virtually any substance)</td>
+                <td>Recognizes peptides on MHC molecules (CDR1 &amp; CDR2 recognize MHC; CDR3 recognizes peptide)</td>
+              </tr>
+              <tr>
+                <td><strong>Structural Regions</strong></td>
+                <td>Variable (V<sub>L</sub>, V<sub>H</sub>) and Constant (C<sub>L</sub>, C<sub>H</sub>1–3); Leader peptide cleaved off</td>
+                <td>Variable (V), Constant (C), carbohydrate, stalk segment, transmembrane region, cytoplasmic tail</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: SELF-CHECK & ORDERING CHALLENGE
+         ===================================================================== -->
+    <section id="tab5" class="tab-panel">
+      <!-- Part A: Step Ordering Challenge -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Part A: V(D)J Enzyme Step-Ordering Challenge</h2>
+            <p class="card-subtitle">Use the up/down arrows to arrange the 7 molecular steps of V(D)J recombination in the correct chronological order.</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="order-check-btn">Check Order</button>
+            <button class="btn btn-secondary" id="order-shuffle-btn">Shuffle</button>
+          </div>
+        </div>
+
+        <div class="order-list" id="t5-order-list"></div>
+        <div class="feedback-banner" id="t5-order-feedback" style="display:none;"></div>
+      </div>
+
+      <!-- Part B: 10-Question Mastery Quiz -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Part B: 10-Question Mastery Quiz</h2>
+            <p class="card-subtitle">Test your understanding of all lecture concepts with instant explanations.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="badge badge-info" id="quiz-score-badge">Score: 0 / 10</span>
+            <button class="btn btn-secondary" id="quiz-retry-btn">Restart Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Immunoglobulin &amp; TCR V(D)J Gene Rearrangement Lab &bull; Self-contained study tool for undergraduate immunology.
+  </footer>
+
+  <!-- =======================================================================
+       VANILLA JAVASCRIPT APPLICATION LOGIC
+       ======================================================================= -->
+  <script>
+    "use strict";
+
+    /* -----------------------------------------------------------------------
+       TAB NAVIGATION
+       ----------------------------------------------------------------------- */
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    /* -----------------------------------------------------------------------
+       TAB 1: V(D)J BUILDER DATA & LOGIC
+       ----------------------------------------------------------------------- */
+    const LOCI = {
+      igK: {
+        name: "Ig κ Light Chain",
+        location: "Bone Marrow (B cell)",
+        locClass: "badge-marrow",
+        hasD: false,
+        vList: ["Vκ1", "Vκ2", "Vκ3", "Vκ38"],
+        dList: [],
+        jList: ["Jκ1", "Jκ2", "Jκ3", "Jκ4", "Jκ5"],
+        cLabel: "Cκ",
+        polypeptide: ["V<sub>L</sub>", "C<sub>L</sub>"],
+        mathEq: "31–35 V × 5 J = 155–175",
+        mathNote: "Light chain requires 1 joining event (V–J). Germline diagram shows ~38 Vκ, Jκ 1–5, and 1 Cκ.",
+        counts: [
+          ["Variable (V)", "31–35 (diagram: ~38)"],
+          ["Diversity (D)", "0"],
+          ["Joining (J)", "5"],
+          ["Constant (C)", "1"]
+        ]
+      },
+      igL: {
+        name: "Ig λ Light Chain",
+        location: "Bone Marrow (B cell)",
+        locClass: "badge-marrow",
+        hasD: false,
+        vList: ["Vλ1", "Vλ2", "Vλ30"],
+        dList: [],
+        jList: ["Jλ1", "Jλ2", "Jλ4"],
+        cLabel: "Cλ",
+        polypeptide: ["V<sub>L</sub>", "C<sub>L</sub>"],
+        mathEq: "29–32 V × 4–5 J = 116–160",
+        mathNote: "Light chain requires 1 joining event (V–J). Germline diagram shows ~30 Vλ and alternating Jλ–Cλ pairs.",
+        counts: [
+          ["Variable (V)", "29–32 (diagram: ~30)"],
+          ["Diversity (D)", "0"],
+          ["Joining (J)", "4–5"],
+          ["Constant (C)", "4–5"]
+        ]
+      },
+      igH: {
+        name: "Ig Heavy Chain (H)",
+        location: "Bone Marrow (B cell)",
+        locClass: "badge-marrow",
+        hasD: true,
+        vList: ["VH1", "VH2", "VH3", "VH40"],
+        dList: ["DH1", "DH8", "DH15", "DH23"],
+        jList: ["JH1", "JH2", "JH4", "JH6"],
+        cLabel: "Cμ (C)",
+        polypeptide: ["V<sub>H</sub>", "C<sub>H</sub>1", "C<sub>H</sub>2", "C<sub>H</sub>3"],
+        mathEq: "38–46 V × 23 D × 6 J = 5,244–6,348",
+        mathNote: "Heavy chain requires 2 joining events: D–J joins first, then V–DJ. Germline diagram shows ~40 VH, DH 1–23, JH 1–6.",
+        counts: [
+          ["Variable (V)", "38–46 (diagram: ~40)"],
+          ["Diversity (D)", "23"],
+          ["Joining (J)", "6"],
+          ["Constant (C)", "9"]
+        ]
+      },
+      tcrA: {
+        name: "TCR α-Chain",
+        location: "Thymus (T cell)",
+        locClass: "badge-thymus",
+        hasD: false,
+        vList: ["Vα1", "Vα2", "Vα3", "Vα75"],
+        dList: [],
+        jList: ["Jα1", "Jα20", "Jα45", "Jα61"],
+        cLabel: "Cα",
+        polypeptide: ["V<sub>α</sub>", "C<sub>α</sub>"],
+        mathEq: "70–80 V × 61 J = 4,270–4,880",
+        mathNote: "TCR α-chain undergoes VJ recombination (1 joining event) in the thymus using the same machinery as Ig.",
+        counts: [
+          ["Variable (Vα)", "70–80"],
+          ["Diversity (D)", "0"],
+          ["Joining (Jα)", "61"],
+          ["Constant (Cα)", "1"]
+        ]
+      },
+      tcrB: {
+        name: "TCR β-Chain",
+        location: "Thymus (T cell)",
+        locClass: "badge-thymus",
+        hasD: true,
+        vList: ["Vβ1", "Vβ2", "Vβ3", "Vβ52"],
+        dList: ["Dβ1", "Dβ2"],
+        jList: ["Jβ1.1", "Jβ1.6", "Jβ2.1", "Jβ2.7"],
+        cLabel: "Cβ1 / Cβ2",
+        polypeptide: ["V<sub>β</sub>", "C<sub>β</sub>"],
+        mathEq: "52 V × 2 D × 13 J = 1,352",
+        mathNote: "TCR β-chain undergoes VDJ recombination (2 joining events: D–J then V–DJ). Contains Dβ1, Jβ1×6, Cβ1 and Dβ2, Jβ2×7, Cβ2.",
+        counts: [
+          ["Variable (Vβ)", "52"],
+          ["Diversity (Dβ)", "2 (Dβ1, Dβ2)"],
+          ["Joining (Jβ)", "13 (Jβ1 × 6, Jβ2 × 7)"],
+          ["Constant (Cβ)", "2 (Cβ1, Cβ2)"]
+        ]
+      }
+    };
+
+    let t1State = {
+      chain: "igK",
+      selV: null,
+      selD: null,
+      selJ: null,
+      stage: 0 // 0=germline, 1=DJ joined, 2=V(D)J joined, 3=mRNA spliced, 4=Polypeptide
+    };
+
+    function renderTab1() {
+      const locus = LOCI[t1State.chain];
+
+      // Location badge
+      document.getElementById("t1-location-badge").innerHTML =
+        `<span class="badge ${locus.locClass}">${locus.location}</span>`;
+
+      // Instruction text
+      document.getElementById("t1-pick-instruction").textContent = locus.hasD
+        ? "Click 1 V segment, 1 D segment, and 1 J segment:"
+        : "Click 1 V segment and 1 J segment:";
+
+      // Math & Counts table
+      document.getElementById("t1-math-eq").textContent = locus.mathEq;
+      document.getElementById("t1-math-note").textContent = locus.mathNote;
+      document.getElementById("t1-counts-table").innerHTML =
+        `<thead><tr><th>Segment</th><th>Count</th></tr></thead><tbody>` +
+        locus.counts.map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td></tr>`).join("") +
+        `</tbody>`;
+
+      // Build germline track
+      const track = document.getElementById("t1-germline-track");
+      track.innerHTML = "";
+
+      // V group
+      const vGroup = document.createElement("div");
+      vGroup.className = "dna-group";
+      locus.vList.forEach(v => {
+        const lBox = document.createElement("div");
+        lBox.className = "seg-box seg-l static";
+        lBox.textContent = "L";
+        vGroup.appendChild(lBox);
+
+        const vBox = document.createElement("div");
+        vBox.className = `seg-box seg-v ${t1State.selV === v ? "selected" : ""}`;
+        vBox.textContent = v;
+        vBox.addEventListener("click", () => {
+          if (t1State.stage > 0) return;
+          t1State.selV = v;
+          renderTab1();
+        });
+        vGroup.appendChild(vBox);
+      });
+      track.appendChild(vGroup);
+      track.appendChild(makeBreak());
+
+      // D group (if applicable)
+      if (locus.hasD) {
+        const dGroup = document.createElement("div");
+        dGroup.className = "dna-group";
+        locus.dList.forEach(d => {
+          const dBox = document.createElement("div");
+          dBox.className = `seg-box seg-d ${t1State.selD === d ? "selected" : ""}`;
+          dBox.textContent = d;
+          dBox.addEventListener("click", () => {
+            if (t1State.stage > 0) return;
+            t1State.selD = d;
+            renderTab1();
+          });
+          dGroup.appendChild(dBox);
+        });
+        track.appendChild(dGroup);
+        track.appendChild(makeBreak());
+      }
+
+      // J group
+      const jGroup = document.createElement("div");
+      jGroup.className = "dna-group";
+      locus.jList.forEach(j => {
+        const jBox = document.createElement("div");
+        jBox.className = `seg-box seg-j ${t1State.selJ === j ? "selected" : ""}`;
+        jBox.textContent = j;
+        jBox.addEventListener("click", () => {
+          if (t1State.stage > 0) return;
+          t1State.selJ = j;
+          renderTab1();
+        });
+        jGroup.appendChild(jBox);
+      });
+      track.appendChild(jGroup);
+      track.appendChild(makeBreak());
+
+      // C segment
+      const cGroup = document.createElement("div");
+      cGroup.className = "dna-group";
+      const cBox = document.createElement("div");
+      cBox.className = "seg-box seg-c static";
+      cBox.textContent = locus.cLabel;
+      cGroup.appendChild(cBox);
+      track.appendChild(cGroup);
+
+      updateTab1ButtonsAndStage();
+    }
+
+    function makeBreak() {
+      const span = document.createElement("span");
+      span.className = "dna-break";
+      span.textContent = "//";
+      return span;
+    }
+
+    function updateTab1ButtonsAndStage() {
+      const locus = LOCI[t1State.chain];
+      const btnDJ = document.getElementById("btn-step-dj");
+      const btnVDJ = document.getElementById("btn-step-vdj");
+      const btnRNA = document.getElementById("btn-step-rna");
+      const btnProt = document.getElementById("btn-step-prot");
+      const out = document.getElementById("t1-stage-output");
+
+      const ready = locus.hasD
+        ? (t1State.selV && t1State.selD && t1State.selJ)
+        : (t1State.selV && t1State.selJ);
+
+      if (locus.hasD) {
+        btnDJ.style.display = "inline-flex";
+        btnDJ.disabled = !(ready && t1State.stage === 0);
+        btnVDJ.textContent = "Step 2: Join V–DJ & Excise Loop";
+        btnVDJ.disabled = !(t1State.stage === 1);
+      } else {
+        btnDJ.style.display = "none";
+        btnVDJ.textContent = "Step 1: Join V–J & Excise Loop";
+        btnVDJ.disabled = !(ready && t1State.stage === 0);
+      }
+
+      btnRNA.disabled = !(t1State.stage === 2);
+      btnProt.disabled = !(t1State.stage === 3);
+
+      // Render stage visualization
+      if (t1State.stage === 0) {
+        out.innerHTML = `
+          <div class="stage-title">Current Stage: Germline DNA</div>
+          <p style="font-size:0.88rem; color:var(--slate-600);">
+            ${ready
+              ? `Selected <strong>${t1State.selV}</strong>${locus.hasD ? ` + <strong>${t1State.selD}</strong>` : ""} + <strong>${t1State.selJ}</strong>. Click the next step button to begin somatic recombination.`
+              : `Select 1 segment of each type above to assemble a variable exon region.`}
+          </p>`;
+      } else if (t1State.stage === 1) {
+        out.innerHTML = `
+          <div class="stage-title">DNA Stage 1: D–J Rearranged DNA Joined</div>
+          <div class="excision-visual">
+            <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+              <span class="seg-box seg-l static">L</span>
+              <span class="seg-box seg-v static">${t1State.selV}</span>
+              <span class="dna-break">//</span>
+              <span class="seg-box seg-d static">${t1State.selD}</span>
+              <span class="seg-box seg-j static">${t1State.selJ}</span>
+              <span class="dna-break">//</span>
+              <span class="seg-box seg-c static">${locus.cLabel}</span>
+            </div>
+            <div class="excised-circle">
+              <strong>Excised DNA Loop</strong>
+              <span>Intervening DNA between ${t1State.selD} &amp; ${t1State.selJ} + Signal Joint</span>
+            </div>
+          </div>
+          <p style="font-size:0.85rem; color:var(--slate-600);">
+            In heavy and TCR &beta; chains, D–J somatic recombination occurs first. Next, join ${t1State.selV} to ${t1State.selD}–${t1State.selJ}.
+          </p>`;
+      } else if (t1State.stage === 2) {
+        out.innerHTML = `
+          <div class="stage-title">DNA Stage ${locus.hasD ? "2" : "1"}: ${locus.hasD ? "V–DJ" : "V–J"} Coding Joint &amp; Excised Loop</div>
+          <div class="excision-visual">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--slate-500); margin-bottom:0.35rem;">CHROMOSOMAL DNA (CODING JOINT) &rarr; Direction of Transcription</div>
+              <div style="display:flex; align-items:center; gap:3px; flex-wrap:wrap;">
+                <span class="seg-box seg-l static">L</span>
+                <span class="seg-box seg-v static">${t1State.selV}</span>
+                ${locus.hasD ? `<span class="seg-box seg-d static">${t1State.selD}</span>` : ""}
+                <span class="seg-box seg-j static">${t1State.selJ}</span>
+                <span class="dna-break">//</span>
+                <span class="seg-box seg-c static">${locus.cLabel}</span>
+              </div>
+            </div>
+            <div class="excised-circle">
+              <strong>Deleted Circle</strong>
+              <span>Extrachromosomal DNA with Signal Joint (both RSSs excised)</span>
+            </div>
+          </div>
+          <p style="font-size:0.85rem; color:var(--slate-600);">
+            Alignment of the 12RSS and 23RSS looped out the intervening DNA. After recombination, the loop is excised as extrachromosomal DNA, leaving the coding joint on the chromosome.
+          </p>`;
+      } else if (t1State.stage === 3) {
+        out.innerHTML = `
+          <div class="stage-title">RNA Stage: Transcription &amp; Splicing &rarr; Mature mRNA</div>
+          <div style="display:flex; align-items:center; gap:3px; flex-wrap:wrap; margin:0.75rem 0;">
+            <span class="seg-box seg-l static">L</span>
+            <span class="seg-box seg-v static">${t1State.selV}</span>
+            ${locus.hasD ? `<span class="seg-box seg-d static">${t1State.selD}</span>` : ""}
+            <span class="seg-box seg-j static">${t1State.selJ}</span>
+            <span class="seg-box seg-c static">${locus.cLabel}</span>
+            <span style="font-family:monospace; font-weight:700; color:var(--navy-900); margin-left:4px;">&mdash;AAA (poly-A tail)</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--slate-600);">
+            Rearranged DNA is transcribed into Primary Transcript RNA, then introns between L, V(D)J, and C are removed by <strong>splicing</strong> to produce mature mRNA.
+          </p>`;
+      } else if (t1State.stage === 4) {
+        out.innerHTML = `
+          <div class="stage-title">Protein Stage: Translation &amp; Leader Peptide Cleavage</div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0.75rem 0;">
+            <span style="font-size:0.8rem; color:var(--slate-500); text-decoration:line-through; padding:0.35rem 0.5rem; border:1px dashed var(--slate-300); border-radius:4px;">L (cleaved off)</span>
+            <span style="font-weight:700; color:var(--slate-500);">&rarr;</span>
+            ${locus.polypeptide.map((dom, i) =>
+              `<span class="seg-box ${i === 0 ? "seg-v" : "seg-c"} static" style="padding:0.55rem 1rem;">${dom}</span>`
+            ).join("")}
+          </div>
+          <p style="font-size:0.85rem; color:var(--slate-600);">
+            mRNA is translated into the mature <strong>${locus.name}</strong> polypeptide chain. The Leader peptide (L) is cleaved off the mature protein.
+          </p>`;
+      }
+    }
+
+    // Tab 1 Event Listeners
+    document.querySelectorAll("#t1-chain-selector .chain-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#t1-chain-selector .chain-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        t1State = { chain: btn.dataset.chain, selV: null, selD: null, selJ: null, stage: 0 };
+        renderTab1();
+      });
+    });
+
+    document.getElementById("btn-step-dj").addEventListener("click", () => { t1State.stage = 1; updateTab1ButtonsAndStage(); });
+    document.getElementById("btn-step-vdj").addEventListener("click", () => { t1State.stage = 2; updateTab1ButtonsAndStage(); });
+    document.getElementById("btn-step-rna").addEventListener("click", () => { t1State.stage = 3; updateTab1ButtonsAndStage(); });
+    document.getElementById("btn-step-prot").addEventListener("click", () => { t1State.stage = 4; updateTab1ButtonsAndStage(); });
+    document.getElementById("btn-step-reset").addEventListener("click", () => {
+      t1State.selV = null; t1State.selD = null; t1State.selJ = null; t1State.stage = 0;
+      renderTab1();
+    });
+
+    /* -----------------------------------------------------------------------
+       TAB 2: 12/23 RULE LAB
+       ----------------------------------------------------------------------- */
+    const RSS_LAYOUTS = {
+      igH: [
+        { id: "VH", label: "VH", cls: "seg-v", left: null, right: 23 },
+        { id: "DH1", label: "DH1", cls: "seg-d", left: 12, right: 12 },
+        { id: "DH2", label: "DH2", cls: "seg-d", left: 12, right: 12 },
+        { id: "JH", label: "JH", cls: "seg-j", left: 23, right: null }
+      ],
+      igK: [
+        { id: "Vk1", label: "Vκ1", cls: "seg-v", left: null, right: 12 },
+        { id: "Vk2", label: "Vκ2", cls: "seg-v", left: null, right: 12 },
+        { id: "Jk", label: "Jκ", cls: "seg-j", left: 23, right: null }
+      ],
+      igL: [
+        { id: "Vl1", label: "Vλ1", cls: "seg-v", left: null, right: 23 },
+        { id: "Vl2", label: "Vλ2", cls: "seg-v", left: null, right: 23 },
+        { id: "Jl", label: "Jλ", cls: "seg-j", left: 12, right: null }
+      ],
+      tcrA: [
+        { id: "Va1", label: "Vα1", cls: "seg-v", left: null, right: 23 },
+        { id: "Va2", label: "Vα2", cls: "seg-v", left: null, right: 23 },
+        { id: "Ja", label: "Jα", cls: "seg-j", left: 12, right: null }
+      ],
+      tcrB: [
+        { id: "Vb", label: "Vβ", cls: "seg-v", left: null, right: 23 },
+        { id: "Db", label: "Dβ", cls: "seg-d", left: 12, right: 23 },
+        { id: "Jb", label: "Jβ", cls: "seg-j", left: 12, right: null }
+      ]
+    };
+
+    let t2Chain = "igH";
+    let t2Selected = [];
+
+    function renderTab2() {
+      const container = document.getElementById("t2-sandbox-track");
+      container.innerHTML = "";
+      const items = RSS_LAYOUTS[t2Chain];
+
+      items.forEach((item, idx) => {
+        const unit = document.createElement("div");
+        unit.className = `rss-unit ${t2Selected.includes(idx) ? "selected" : ""}`;
+        let html = "";
+        if (item.left) {
+          html += `<span class="tri-left-${item.left}">${item.left}</span>`;
+        }
+        html += `<span class="seg-box ${item.cls} static" style="margin:0 2px;">${item.label}</span>`;
+        if (item.right) {
+          html += `<span class="tri-right-${item.right}">${item.right}</span>`;
+        }
+        unit.innerHTML = html;
+
+        unit.addEventListener("click", () => {
+          if (t2Selected.includes(idx)) {
+            t2Selected = t2Selected.filter(i => i !== idx);
+          } else {
+            if (t2Selected.length === 2) t2Selected.shift();
+            t2Selected.push(idx);
+          }
+          renderTab2();
+        });
+        container.appendChild(unit);
+      });
+
+      evaluate1223();
+    }
+
+    function evaluate1223() {
+      const fb = document.getElementById("t2-feedback");
+      if (t2Selected.length < 2) {
+        fb.className = "feedback-banner";
+        fb.innerHTML = "Select <strong>two gene segments</strong> above to test whether RAG-1:RAG-2 can join them.";
+        return;
+      }
+
+      const items = RSS_LAYOUTS[t2Chain];
+      const [i1, i2] = [...t2Selected].sort((a, b) => a - b);
+      const upstream = items[i1];
+      const downstream = items[i2];
+
+      const upRSS = upstream.right;
+      const downRSS = downstream.left;
+
+      if (!upRSS || !downRSS) {
+        fb.className = "feedback-banner invalid";
+        fb.innerHTML = `<strong>Cannot Join (${upstream.label} + ${downstream.label}):</strong> One of these segments lacks a facing RSS between them (e.g., two V segments cannot join directly to each other).`;
+        return;
+      }
+
+      if ((upRSS === 12 && downRSS === 23) || (upRSS === 23 && downRSS === 12)) {
+        fb.className = "feedback-banner valid";
+        fb.innerHTML = `<strong>Valid Pairing! (${upstream.label} [${upRSS}-bp] + [${downRSS}-bp] ${downstream.label}):</strong> Satisfies the <strong>12/23 rule</strong>! RAG-1:RAG-2 can synapse these two RSSs and join these segments.`;
+      } else {
+        fb.className = "feedback-banner invalid";
+        fb.innerHTML = `<strong>12/23 Rule Violated! (${upstream.label} [${upRSS}-bp] + [${downRSS}-bp] ${downstream.label}):</strong> Both facing RSSs have a <strong>${upRSS}-bp spacer</strong>. A gene flanked with a 12-bp spacer can ONLY join one flanked with a 23-bp spacer. This prevents improper joining (such as direct V<sub>H</sub>–J<sub>H</sub> or D<sub>H</sub>–D<sub>H</sub>).`;
+      }
+    }
+
+    document.querySelectorAll("#t2-chain-selector .chain-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#t2-chain-selector .chain-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        t2Chain = btn.dataset.chain;
+        t2Selected = [];
+        renderTab2();
+      });
+    });
+
+    /* -----------------------------------------------------------------------
+       TAB 3: ENZYME PIPELINE & TdT SIMULATOR
+       ----------------------------------------------------------------------- */
+    const PIPELINE_STEPS = [
+      {
+        short: "1. RAG Binding",
+        title: "Step 1: RAG-1:RAG-2 Binds & Synapses RSSs",
+        coding: "RAG-1:RAG-2 complex recognizes the conserved 12-bp and 23-bp RSSs flanking the gene segments and brings them together (synapsis).",
+        signal: "The 12RSS and 23RSS are aligned side-by-side, looping out the intervening germline DNA."
+      },
+      {
+        short: "2. RAG Cleavage",
+        title: "Step 2: Cleavage of RSSs by RAG-1:RAG-2",
+        coding: "RAG-1:RAG-2 cleaves the DNA, generating <strong>covalently closed DNA hairpin ends</strong> at the coding ends.",
+        signal: "Cleavage produces <strong>5'-phosphorylated blunt ends</strong> at the signal ends."
+      },
+      {
+        short: "3. Ku70:Ku80",
+        title: "Step 3: Ku70:Ku80 Binds DNA Ends",
+        coding: "The Ku70:Ku80 protein complex binds and protects the covalently closed hairpin coding ends.",
+        signal: "Ku70:Ku80 also binds the 5'-phosphorylated blunt signal ends."
+      },
+      {
+        short: "4. Artemis:DNA-PK",
+        title: "Step 4: Artemis:DNA-PK Opens Hairpins",
+        coding: "<strong>Artemis:DNA-PK</strong> complex opens the DNA hairpins asymmetrically, 'rolling out' palindromic <strong>P-nucleotides</strong>.",
+        signal: "Signal ends remain blunt (no hairpin opening or P-nucleotides occur on signal ends)."
+      },
+      {
+        short: "5. TdT Additions",
+        title: "Step 5: TdT Processes Coding Ends",
+        coding: "<strong>Terminal deoxynucleotidyl transferase (TdT)</strong> adds random <strong>N-nucleotides</strong> to the single-stranded DNA ends (on average 2–5 nucleotides on each end).",
+        signal: "TdT does not modify the blunt signal ends."
+      },
+      {
+        short: "6. Pair & Trim",
+        title: "Step 6: Strand Pairing, Exonuclease & DNA Synthesis",
+        coding: "The two single strands pair; unpaired (non-matching) nucleotides are removed by an <strong>exonuclease</strong>, and gaps are filled by DNA synthesis.",
+        signal: "Blunt signal ends are held directly together without nucleotide loss or addition."
+      },
+      {
+        short: "7. DNA Ligase IV",
+        title: "Step 7: DNA Ligase IV:XRCC4 Ligates Ends",
+        coding: "<strong>DNA ligase IV:XRCC4</strong> ligates the coding ends together, forming an <strong>imprecise coding joint</strong> (huge CDR3 diversity!).",
+        signal: "<strong>DNA ligase IV:XRCC4</strong> ligates the signal ends together, forming a <strong>precise signal joint</strong> on the excised extrachromosomal DNA."
+      }
+    ];
+
+    let t3Step = 0;
+
+    function renderTab3Pipeline() {
+      const nav = document.getElementById("t3-pipeline-nav");
+      nav.innerHTML = PIPELINE_STEPS.map((s, i) =>
+        `<button class="pipe-btn ${i === t3Step ? "active" : ""}" data-idx="${i}">${s.short}</button>`
+      ).join("");
+
+      nav.querySelectorAll(".pipe-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          t3Step = Number(btn.dataset.idx);
+          renderTab3Pipeline();
+        });
+      });
+
+      const curr = PIPELINE_STEPS[t3Step];
+      document.getElementById("t3-dual-track").innerHTML = `
+        <div class="track-card coding">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--seg-v); text-transform:uppercase; margin-bottom:0.3rem;">Coding Joint Track (Chromosomal &bull; Imprecise)</div>
+          <h4 style="font-size:0.98rem; color:var(--navy-900); margin-bottom:0.45rem;">${curr.title}</h4>
+          <p style="font-size:0.88rem; color:var(--slate-700);">${curr.coding}</p>
+        </div>
+        <div class="track-card signal">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--rss-12); text-transform:uppercase; margin-bottom:0.3rem;">Signal Joint Track (Excised Loop &bull; Precise)</div>
+          <h4 style="font-size:0.98rem; color:var(--navy-900); margin-bottom:0.45rem;">${curr.title}</h4>
+          <p style="font-size:0.88rem; color:var(--slate-700);">${curr.signal}</p>
+        </div>
+      `;
+
+      document.getElementById("t3-prev-btn").disabled = (t3Step === 0);
+      document.getElementById("t3-next-btn").disabled = (t3Step === PIPELINE_STEPS.length - 1);
+    }
+
+    document.getElementById("t3-prev-btn").addEventListener("click", () => { if (t3Step > 0) { t3Step--; renderTab3Pipeline(); } });
+    document.getElementById("t3-next-btn").addEventListener("click", () => { if (t3Step < PIPELINE_STEPS.length - 1) { t3Step++; renderTab3Pipeline(); } });
+
+    // Interactive TdT & Junctional Diversity Simulator
+    const BASES = ["A", "T", "C", "G"];
+    const COMP = { A: "T", T: "A", C: "G", G: "C" };
+
+    let ntState = { stage: 0, nLeft: [], nRight: [] };
+
+    function randomBases(min, max) {
+      const len = Math.floor(Math.random() * (max - min + 1)) + min;
+      return Array.from({ length: len }, () => BASES[Math.floor(Math.random() * 4)]);
+    }
+
+    function renderNtSim() {
+      const stageEl = document.getElementById("nt-sim-stage");
+      const capEl = document.getElementById("nt-sim-caption");
+      const b1 = document.getElementById("nt-step1-btn");
+      const b2 = document.getElementById("nt-step2-btn");
+      const b3 = document.getElementById("nt-step3-btn");
+
+      b1.disabled = ntState.stage !== 0;
+      b2.disabled = ntState.stage !== 1;
+      b3.disabled = ntState.stage !== 2;
+
+      if (ntState.stage === 0) {
+        stageEl.innerHTML = `
+          <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.5rem;">RAG complex has cleaved DNA, generating covalently closed hairpins at D and J coding ends:</div>
+          <div class="nt-row">
+            <span class="seg-box seg-d static" style="margin-right:4px;">D</span>
+            <span class="nt-base nt-germ">T</span><span class="nt-base nt-germ">C</span>
+            <span class="nt-hairpin">hairpin</span>
+            <span style="width:36px;"></span>
+            <span class="nt-hairpin-left">hairpin</span>
+            <span class="nt-base nt-germ">T</span><span class="nt-base nt-germ">A</span>
+            <span class="seg-box seg-j static" style="margin-left:4px;">J</span>
+          </div>`;
+        capEl.textContent = "Click '1. Open Hairpins (Artemis:DNA-PK)' to cleave the hairpins asymmetrically.";
+      } else if (ntState.stage === 1) {
+        stageEl.innerHTML = `
+          <div style="font-size:0.8rem; color:#5eead4; margin-bottom:0.5rem;">Artemis:DNA-PK opens hairpins, rolling out palindromic P-nucleotides:</div>
+          <div class="nt-row">
+            <span class="seg-box seg-d static" style="margin-right:4px;">D</span>
+            <span class="nt-base nt-germ">T</span><span class="nt-base nt-germ">C</span>
+            <span class="nt-base nt-p">G</span><span class="nt-base nt-p">A</span>
+            <span style="width:28px;"></span>
+            <span class="nt-base nt-p">A</span><span class="nt-base nt-p">T</span>
+            <span class="nt-base nt-germ">A</span><span class="nt-base nt-germ">T</span>
+            <span class="seg-box seg-j static" style="margin-left:4px;">J</span>
+          </div>`;
+        capEl.textContent = "Palindromic P-nucleotides (teal) are exposed on single-stranded ends. Now click '2. Add N-Nucleotides (TdT)'.";
+      } else if (ntState.stage === 2) {
+        stageEl.innerHTML = `
+          <div style="font-size:0.8rem; color:#fde68a; margin-bottom:0.5rem;">TdT randomly adds ${ntState.nLeft.length} N-nucleotides to D end and ${ntState.nRight.length} to J end (avg 2–5 per end):</div>
+          <div class="nt-row">
+            <span class="seg-box seg-d static" style="margin-right:4px;">D</span>
+            <span class="nt-base nt-germ">T</span><span class="nt-base nt-germ">C</span>
+            <span class="nt-base nt-p">G</span><span class="nt-base nt-p">A</span>
+            ${ntState.nLeft.map(b => `<span class="nt-base nt-n">${b}</span>`).join("")}
+            <span style="width:18px;"></span>
+            ${ntState.nRight.map(b => `<span class="nt-base nt-n">${b}</span>`).join("")}
+            <span class="nt-base nt-p">A</span><span class="nt-base nt-p">T</span>
+            <span class="nt-base nt-germ">A</span><span class="nt-base nt-germ">T</span>
+            <span class="seg-box seg-j static" style="margin-left:4px;">J</span>
+          </div>`;
+        capEl.textContent = "TdT added random N-nucleotides (amber). Click '3. Pair, Trim (Exonuclease) & Ligate' to complete the coding joint.";
+      } else {
+        const topSeq = [
+          { b: "T", c: "nt-germ" }, { b: "C", c: "nt-germ" },
+          { b: "G", c: "nt-p" }, { b: "A", c: "nt-p" },
+          ...ntState.nLeft.map(b => ({ b, c: "nt-n" })),
+          ...ntState.nRight.slice(1).map(b => ({ b, c: "nt-n" })),
+          { b: "A", c: "nt-p" }, { b: "T", c: "nt-p" },
+          { b: "A", c: "nt-germ" }, { b: "T", c: "nt-germ" }
+        ];
+        stageEl.innerHTML = `
+          <div style="font-size:0.8rem; color:#86efac; margin-bottom:0.5rem;">Unpaired base (${ntState.nRight[0]}) trimmed by exonuclease; gaps filled by DNA synthesis &amp; ligated by DNA ligase IV:XRCC4:</div>
+          <div class="nt-row">
+            <span class="seg-box seg-d static" style="margin-right:4px;">D</span>
+            ${topSeq.map(x => `<span class="nt-base ${x.c}">${x.b}</span>`).join("")}
+            <span class="seg-box seg-j static" style="margin-left:4px;">J</span>
+          </div>
+          <div class="nt-row">
+            <span style="width:48px;"></span>
+            ${topSeq.map(x => `<span class="nt-base ${x.c}" style="opacity:0.82;">${COMP[x.b]}</span>`).join("")}
+          </div>`;
+        capEl.textContent = "Imprecise coding joint complete! Click 'Run Again' to see how TdT generates a different CDR3 sequence every time.";
+      }
+    }
+
+    document.getElementById("nt-step1-btn").addEventListener("click", () => { ntState.stage = 1; renderNtSim(); });
+    document.getElementById("nt-step2-btn").addEventListener("click", () => {
+      ntState.nLeft = randomBases(2, 5);
+      ntState.nRight = randomBases(2, 5);
+      ntState.stage = 2;
+      renderNtSim();
+    });
+    document.getElementById("nt-step3-btn").addEventListener("click", () => { ntState.stage = 3; renderNtSim(); });
+    document.getElementById("nt-reset-btn").addEventListener("click", () => { ntState = { stage: 0, nLeft: [], nRight: [] }; renderNtSim(); });
+
+    /* -----------------------------------------------------------------------
+       TAB 4: CDR EXPLORER
+       ----------------------------------------------------------------------- */
+    const CDR_DATA = {
+      ig: {
+        fr1: "<strong>Framework Region 1 (FR1):</strong> Encoded within the V gene segment. Separates the non-contiguous CDR sequences and provides structural framework for the variable region.",
+        cdr1: "<strong>HV1 / CDR1 (Antibody):</strong> Encoded within the <strong>V gene segment</strong> (less variable than CDR3). Contributes to the affinity of the antibody against its ligand.",
+        fr2: "<strong>Framework Region 2 (FR2):</strong> Encoded within the V gene segment, separating CDR1 and CDR2.",
+        cdr2: "<strong>HV2 / CDR2 (Antibody):</strong> Encoded within the <strong>V gene segment</strong> (less variable than CDR3). Contributes to the affinity of the antibody against its ligand.",
+        fr3: "<strong>Framework Region 3 (FR3):</strong> Encoded within the V gene segment, separating CDR2 and CDR3.",
+        cdr3: "<strong>HV3 / CDR3 (Antibody):</strong> Most variable region! In <strong>light chains</strong>, encoded by additional DNA sequences added during V–J recombination. In <strong>heavy chains</strong>, composed of the <strong>D region + additional DNA on both ends</strong>.",
+        fr4: "<strong>Framework Region 4 (FR4):</strong> Encoded by the J gene segment following CDR3."
+      },
+      tcr: {
+        fr1: "<strong>Framework Region 1 (FR1):</strong> Structural scaffold of the TCR variable region encoded by the V gene segment.",
+        cdr1: "<strong>CDR1 (TCR):</strong> Encoded in the <strong>V region</strong> (less variable). <strong>CDR1 and CDR2 allow for recognition of MHC molecules.</strong>",
+        fr2: "<strong>Framework Region 2 (FR2):</strong> Separates CDR1 and CDR2 within the V gene segment.",
+        cdr2: "<strong>CDR2 (TCR):</strong> Encoded in the <strong>V region</strong> (less variable). <strong>CDR1 and CDR2 allow for recognition of MHC molecules.</strong>",
+        fr3: "<strong>Framework Region 3 (FR3):</strong> Separates CDR2 and CDR3 within the V gene segment.",
+        cdr3: "<strong>CDR3 (TCR):</strong> Located in the <strong>center of the V region</strong>; variability is increased by <strong>TdT</strong> adding random nucleotides at the junction. <strong>CDR3 recognizes the peptide loaded on the MHC molecule.</strong>",
+        fr4: "<strong>Framework Region 4 (FR4):</strong> Encoded by the J gene segment."
+      }
+    };
+
+    let t4Rec = "ig";
+    let t4Region = "cdr1";
+
+    function renderTab4Cdr() {
+      document.querySelectorAll("#t4-cdr-diagram .cdr-block").forEach(b => {
+        b.classList.toggle("active", b.dataset.region === t4Region);
+      });
+      document.getElementById("t4-cdr-info").innerHTML = CDR_DATA[t4Rec][t4Region];
+    }
+
+    document.querySelectorAll("#t4-receptor-toggle .chain-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#t4-receptor-toggle .chain-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        t4Rec = btn.dataset.rec;
+        renderTab4Cdr();
+      });
+    });
+
+    document.querySelectorAll("#t4-cdr-diagram .cdr-block").forEach(blk => {
+      blk.addEventListener("click", () => {
+        t4Region = blk.dataset.region;
+        renderTab4Cdr();
+      });
+    });
+
+    /* -----------------------------------------------------------------------
+       TAB 5: PART A (STEP ORDERING) & PART B (10-QUESTION QUIZ)
+       ----------------------------------------------------------------------- */
+    const CORRECT_ORDER = [
+      "RAG-1:RAG-2 binds and synapses the 12-bp and 23-bp RSSs",
+      "RAG-1:RAG-2 cleaves DNA, creating DNA hairpins at coding ends and blunt ends at signal ends",
+      "Ku70:Ku80 binds the DNA ends (both coding and signal joints)",
+      "Artemis:DNA-PK opens DNA hairpins, generating palindromic P-nucleotides",
+      "TdT adds random N-nucleotides (avg 2–5 per end) to single-stranded coding ends",
+      "Single strands pair; exonuclease removes unpaired bases and DNA synthesis fills gaps",
+      "DNA ligase IV:XRCC4 ligates ends to form an imprecise coding joint and a precise signal joint"
+    ];
+
+    let currentOrder = [];
+
+    function shuffleOrder() {
+      currentOrder = CORRECT_ORDER.map((text, idx) => ({ text, correctIdx: idx }));
+      for (let i = currentOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentOrder[i], currentOrder[j]] = [currentOrder[j], currentOrder[i]];
+      }
+      document.getElementById("t5-order-feedback").style.display = "none";
+      renderOrderList(false);
+    }
+
+    function renderOrderList(showGrading) {
+      const list = document.getElementById("t5-order-list");
+      list.innerHTML = "";
+      currentOrder.forEach((item, idx) => {
+        const div = document.createElement("div");
+        let cls = "order-item";
+        if (showGrading) {
+          cls += (item.correctIdx === idx) ? " correct" : " wrong";
+        }
+        div.className = cls;
+        div.innerHTML = `
+          <div style="display:flex; align-items:center; gap:0.7rem;">
+            <span class="order-num">${idx + 1}</span>
+            <span>${item.text}</span>
+          </div>
+          <div class="order-controls">
+            <button type="button" aria-label="Move up" ${idx === 0 ? "disabled" : ""}>&uarr;</button>
+            <button type="button" aria-label="Move down" ${idx === currentOrder.length - 1 ? "disabled" : ""}>&darr;</button>
+          </div>
+        `;
+        const [upBtn, downBtn] = div.querySelectorAll("button");
+        upBtn.addEventListener("click", () => {
+          [currentOrder[idx - 1], currentOrder[idx]] = [currentOrder[idx], currentOrder[idx - 1]];
+          renderOrderList(false);
+        });
+        downBtn.addEventListener("click", () => {
+          [currentOrder[idx + 1], currentOrder[idx]] = [currentOrder[idx], currentOrder[idx + 1]];
+          renderOrderList(false);
+        });
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("order-check-btn").addEventListener("click", () => {
+      renderOrderList(true);
+      const correctCount = currentOrder.filter((item, idx) => item.correctIdx === idx).length;
+      const fb = document.getElementById("t5-order-feedback");
+      fb.style.display = "block";
+      if (correctCount === CORRECT_ORDER.length) {
+        fb.className = "feedback-banner valid";
+        fb.innerHTML = "<strong>Perfect!</strong> All 7 steps of V(D)J recombination are in the exact chronological order.";
+      } else {
+        fb.className = "feedback-banner invalid";
+        fb.innerHTML = `<strong>${correctCount} of 7 in the right position.</strong> Green items are in the right spot; adjust the red items and check again!`;
+      }
+    });
+
+    document.getElementById("order-shuffle-btn").addEventListener("click", shuffleOrder);
+
+    // 10-Question Mastery Quiz (strictly from lecture slides)
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. What is the estimated immunoglobulin repertoire available to an individual?",
+        opts: ["1,000,000 (10^6)", "100,000,000,000 (10^11)", "100,000 (10^5)", "1,000 (10^3)"],
+        ans: 1,
+        exp: "The estimated immunoglobulin repertoire available to an individual is 100,000,000,000 (10^11), allowing virtually any substance to be the target of an antibody response."
+      },
+      {
+        q: "2. Which process further enhances antibody diversity in mature activated B cells after V(D)J rearrangement?",
+        opts: ["Somatic hypermutation", "12/23 looping", "Leader peptide cleavage", "Germline inheritance"],
+        ans: 0,
+        exp: "Genes rearrange during B cell formation, and diversity is further enhanced by somatic hypermutation in mature activated B cells."
+      },
+      {
+        q: "3. Which gene segments compose the variable region of an immunoglobulin heavy chain?",
+        opts: ["1 V and 1 J", "1 V, 1 D, and 1 J", "2 V and 1 C", "1 D and 1 C"],
+        ans: 1,
+        exp: "In the heavy chain, the variable region is encoded by 3 gene segments: 1 V (variable), 1 D (diversity), and 1 J (joining)."
+      },
+      {
+        q: "4. In heavy chain somatic recombination, which joining event occurs FIRST?",
+        opts: ["V–J joining", "V–D joining", "D–J joining", "J–C joining"],
+        ans: 2,
+        exp: "Heavy chain rearrangement requires two joining events: D–J rearranged DNA is joined first, followed by V–DJ joining."
+      },
+      {
+        q: "5. What is the structure of a Recombination Signal Sequence (RSS)?",
+        opts: [
+          "Heptamer (7 nt) + 12 or 23 non-conserved nt spacer + Nonamer (9 nt)",
+          "Nonamer (9 nt) + 6 nt spacer + Heptamer (7 nt)",
+          "Leader peptide + 12 nt spacer + Constant region",
+          "Heptamer (7 nt) + 23 conserved nt + Heptamer (7 nt)"
+        ],
+        ans: 0,
+        exp: "An RSS consists of 7 conserved nucleotides (heptamer), followed by 12 or 23 non-conserved nucleotides (spacer), ending with 9 conserved nucleotides (nonamer)."
+      },
+      {
+        q: "6. Why can a VH segment NOT join directly to a JH segment in the Ig heavy chain?",
+        opts: [
+          "VH has no RSS",
+          "Both VH and JH are flanked by 23-bp spacer RSSs, violating the 12/23 rule",
+          "Both VH and JH are flanked by 12-bp spacer RSSs",
+          "RAG-1:RAG-2 is not expressed in bone marrow"
+        ],
+        ans: 1,
+        exp: "VH is flanked by a 23-bp RSS and JH is flanked by a 23-bp RSS. Under the 12/23 rule, a 12-bp RSS can only join a 23-bp RSS, so DH (flanked by 12-bp RSSs on both sides) must be included."
+      },
+      {
+        q: "7. Which enzyme complex opens the covalently closed DNA hairpins at coding ends to generate palindromic P-nucleotides?",
+        opts: ["TdT", "DNA ligase IV:XRCC4", "Artemis:DNA-PK", "Ku70:Ku80"],
+        ans: 2,
+        exp: "The Artemis:DNA-PK complex opens DNA hairpins at coding ends, 'rolling out' palindromic P-nucleotides."
+      },
+      {
+        q: "8. What is the role of Terminal deoxynucleotidyl transferase (TdT) during V(D)J recombination?",
+        opts: [
+          "Cleaves the RSSs",
+          "Adds random N-nucleotides (on average 2–5 per end) to single-stranded DNA ends",
+          "Removes unpaired nucleotides",
+          "Ligates the precise signal joint"
+        ],
+        ans: 1,
+        exp: "TdT adds random N-nucleotides (on average 2–5 nucleotides on each end) to single-stranded DNA ends, greatly increasing CDR3 variability."
+      },
+      {
+        q: "9. Where does T-cell receptor (TCR) gene rearrangement take place, and which TCR chain contains a D segment?",
+        opts: [
+          "Bone marrow; TCR α-chain",
+          "Thymus; TCR α-chain",
+          "Thymus; TCR β-chain",
+          "Bone marrow; TCR β-chain"
+        ],
+        ans: 2,
+        exp: "TCR rearrangement takes place in the thymus. The TCR α-chain contains V and J fragments (VJ), while the TCR β-chain also has a D fragment (VDJ)."
+      },
+      {
+        q: "10. In a T-cell receptor (TCR), what are the specific recognition roles of CDR1/CDR2 versus CDR3?",
+        opts: [
+          "CDR1 and CDR2 recognize the peptide; CDR3 recognizes MHC",
+          "CDR1 and CDR2 recognize MHC molecules; CDR3 recognizes the peptide loaded on the MHC",
+          "All three CDRs only recognize free antigen without MHC",
+          "CDR3 is encoded solely in the germline V segment"
+        ],
+        ans: 1,
+        exp: "In TCRs, CDR1 and CDR2 (encoded in V regions, less variable) allow for recognition of MHC molecules, while CDR3 (center of the V region) recognizes the peptide loaded on the MHC."
+      }
+    ];
+
+    let quizScore = 0;
+    let quizAnswered = new Set();
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizAnswered.clear();
+      updateQuizScore();
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const block = document.createElement("div");
+        block.style.marginBottom = "1.25rem";
+        block.style.paddingBottom = "1rem";
+        block.style.borderBottom = "1px solid var(--slate-200)";
+
+        const qTitle = document.createElement("p");
+        qTitle.style.fontWeight = "700";
+        qTitle.style.marginBottom = "0.6rem";
+        qTitle.style.color = "var(--navy-900)";
+        qTitle.textContent = item.q;
+        block.appendChild(qTitle);
+
+        const expDiv = document.createElement("div");
+        expDiv.className = "feedback-banner";
+        expDiv.style.display = "none";
+        expDiv.style.marginTop = "0.5rem";
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-option";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (quizAnswered.has(qIdx)) return;
+            quizAnswered.add(qIdx);
+
+            const allBtns = block.querySelectorAll(".quiz-option");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (oIdx === item.ans) {
+              btn.classList.add("correct");
+              quizScore++;
+              expDiv.className = "feedback-banner valid";
+              expDiv.innerHTML = `<strong>Correct!</strong> ${item.exp}`;
+            } else {
+              btn.classList.add("incorrect");
+              allBtns[item.ans].classList.add("correct");
+              expDiv.className = "feedback-banner invalid";
+              expDiv.innerHTML = `<strong>Not quite.</strong> ${item.exp}`;
+            }
+            expDiv.style.display = "block";
+            updateQuizScore();
+          });
+          block.appendChild(btn);
+        });
+
+        block.appendChild(expDiv);
+        container.appendChild(block);
+      });
+    }
+
+    function updateQuizScore() {
+      document.getElementById("quiz-score-badge").textContent = `Score: ${quizScore} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    document.getElementById("quiz-retry-btn").addEventListener("click", renderQuiz);
+
+    /* -----------------------------------------------------------------------
+       INITIALIZE ALL MODULES ON LOAD
+       ----------------------------------------------------------------------- */
+    renderTab1();
+    renderTab2();
+    renderTab3Pipeline();
+    renderNtSim();
+    renderTab4Cdr();
+    shuffleOrder();
+    renderQuiz();
+  </script>
+</body>
+</html>
