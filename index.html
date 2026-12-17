@@ -40,6 +40,190 @@
       background: #94a3b8;
       border-radius: 9999px;
     }
+    /* === CDR LINEAR-TO-3D FOLDING SCRUBBER & SYNCED INSPECTOR === */
+.cdrLab-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: inherit;
+}
+
+.cdrLab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.cdrLab-mode-group,
+.cdrLab-stage-btns,
+.cdrLab-layer-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cdrLab-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cdrLab-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.cdrLab-btn.active {
+  color: #ffffff;
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+.cdrLab-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.cdrLab-slider-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cdrLab-slider-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cdrLab-slider-pct {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: #dbeafe;
+  border-radius: 999px;
+}
+
+.cdrLab-range {
+  width: 100%;
+  accent-color: #1e3a8a;
+  cursor: pointer;
+}
+
+.cdrLab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 920px) {
+  .cdrLab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cdrLab-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.1rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.cdrLab-card-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cdrLab-card-sub {
+  margin: 0 0 0.85rem 0;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.cdrLab-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.cdrLab-interactive {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.cdrLab-dimmed {
+  opacity: 0.28;
+}
+
+.cdrLab-highlighted {
+  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.75));
+}
+
+.cdrLab-inspector {
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border-left: 4px solid #dc2626;
+  border-top: 1px solid #cbd5e1;
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.cdrLab-inspector-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cdrLab-inspector-body {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.cdrLab-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -106,388 +290,96 @@
     <!-- TAB 1: CDR FOLDING & ANTIGEN / MHC BINDING                          -->
     <!-- =================================================================== -->
     <section id="tab-panel-1" class="space-y-6">
-      <!-- Top Control & Receptor Switcher -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="cdrLab-container">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Variable Region Topology &amp; CDR Loop Spatial Assembly</h2>
-          <p class="text-sm text-slate-600 mt-1">
-            In germline DNA, hypervariable regions (<span class="font-semibold text-rose-600">CDR1, CDR2, CDR3</span>) are non-contiguous and separated by framework strands (<span class="font-semibold text-amber-700">FR1–FR4</span>). Folding brings the three CDR loops together at the antigen-binding tip.
+          <h2 style="margin: 0 0 0.35rem 0; font-size: 1.35rem; font-weight: 800; color: #0f172a;">
+            Variable Region Topology &amp; CDR Loop Spatial Assembly
+          </h2>
+          <p style="margin: 0; color: #475569; font-size: 0.92rem;">
+            Scrub from linear exon DNA to the folded two-sheet &beta;-barrel and paired binding surface. Hover or click any <strong>CDR</strong> or <strong>Framework Region (FR1&ndash;FR4)</strong> on either diagram to highlight its genetic origin and binding role.
           </p>
         </div>
 
-        <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start">
-          <button id="cdr-mode-ig" onclick="setCdrMode('ig')" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
-            Immunoglobulin (Antibody)
-          </button>
-          <button id="cdr-mode-tcr" onclick="setCdrMode('tcr')" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-            T-Cell Receptor (&alpha;&beta; TCR)
-          </button>
-        </div>
-      </div>
-
-      <!-- IMMUNOGLOBULIN CDR VIEW -->
-      <div id="cdr-ig-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Interactive SVG Canvas -->
-        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">B-Cell Immunoglobulin Variable Domain</span>
-              <h3 class="text-base font-bold text-slate-900">From Linear Exon (FR1–FR4) to Folded &beta;-Barrel</h3>
-            </div>
-            <div class="flex items-center gap-3">
-              <label for="fold-slider" class="text-xs font-bold text-slate-700">Fold Progress:</label>
-              <input id="fold-slider" type="range" min="0" max="100" value="100" oninput="updateIgFold(this.value)" class="w-32 accent-indigo-600 cursor-pointer" />
-              <button id="fold-toggle-btn" onclick="toggleIgFold()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
-                Unfold to Linear
-              </button>
-            </div>
+        <!-- Top Controls: Receptor Mode + Layer Toggles -->
+        <div class="cdrLab-controls">
+          <div class="cdrLab-mode-group" role="group" aria-label="Receptor type">
+            <button type="button" class="cdrLab-btn active" data-cdr-mode="ig">
+              Antibody (V<sub>H</sub> + V<sub>L</sub> &rarr; Antigen)
+            </button>
+            <button type="button" class="cdrLab-btn" data-cdr-mode="tcr">
+              &alpha;&beta; TCR (V<sub>&alpha;</sub> + V<sub>&beta;</sub> &rarr; Peptide + MHC)
+            </button>
           </div>
 
-          <!-- Interactive SVG Diagram -->
-          <div class="my-4 bg-slate-50 rounded-xl border border-slate-200 p-3 overflow-hidden">
-            <svg id="ig-fold-svg" viewBox="0 0 760 410" class="w-full h-auto select-none">
-              <defs>
-                <marker id="arrow-yellow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#eab308" />
-                </marker>
-              </defs>
-
-              <!-- Top Panel: Germline Origin Map (Always visible for reference) -->
-              <g transform="translate(30, 15)">
-                <text x="0" y="14" font-size="12" font-weight="700" fill="#334155">A. Rearranged Variable Exon &amp; Germline Segment Origin:</text>
-                <!-- V Gene Segment bracket -->
-                <rect x="0" y="24" width="535" height="28" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
-                <text x="267" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">V Gene Segment (encodes FR1, CDR1, FR2, CDR2, FR3)</text>
-
-                <!-- D/J Junction bracket -->
-                <rect x="543" y="24" width="157" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
-                <text x="621" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">V–(D)–J Junction (CDR3 + FR4)</text>
-
-                <!-- Linear Exon Blocks: A, B, CDR1, C, C', CDR2, C'', D, E, F, CDR3, G -->
-                <g transform="translate(0, 62)" font-size="11" font-weight="700" text-anchor="middle">
-                  <!-- FR1: A, B -->
-                  <rect x="0" y="0" width="95" height="28" rx="4" fill="#fef08a" stroke="#ca8a04" class="cursor-pointer" onclick="selectIgPart('FR1')" />
-                  <text x="47" y="18" fill="#713f12" pointer-events="none">FR1 (A–B)</text>
-
-                  <!-- CDR1 -->
-                  <rect x="98" y="0" width="68" height="28" rx="4" fill="#e11d48" stroke="#9f1239" class="cursor-pointer" onclick="selectIgPart('CDR1')" />
-                  <text x="132" y="18" fill="#ffffff" pointer-events="none">CDR1</text>
-
-                  <!-- FR2: C, C' -->
-                  <rect x="169" y="0" width="95" height="28" rx="4" fill="#fef08a" stroke="#ca8a04" class="cursor-pointer" onclick="selectIgPart('FR2')" />
-                  <text x="216" y="18" fill="#713f12" pointer-events="none">FR2 (C–C')</text>
-
-                  <!-- CDR2 -->
-                  <rect x="267" y="0" width="68" height="28" rx="4" fill="#e11d48" stroke="#9f1239" class="cursor-pointer" onclick="selectIgPart('CDR2')" />
-                  <text x="301" y="18" fill="#ffffff" pointer-events="none">CDR2</text>
-
-                  <!-- FR3: C'', D, E, F -->
-                  <rect x="338" y="0" width="197" height="28" rx="4" fill="#fef08a" stroke="#ca8a04" class="cursor-pointer" onclick="selectIgPart('FR3')" />
-                  <text x="436" y="18" fill="#713f12" pointer-events="none">FR3 (C''–D–E–F)</text>
-
-                  <!-- CDR3 -->
-                  <rect x="543" y="0" width="84" height="28" rx="4" fill="#be123c" stroke="#881337" class="cursor-pointer" onclick="selectIgPart('CDR3')" />
-                  <text x="585" y="18" fill="#ffffff" pointer-events="none">CDR3 (V-D-J)</text>
-
-                  <!-- FR4: G -->
-                  <rect x="630" y="0" width="70" height="28" rx="4" fill="#fef08a" stroke="#ca8a04" class="cursor-pointer" onclick="selectIgPart('FR4')" />
-                  <text x="665" y="18" fill="#713f12" pointer-events="none">FR4 (G)</text>
-                </g>
-              </g>
-
-              <!-- Divider -->
-              <line x1="30" y1="120" x2="730" y2="120" stroke="#cbd5e1" stroke-dasharray="4 4" />
-
-              <!-- Bottom Panel: Dynamic Folding / Unfolding Topology -->
-              <text x="30" y="142" font-size="12" font-weight="700" fill="#334155">B. Polypeptide Folding (Click any CDR loop or &beta;-strand to inspect):</text>
-
-              <!-- Folded State Group (opacity controlled by slider) -->
-              <g id="ig-folded-group" class="svg-morph">
-                <!-- Antigen Molecule hovering above the 3 CDR loops -->
-                <g id="ig-antigen-shape" transform="translate(380, 165)">
-                  <path d="M-95,-12 C-85,-32 -45,-35 -20,-22 C0,-12 25,-34 55,-26 C85,-18 100,2 82,16 C65,28 45,14 25,22 C5,30 -15,12 -38,22 C-62,32 -105,8 -95,-12 Z" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2.5" />
-                  <text x="0" y="-2" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">ANTIGEN (Ligand)</text>
-                  <text x="0" y="12" text-anchor="middle" font-size="10" font-weight="600" fill="#0284c7">Bound by CDR1 + CDR2 + CDR3</text>
-                </g>
-
-                <!-- Beta-sheet Framework Scaffold (Strands D, E, B, A | G, F, C, C', C'') -->
-                <g transform="translate(135, 225)">
-                  <!-- Sheet 1 (Back/Left): Strands D, E, B, A -->
-                  <rect x="20" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR3')" />
-                  <text x="32" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">D</text>
-
-                  <rect x="65" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR3')" />
-                  <text x="77" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">E</text>
-
-                  <rect x="110" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR1')" />
-                  <text x="122" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">B</text>
-
-                  <rect x="155" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR1')" />
-                  <text x="167" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">A</text>
-                  <text x="167" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">N-term</text>
-
-                  <!-- Disulfide bond across beta barrel (B to F) -->
-                  <line x1="134" y1="88" x2="275" y2="88" stroke="#0f172a" stroke-width="3" />
-                  <rect x="131" y="83" width="8" height="10" fill="#0f172a" />
-                  <rect x="270" y="83" width="8" height="10" fill="#0f172a" />
-                  <text x="205" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Disulfide Bond</text>
-
-                  <!-- Sheet 2 (Front/Right): Strands G, F, C, C', C'' -->
-                  <rect x="230" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR4')" />
-                  <text x="242" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">G</text>
-                  <text x="242" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">C-term</text>
-
-                  <rect x="275" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR3')" />
-                  <text x="287" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">F</text>
-
-                  <rect x="320" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR2')" />
-                  <text x="332" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">C</text>
-
-                  <rect x="365" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR2')" />
-                  <text x="377" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">C'</text>
-
-                  <rect x="410" y="35" width="24" height="105" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" class="cursor-pointer" onclick="selectIgPart('FR3')" />
-                  <text x="422" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">C''</text>
-
-                  <!-- Bottom Framework Loops -->
-                  <path d="M32,35 C32,10 77,10 77,35" fill="none" stroke="#eab308" stroke-width="4" />
-                  <path d="M122,140 C122,162 167,162 167,140" fill="none" stroke="#eab308" stroke-width="4" />
-                  <path d="M77,140 C77,172 287,172 287,140" fill="none" stroke="#eab308" stroke-width="4" />
-                  <path d="M332,140 C332,162 377,162 377,140" fill="none" stroke="#eab308" stroke-width="4" />
-                  <path d="M32,140 C32,180 422,180 422,140" fill="none" stroke="#eab308" stroke-width="4" />
-
-                  <!-- TOP HYPERVARIABLE CDR LOOPS CLUSTERED TOGETHER -->
-                  <!-- CDR1 (HV1) connecting B to C -->
-                  <g class="cursor-pointer" onclick="selectIgPart('CDR1')">
-                    <path d="M122,35 C122,-18 332,-18 332,35" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" />
-                    <rect x="172" y="-14" width="76" height="20" rx="10" fill="#e11d48" />
-                    <text x="210" y="0" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">HV1 (CDR1)</text>
-                  </g>
-
-                  <!-- CDR3 (HV3) connecting F to G -->
-                  <g class="cursor-pointer" onclick="selectIgPart('CDR3')">
-                    <path d="M242,35 C242,-4 287,-4 287,35" fill="none" stroke="#be123c" stroke-width="8" stroke-linecap="round" />
-                    <rect x="232" y="8" width="78" height="20" rx="10" fill="#be123c" />
-                    <text x="271" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">HV3 (CDR3)</text>
-                  </g>
-
-                  <!-- CDR2 (HV2) connecting C' to C'' -->
-                  <g class="cursor-pointer" onclick="selectIgPart('CDR2')">
-                    <path d="M377,35 C377,-10 422,-10 422,35" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" />
-                    <rect x="362" y="-12" width="76" height="20" rx="10" fill="#e11d48" />
-                    <text x="400" y="2" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">HV2 (CDR2)</text>
-                  </g>
-                </g>
-              </g>
-
-              <!-- Unfolded Linear State Group (visible when slider < 50) -->
-              <g id="ig-unfolded-group" opacity="0" pointer-events="none" class="svg-morph">
-                <g transform="translate(45, 235)">
-                  <text x="335" y="-20" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">
-                    Unfolded Linear Polypeptide Chain: CDR1, CDR2, and CDR3 are far apart in primary sequence!
-                  </text>
-                  <line x1="0" y1="30" x2="670" y2="30" stroke="#eab308" stroke-width="8" stroke-linecap="round" />
-                  <!-- CDR1 bump -->
-                  <path d="M110,30 C120,-15 160,-15 170,30" fill="none" stroke="#e11d48" stroke-width="8" />
-                  <text x="140" y="-8" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">CDR1 (HV1)</text>
-                  <!-- CDR2 bump -->
-                  <path d="M280,30 C290,-15 330,-15 340,30" fill="none" stroke="#e11d48" stroke-width="8" />
-                  <text x="310" y="-8" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">CDR2 (HV2)</text>
-                  <!-- CDR3 bump -->
-                  <path d="M510,30 C520,-15 560,-15 570,30" fill="none" stroke="#be123c" stroke-width="8" />
-                  <text x="540" y="-8" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">CDR3 (HV3)</text>
-
-                  <text x="0" y="55" font-size="11" font-weight="700" fill="#334155">N-terminus (FR1)</text>
-                  <text x="225" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">FR2</text>
-                  <text x="425" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">FR3</text>
-                  <text x="670" y="55" text-anchor="end" font-size="11" font-weight="700" fill="#334155">C-terminus (FR4)</text>
-                </g>
-              </g>
-            </svg>
-          </div>
-
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-semibold">Click CDR1, CDR2, CDR3, or FR1–FR4 to inspect</span>
+          <div class="cdrLab-layer-toggles">
+            <label class="cdrLab-toggle-label">
+              <input type="checkbox" id="cdrLab-toggle-fr" checked />
+              Show Framework Labels (FR1&ndash;FR4)
+            </label>
+            <label class="cdrLab-toggle-label">
+              <input type="checkbox" id="cdrLab-toggle-ss" checked />
+              Show Disulfide Bond (B&ndash;F)
+            </label>
           </div>
         </div>
 
-        <!-- Right Explanation Card -->
-        <div class="lg:col-span-4 space-y-4">
-          <div id="ig-detail-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-            <div class="flex items-center justify-between">
-              <span id="ig-detail-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase bg-rose-100 text-rose-800">
-                HV3 / CDR3 Loop
-              </span>
-              <span class="text-xs text-slate-400 font-medium">Ig Variable Region</span>
-            </div>
-            <h3 id="ig-detail-title" class="text-lg font-bold text-slate-900 mt-3">
-              CDR3: Highest Diversity &amp; Junctional Origin
-            </h3>
-            <p id="ig-detail-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
-              In light chains, <strong>CDR3</strong> is encoded at the <strong>V–J junction</strong> with additional nucleotides added during recombination. In heavy chains, CDR3 is composed of the entire <strong>D gene segment</strong> plus additional junctional DNA on both ends (V–D and D–J junctions).
-            </p>
-            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-700">
-              <p><strong>Key Lecture Takeaways:</strong></p>
-              <ul class="list-disc pl-4 space-y-1">
-                <li><strong>Affinity of an antibody</strong> against its ligand is determined by the 3 hypervariable regions (<strong>CDR1, CDR2, CDR3</strong>).</li>
-                <li>The variable exon does <em>not</em> exist intact in germline DNA; it is assembled by somatic recombination.</li>
-                <li><strong>FR1–FR4</strong> form the rigid &beta;-sheet barrel that positions all three CDR loops together on one face of the domain.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Quick Region Selector Buttons -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Inspect Specific Region:</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="selectIgPart('CDR1')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold text-left cursor-pointer">
-                CDR1 (HV1) &rarr; V segment
-              </button>
-              <button onclick="selectIgPart('CDR2')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold text-left cursor-pointer">
-                CDR2 (HV2) &rarr; V segment
-              </button>
-              <button onclick="selectIgPart('CDR3')" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold text-left cursor-pointer">
-                CDR3 (HV3) &rarr; V-(D)-J Junction
-              </button>
-              <button onclick="selectIgPart('FR1')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold text-left cursor-pointer">
-                FR1–FR4 &rarr; &beta;-Barrel Scaffold
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TCR PEPTIDE-MHC VIEW -->
-      <div id="cdr-tcr-container" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">&alpha;&beta; T-Cell Receptor (Thymus Rearrangement)</span>
-              <h3 class="text-base font-bold text-slate-900">CDR1 &amp; CDR2 Recognize MHC &bull; CDR3 Recognizes Loaded Peptide</h3>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="tcr-dock-btn" onclick="toggleTcrDock()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
-                Separate TCR from Peptide-MHC
-              </button>
-            </div>
-          </div>
-
-          <div class="my-4 bg-slate-950 rounded-xl border border-slate-800 p-3 overflow-hidden">
-            <svg id="tcr-mhc-svg" viewBox="0 0 760 400" class="w-full h-auto select-none">
-              <!-- Bottom MHC Molecule & Peptide Groove -->
-              <g transform="translate(380, 275)">
-                <!-- MHC Alpha Helices & Beta Floor -->
-                <path d="M-250,35 L250,35 L235,85 L-235,85 Z" fill="#334155" stroke="#64748b" stroke-width="2" />
-                <text x="0" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#e2e8f0">MHC Molecule (&beta;-sheet floor &amp; &alpha;-helices)</text>
-
-                <!-- MHC Left Alpha-Helix Wall -->
-                <rect x="-245" y="-8" width="490" height="22" rx="11" fill="#475569" stroke="#94a3b8" stroke-width="2" />
-                <text x="-185" y="7" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">MHC &alpha;-helix</text>
-                <text x="185" y="7" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">MHC &alpha;-helix</text>
-
-                <!-- Loaded Antigenic Peptide in Center Groove -->
-                <g transform="translate(0, -14)">
-                  <rect x="-115" y="-12" width="230" height="24" rx="12" fill="#f59e0b" stroke="#fef3c7" stroke-width="2" />
-                  <!-- Peptide amino acid spheres -->
-                  <circle cx="-85" cy="0" r="8" fill="#fbbf24" />
-                  <circle cx="-50" cy="0" r="8" fill="#f97316" />
-                  <circle cx="-15" cy="0" r="8" fill="#fbbf24" />
-                  <circle cx="20" cy="0" r="8" fill="#f97316" />
-                  <circle cx="55" cy="0" r="8" fill="#fbbf24" />
-                  <circle cx="90" cy="0" r="8" fill="#f97316" />
-                  <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#451a03">PEPTIDE LOADED ON MHC</text>
-                </g>
-              </g>
-
-              <!-- Top TCR V-alpha & V-beta CDR Loops (animates vertically when docking) -->
-              <g id="tcr-loops-group" class="svg-morph" transform="translate(380, 185)">
-                <!-- V-alpha Domain Header -->
-                <rect x="-240" y="-155" width="220" height="44" rx="12" fill="#fef08a" stroke="#eab308" stroke-width="2" />
-                <text x="-130" y="-136" text-anchor="middle" font-size="13" font-weight="800" fill="#713f12">TCR &alpha; Chain Variable (V&alpha;)</text>
-                <text x="-130" y="-120" text-anchor="middle" font-size="10" font-weight="600" fill="#854d0e">Assembled from V&alpha; + J&alpha;</text>
-
-                <!-- V-beta Domain Header -->
-                <rect x="20" y="-155" width="220" height="44" rx="12" fill="#bbf7d0" stroke="#22c55e" stroke-width="2" />
-                <text x="130" y="-136" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">TCR &beta; Chain Variable (V&beta;)</text>
-                <text x="130" y="-120" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Assembled from V&beta; + D&beta; + J&beta;</text>
-
-                <!-- CDR2-alpha (Contacts MHC) -->
-                <g class="cursor-pointer" onclick="selectTcrPart('MHC_CDR')">
-                  <path d="M-215,-111 C-225,-35 -185,-35 -175,-111" fill="none" stroke="#4ade80" stroke-width="9" stroke-linecap="round" />
-                  <rect x="-245" y="-32" width="76" height="22" rx="8" fill="#16a34a" />
-                  <text x="-207" y="-17" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CDR2&alpha;</text>
-                </g>
-
-                <!-- CDR1-alpha (Contacts MHC) -->
-                <g class="cursor-pointer" onclick="selectTcrPart('MHC_CDR')">
-                  <path d="M-155,-111 C-165,-25 -125,-25 -115,-111" fill="none" stroke="#22c55e" stroke-width="9" stroke-linecap="round" />
-                  <rect x="-173" y="-10" width="76" height="22" rx="8" fill="#15803d" />
-                  <text x="-135" y="5" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CDR1&alpha;</text>
-                </g>
-
-                <!-- CDR3-alpha (Center: Contacts Peptide!) -->
-                <g class="cursor-pointer" onclick="selectTcrPart('PEPTIDE_CDR')">
-                  <path d="M-85,-111 C-95,12 -35,12 -25,-111" fill="none" stroke="#86efac" stroke-width="11" stroke-linecap="round" />
-                  <rect x="-92" y="16" width="78" height="24" rx="8" fill="#059669" stroke="#ecfdf5" stroke-width="1.5" />
-                  <text x="-53" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CDR3&alpha;</text>
-                </g>
-
-                <!-- CDR3-beta (Center: Contacts Peptide!) -->
-                <g class="cursor-pointer" onclick="selectTcrPart('PEPTIDE_CDR')">
-                  <path d="M25,-111 C35,12 95,12 85,-111" fill="none" stroke="#e879f9" stroke-width="11" stroke-linecap="round" />
-                  <rect x="14" y="16" width="78" height="24" rx="8" fill="#a21caf" stroke="#fdf4ff" stroke-width="1.5" />
-                  <text x="53" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CDR3&beta;</text>
-                </g>
-
-                <!-- CDR1-beta (Contacts MHC) -->
-                <g class="cursor-pointer" onclick="selectTcrPart('MHC_CDR')">
-                  <path d="M115,-111 C125,-25 165,-25 155,-111" fill="none" stroke="#c084fc" stroke-width="9" stroke-linecap="round" />
-                  <rect x="97" y="-10" width="76" height="22" rx="8" fill="#7e22ce" />
-                  <text x="135" y="5" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CDR1&beta;</text>
-                </g>
-
-                <!-- CDR2-beta (Contacts MHC) -->
-                <g class="cursor-pointer" onclick="selectTcrPart('MHC_CDR')">
-                  <path d="M175,-111 C185,-35 225,-35 215,-111" fill="none" stroke="#a855f7" stroke-width="9" stroke-linecap="round" />
-                  <rect x="169" y="-32" width="76" height="22" rx="8" fill="#6b21a8" />
-                  <text x="207" y="-17" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CDR2&beta;</text>
-                </g>
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Right TCR Explanation Card -->
-        <div class="lg:col-span-4 space-y-4">
-          <div id="tcr-detail-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-            <span id="tcr-detail-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase bg-purple-100 text-purple-800">
-              Central Loops: CDR3&alpha; &amp; CDR3&beta;
+        <!-- Continuous Folding Scrubber -->
+        <div class="cdrLab-slider-box">
+          <div class="cdrLab-slider-header">
+            <span class="cdrLab-slider-label">
+              Polypeptide Folding &amp; Assembly Progress:
+              <span class="cdrLab-slider-pct" id="cdrLab-pct">0% &mdash; Linear Exon &amp; Germline Segments</span>
             </span>
-            <h3 id="tcr-detail-title" class="text-lg font-bold text-slate-900 mt-3">
-              CDR3&alpha; and CDR3&beta; Recognize the Peptide Loaded on MHC
-            </h3>
-            <p id="tcr-detail-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
-              Just like immunoglobulins, the TCR variable region is composed of CDR1, CDR2, and CDR3. Because CDR3 sits directly in the center of the V&alpha;/V&beta; interface and is diversified by V(D)J joining plus random nucleotides added by <strong>TdT</strong>, <strong>CDR3 recognizes the specific antigenic peptide</strong> loaded inside the MHC groove.
-            </p>
-            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-700">
-              <p><strong>TCR vs. Ig Recognition Rules (from Lecture):</strong></p>
-              <ul class="list-disc pl-4 space-y-1">
-                <li><strong>CDR1 &amp; CDR2 (&alpha; and &beta;):</strong> Less variable because they are encoded directly within the germline <strong>V gene segments</strong>; they allow recognition of the <strong>MHC molecules</strong>.</li>
-                <li><strong>CDR3 (&alpha; and &beta;):</strong> Located in the center of the V region; recognizes the <strong>peptide loaded on the MHC</strong>.</li>
-                <li>TCR rearrangement occurs in the <strong>thymus</strong> using the exact same RAG1/2 and TdT protein machinery as Ig rearrangement.</li>
-              </ul>
+            <div class="cdrLab-stage-btns">
+              <button type="button" class="cdrLab-btn active" data-cdr-stage="0">0% Linear Exon</button>
+              <button type="button" class="cdrLab-btn" data-cdr-stage="50">50% Two-Sheet &beta;-Fold</button>
+              <button type="button" class="cdrLab-btn" data-cdr-stage="100">100% Active Binding Site</button>
             </div>
           </div>
+          <input
+            type="range"
+            id="cdrLab-slider"
+            class="cdrLab-range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Polypeptide folding percentage"
+          />
+        </div>
 
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Compare TCR Loop Roles:</p>
-            <button onclick="selectTcrPart('MHC_CDR')" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold text-left cursor-pointer">
-              1. CDR1&alpha;, CDR2&alpha;, CDR1&beta;, CDR2&beta; &rarr; Bind MHC Molecule
-            </button>
-            <button onclick="selectTcrPart('PEPTIDE_CDR')" class="w-full px-3.5 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 text-xs font-bold text-left cursor-pointer">
-              2. CDR3&alpha; &amp; CDR3&beta; (Center) &rarr; Bind Loaded Peptide
-            </button>
+        <!-- Synchronized Split-Screen Panels -->
+        <div class="cdrLab-grid">
+          <!-- Left Panel: Linear Variable Exon & Germline Origin -->
+          <div class="cdrLab-card">
+            <div>
+              <h3 class="cdrLab-card-title">1. Linear Variable Exon &amp; Gene Segment Origin</h3>
+              <p class="cdrLab-card-sub">
+                Hypervariable loops (<strong>CDR1, CDR2, CDR3</strong>) are non-contiguous in DNA and separated by framework &beta;-strands (<strong>A&ndash;G</strong>).
+              </p>
+            </div>
+            <svg id="cdrLab-linear-svg" class="cdrLab-svg" viewBox="0 0 540 310" role="img" aria-label="Linear variable region exon and V(D)J gene origin"></svg>
           </div>
+
+          <!-- Right Panel: Continuous Folding & Paired Binding Surface -->
+          <div class="cdrLab-card">
+            <div>
+              <h3 class="cdrLab-card-title" id="cdrLab-right-title">2. Spatial Folding &amp; Binding Surface Assembly</h3>
+              <p class="cdrLab-card-sub" id="cdrLab-right-sub">
+                Drag the folding slider to watch separated CDRs converge at one edge of the two-sheet &beta;-sandwich.
+              </p>
+            </div>
+            <svg id="cdrLab-fold-svg" class="cdrLab-svg" viewBox="0 0 560 310" role="img" aria-label="Folded variable domain and antigen or peptide-MHC binding site"></svg>
+          </div>
+        </div>
+
+        <!-- Synchronized Region Inspector -->
+        <div class="cdrLab-inspector" id="cdrLab-inspector">
+          <h4 class="cdrLab-inspector-title" id="cdrLab-insp-title">
+            Hover or click any CDR loop or Framework Region (FR1&ndash;FR4) to inspect its origin and binding role
+          </h4>
+          <p class="cdrLab-inspector-body" id="cdrLab-insp-body">
+            <strong>Key Principle:</strong> CDR1 and CDR2 are encoded within the germline <strong>V gene segment</strong> (less variable), whereas <strong>CDR3</strong> is formed across the rearranged <strong>V&ndash;J</strong> or <strong>V&ndash;D&ndash;J</strong> junction via <strong>RAG1/2</strong> recombination and random nucleotide additions by <strong>TdT</strong>. Folding brings all three non-contiguous loops together at the binding tip.
+          </p>
         </div>
       </div>
     </section>
@@ -1638,6 +1530,568 @@
       recalculateRepertoire();
       renderQuiz();
     });
+  </script>
+
+  <script>
+  (() => {
+    const slider = document.getElementById("cdrLab-slider");
+    if (!slider) return;
+
+    const pctBadge = document.getElementById("cdrLab-pct");
+    const linearSvg = document.getElementById("cdrLab-linear-svg");
+    const foldSvg = document.getElementById("cdrLab-fold-svg");
+    const rightTitle = document.getElementById("cdrLab-right-title");
+    const rightSub = document.getElementById("cdrLab-right-sub");
+    const inspTitle = document.getElementById("cdrLab-insp-title");
+    const inspBody = document.getElementById("cdrLab-insp-body");
+    const toggleFR = document.getElementById("cdrLab-toggle-fr");
+    const toggleSS = document.getElementById("cdrLab-toggle-ss");
+    const modeBtns = document.querySelectorAll("[data-cdr-mode]");
+    const stageBtns = document.querySelectorAll("[data-cdr-stage]");
+
+    let state = {
+      progress: 0,
+      mode: "ig",
+      activeRegion: null,
+      showFR: true,
+      showSS: true,
+    };
+
+    const REGION_INFO = {
+      CDR1: {
+        title: "CDR1 (HV1) — Loop Between Strands B and C",
+        ig: "Encoded directly within the germline V gene segment (less variable than CDR3). Positioned between FR1 (strands A, B) and FR2 (strands C, C'). Folds to the outer edge of the antigen-binding tip alongside CDR2 and CDR3 to contribute to antigen affinity.",
+        tcr: "Encoded directly within the germline Vα or Vβ gene segment (less variable than CDR3). Positioned between FR1 and FR2. In the folded αβ TCR binding site, CDR1α and CDR1β frame the outer edges to recognize the MHC molecule.",
+      },
+      CDR2: {
+        title: "CDR2 (HV2) — Loop Between Strands C' and C''",
+        ig: "Encoded directly within the germline V gene segment (less variable than CDR3). Positioned between FR2 (strands C, C') and FR3 (strands C'', D, E, F). Folds next to CDR1 and CDR3 at one end of the two-sheet β-barrel to bind antigen.",
+        tcr: "Encoded directly within the germline Vα or Vβ gene segment (less variable than CDR3). Positioned between FR2 and FR3. In the folded αβ TCR binding site, CDR2α and CDR2β contact the α-helices of the MHC molecule.",
+      },
+      CDR3: {
+        title: "CDR3 (HV3) — Loop Between Strands F and G (Highest Variability)",
+        ig: "Does not exist intact in germline DNA. Assembled across the V–J junction (light chain) or V–D–J junction (heavy chain) during RAG1/2-mediated somatic recombination, with random nucleotides added by TdT. Forms the central contact loop of the antigen-binding site.",
+        tcr: "Does not exist intact in germline DNA. Assembled across the Vα–Jα or Vβ–Dβ–Jβ junction via RAG1/2 recombination and random nucleotide additions by TdT. Sits directly in the center of the V region to recognize the peptide loaded on the MHC molecule.",
+      },
+      FR1: {
+        title: "Framework Region 1 (FR1) — β-Strands A and B",
+        ig: "Encoded by the germline V gene segment. Forms antiparallel β-strands A and B in the D–E–B–A β-sheet. Strand B carries a conserved cysteine that forms a disulfide bond with strand F in FR3 to stabilize the immunoglobulin fold.",
+        tcr: "Encoded by the germline Vα or Vβ gene segment. Forms β-strands A and B of the structural β-sandwich scaffold, including the conserved disulfide bond anchor on strand B.",
+      },
+      FR2: {
+        title: "Framework Region 2 (FR2) — β-Strands C and C'",
+        ig: "Encoded by the germline V gene segment. Separates CDR1 (B–C loop) from CDR2 (C'–C'' loop) in linear DNA while forming core β-strands C and C' of the G–F–C–C'–C'' β-sheet.",
+        tcr: "Encoded by the germline Vα or Vβ gene segment. Separates CDR1 from CDR2 along the linear exon and forms structural β-strands C and C' of the TCR variable domain.",
+      },
+      FR3: {
+        title: "Framework Region 3 (FR3) — β-Strands C'', D, E, and F",
+        ig: "Encoded by the germline V gene segment. Spans four β-strands (C'', D, E, F) across both β-sheets and carries the partner cysteine on strand F for the conserved B–F disulfide bond.",
+        tcr: "Encoded by the germline Vα or Vβ gene segment. Forms structural β-strands C'', D, E, and F, anchoring CDR2 and CDR3 in proper 3D orientation.",
+      },
+      FR4: {
+        title: "Framework Region 4 (FR4) — β-Strand G (C-Terminal End)",
+        ig: "Encoded by the J gene segment after V–J or V–D–J rearrangement. Forms the final β-strand (G) adjacent to strand F, completing the G–F–C–C'–C'' sheet right after CDR3.",
+        tcr: "Encoded by the Jα or Jβ gene segment. Forms β-strand G immediately following the junctional CDR3 loop to complete the variable domain fold.",
+      },
+    };
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function updateInspector() {
+      if (!state.activeRegion) {
+        inspTitle.textContent =
+          "Hover or click any CDR loop or Framework Region (FR1–FR4) to inspect its origin and binding role";
+        inspBody.innerHTML =
+          state.mode === "ig"
+            ? "<strong>Antibody (Ig) Variable Region:</strong> CDR1 and CDR2 are encoded in the germline <strong>V gene segment</strong>, while <strong>CDR3</strong> is created at the rearranged <strong>V–J</strong> (light) or <strong>V–D–J</strong> (heavy) junction via <strong>RAG1/2</strong> and <strong>TdT</strong>. All six CDRs (V<sub>H</sub> + V<sub>L</sub>) cluster to bind antigen."
+            : "<strong>&alpha;&beta; TCR Variable Region:</strong> Like Ig genes, CDR1 and CDR2 are encoded in the germline <strong>V regions</strong> and recognize the <strong>MHC molecule</strong>, whereas hypervariable <strong>CDR3</strong> (diversified by <strong>RAG1/2</strong> and <strong>TdT</strong>) sits in the center to recognize the <strong>peptide loaded on MHC</strong>.";
+        return;
+      }
+      const info = REGION_INFO[state.activeRegion];
+      inspTitle.textContent = info.title;
+      inspBody.textContent = state.mode === "ig" ? info.ig : info.tcr;
+    }
+
+    function applyHighlightClasses() {
+      const allItems = document.querySelectorAll("[data-region]");
+      allItems.forEach((el) => {
+        const reg = el.getAttribute("data-region");
+        el.classList.remove("cdrLab-dimmed", "cdrLab-highlighted");
+        if (state.activeRegion) {
+          if (reg === state.activeRegion) {
+            el.classList.add("cdrLab-highlighted");
+          } else {
+            el.classList.add("cdrLab-dimmed");
+          }
+        }
+      });
+    }
+
+    function renderLinearSVG() {
+      const isIg = state.mode === "ig";
+      const segments = [
+        { id: "FR1", label: "A", fr: "FR1", x: 35, w: 34, type: "fr" },
+        { id: "FR1", label: "B", fr: "FR1", x: 69, w: 34, type: "fr" },
+        { id: "CDR1", label: "CDR1", fr: "", x: 103, w: 38, type: "cdr" },
+        { id: "FR2", label: "C", fr: "FR2", x: 141, w: 34, type: "fr" },
+        { id: "FR2", label: "C'", fr: "FR2", x: 175, w: 34, type: "fr" },
+        { id: "CDR2", label: "CDR2", fr: "", x: 209, w: 38, type: "cdr" },
+        { id: "FR3", label: "C''", fr: "FR3", x: 247, w: 32, type: "fr" },
+        { id: "FR3", label: "D", fr: "FR3", x: 279, w: 32, type: "fr" },
+        { id: "FR3", label: "E", fr: "FR3", x: 311, w: 32, type: "fr" },
+        { id: "FR3", label: "F", fr: "FR3", x: 343, w: 32, type: "fr" },
+        { id: "CDR3", label: "CDR3", fr: "", x: 375, w: 44, type: "cdr" },
+        { id: "FR4", label: "G", fr: "FR4", x: 419, w: 42, type: "fr" },
+      ];
+
+      let html = `
+        <text x="270" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+          Rearranged Variable Exon (${isIg ? "Ig Heavy / Light Chain" : "TCR α / β Chain"})
+        </text>
+        <line x1="15" y1="68" x2="525" y2="68" stroke="#64748b" stroke-width="2.5" />
+      `;
+
+      if (state.showFR) {
+        const frBrackets = [
+          { reg: "FR1", label: "FR1", x1: 37, x2: 101 },
+          { reg: "FR2", label: "FR2", x1: 143, x2: 207 },
+          { reg: "FR3", label: "FR3", x1: 249, x2: 373 },
+          { reg: "FR4", label: "FR4", x1: 421, x2: 459 },
+        ];
+        frBrackets.forEach((b) => {
+          const mid = (b.x1 + b.x2) / 2;
+          html += `
+            <g class="cdrLab-interactive" data-region="${b.reg}">
+              <path d="M ${b.x1} 102 L ${b.x1} 108 L ${b.x2} 108 L ${b.x2} 102" fill="none" stroke="#475569" stroke-width="1.5" />
+              <text x="${mid}" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${b.label}</text>
+            </g>
+          `;
+        });
+      }
+
+      segments.forEach((s) => {
+        const isCdr = s.type === "cdr";
+        const fill = isCdr ? "#dc2626" : "#fde047";
+        const stroke = isCdr ? "#991b1b" : "#854d0e";
+        const textFill = isCdr ? "#ffffff" : "#1e293b";
+        html += `
+          <g class="cdrLab-interactive" data-region="${s.id}">
+            <rect x="${s.x}" y="48" width="${s.w}" height="40" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+            <text x="${s.x + s.w / 2}" y="72" text-anchor="middle" font-size="${isCdr ? 10 : 11}" font-weight="700" fill="${textFill}">
+              ${s.label}
+            </text>
+          </g>
+        `;
+      });
+
+      html += `
+        <line x1="35" y1="90" x2="35" y2="178" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="388" y1="90" x2="365" y2="178" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="406" y1="90" x2="415" y2="178" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4 3" />
+        <line x1="461" y1="90" x2="485" y2="178" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4 3" />
+
+        <text x="270" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">
+          Germline Gene Segments &amp; RAG1/2 + TdT Junctional Assembly
+        </text>
+        <line x1="15" y1="198" x2="525" y2="198" stroke="#64748b" stroke-width="2.5" />
+
+        <rect x="20" y="184" width="10" height="28" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+        <text x="25" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">L</text>
+
+        <g class="cdrLab-interactive" data-region="FR1">
+          <rect x="35" y="178" width="68" height="40" fill="#fde047" stroke="#854d0e" stroke-width="1.5" />
+        </g>
+        <g class="cdrLab-interactive" data-region="CDR1">
+          <rect x="103" y="178" width="38" height="40" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+          <text x="122" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">CDR1</text>
+        </g>
+        <g class="cdrLab-interactive" data-region="FR2">
+          <rect x="141" y="178" width="68" height="40" fill="#fde047" stroke="#854d0e" stroke-width="1.5" />
+        </g>
+        <g class="cdrLab-interactive" data-region="CDR2">
+          <rect x="209" y="178" width="38" height="40" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+          <text x="228" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">CDR2</text>
+        </g>
+        <g class="cdrLab-interactive" data-region="FR3">
+          <rect x="247" y="178" width="110" height="40" fill="#fde047" stroke="#854d0e" stroke-width="1.5" />
+        </g>
+        <g class="cdrLab-interactive" data-region="CDR3">
+          <rect x="357" y="178" width="12" height="40" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        </g>
+        <text x="202" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">
+          ${isIg ? "V Gene Segment (Ig)" : "V Gene Segment (TCR)"}
+        </text>
+
+        <g class="cdrLab-interactive" data-region="CDR3">
+          <rect x="374" y="174" width="36" height="48" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 2" />
+          <text x="392" y="195" text-anchor="middle" font-size="9" font-weight="800" fill="#991b1b">(D) +</text>
+          <text x="392" y="207" text-anchor="middle" font-size="9" font-weight="800" fill="#991b1b">TdT</text>
+          <text x="392" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">RAG1/2 + TdT</text>
+        </g>
+
+        <g class="cdrLab-interactive" data-region="CDR3">
+          <rect x="415" y="178" width="14" height="40" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+        </g>
+        <g class="cdrLab-interactive" data-region="FR4">
+          <rect x="429" y="178" width="56" height="40" fill="#fde047" stroke="#854d0e" stroke-width="1.5" />
+          <text x="457" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">J</text>
+        </g>
+        <text x="450" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">
+          J Segment
+        </text>
+
+        <rect x="20" y="256" width="500" height="42" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2" />
+        <text x="270" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">
+          • CDR1 &amp; CDR2 are germline-encoded inside the V gene segment (lower variability).
+        </text>
+        <text x="270" y="290" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991b1b">
+          • CDR3 spans the rearranged V–(D)–J junction diversified by RAG1/2 &amp; TdT (highest variability).
+        </text>
+      `;
+
+      linearSvg.innerHTML = html;
+    }
+
+    function renderFoldSVG() {
+      const p = state.progress;
+      const isIg = state.mode === "ig";
+
+      const t1 = clamp(p / 50, 0, 1);
+      const sheetOpacity = 1 - clamp((p - 60) / 30, 0, 1);
+      const bindingOpacity = clamp((p - 55) / 35, 0, 1);
+
+      const strands = [
+        { id: "A", reg: "FR1", x0: 45, y0: 155, r0: 90, x1: 230, y1: 155, r1: 180 },
+        { id: "B", reg: "FR1", x0: 85, y0: 155, r0: 90, x1: 182, y1: 155, r1: 0 },
+        { id: "C", reg: "FR2", x0: 145, y0: 155, r0: 90, x1: 392, y1: 155, r1: 180 },
+        { id: "C'", reg: "FR2", x0: 185, y0: 155, r0: 90, x1: 440, y1: 155, r1: 0 },
+        { id: "C''", reg: "FR3", x0: 245, y0: 155, r0: 90, x1: 488, y1: 155, r1: 180 },
+        { id: "D", reg: "FR3", x0: 290, y0: 155, r0: 90, x1: 86, y1: 155, r1: 0 },
+        { id: "E", reg: "FR3", x0: 335, y0: 155, r0: 90, x1: 134, y1: 155, r1: 180 },
+        { id: "F", reg: "FR3", x0: 380, y0: 155, r0: 90, x1: 344, y1: 155, r1: 0 },
+        { id: "G", reg: "FR4", x0: 445, y0: 155, r0: 90, x1: 296, y1: 155, r1: 180 },
+      ];
+
+      let html = "";
+
+      if (sheetOpacity > 0.01) {
+        html += `<g opacity="${sheetOpacity.toFixed(2)}">`;
+
+        if (t1 > 0.3) {
+          html += `
+            <line x1="263" y1="35" x2="263" y2="275" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" opacity="${t1}" />
+            <text x="158" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569" opacity="${t1}">
+              β-Sheet 1 (D – E – B – A)
+            </text>
+            <text x="392" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569" opacity="${t1}">
+              β-Sheet 2 (G – F – C – C' – C'')
+            </text>
+          `;
+        }
+
+        if (t1 > 0.35) {
+          const loopOp = clamp((t1 - 0.35) / 0.65, 0, 1);
+          html += `
+            <g opacity="${loopOp.toFixed(2)}" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round">
+              <path d="M 230 218 C 230 245, 182 245, 182 218" />
+              <path d="M 392 218 C 392 245, 440 245, 440 218" />
+              <path d="M 488 218 L 488 262 L 86 262 L 86 218" />
+              <path d="M 86 92 C 86 65, 134 65, 134 92" />
+              <path d="M 134 218 L 134 250 L 344 250 L 344 218" />
+            </g>
+          `;
+        }
+
+        strands.forEach((s) => {
+          const cx = lerp(s.x0, s.x1, t1);
+          const cy = lerp(s.y0, s.y1, t1);
+          const rot = lerp(s.r0, s.r1, t1);
+          const h = lerp(34, 124, t1);
+          const w = lerp(22, 20, t1);
+
+          html += `
+            <g class="cdrLab-interactive" data-region="${s.reg}" transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rot.toFixed(1)})">
+              <polygon points="0,${-h / 2 - 8} ${w / 2 + 4},${-h / 2 + 8} ${w / 2},${-h / 2 + 8} ${w / 2},${h / 2} ${-w / 2},${h / 2} ${-w / 2},${-h / 2 + 8} ${-w / 2 - 4},${-h / 2 + 8}"
+                fill="#fde047" stroke="#854d0e" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b" transform="rotate(${-rot.toFixed(1)})">
+                ${s.id}
+              </text>
+            </g>
+          `;
+        });
+
+        const nx = lerp(22, 214, t1);
+        const ny = lerp(155, 86, t1);
+        const cxTerm = lerp(475, 280, t1);
+        const cyTerm = lerp(155, 224, t1);
+        html += `
+          <text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a">N</text>
+          <text x="${cxTerm.toFixed(1)}" y="${cyTerm.toFixed(1)}" font-size="11" font-weight="800" fill="#0f172a">C</text>
+        `;
+
+        if (state.showSS && t1 > 0.45) {
+          const ssOp = clamp((t1 - 0.45) / 0.55, 0, 1);
+          html += `
+            <g opacity="${ssOp.toFixed(2)}">
+              <line x1="182" y1="155" x2="344" y2="155" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="177" y="150" width="10" height="10" fill="#0f172a" />
+              <rect x="339" y="150" width="10" height="10" fill="#0f172a" />
+              <rect x="224" y="136" width="78" height="16" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+              <text x="263" y="147" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">S–S Bond (B–F)</text>
+            </g>
+          `;
+        }
+
+        const cdr1Path =
+          t1 < 0.2
+            ? `M 105 155 L 125 155`
+            : `M 182 92 C 182 42, 392 42, 392 92`;
+        const cdr2Path =
+          t1 < 0.2
+            ? `M 205 155 L 225 155`
+            : `M 440 92 C 440 52, 488 52, 488 92`;
+        const cdr3Path =
+          t1 < 0.2
+            ? `M 402 155 L 424 155`
+            : `M 344 92 C 344 58, 296 58, 296 92`;
+
+        const cdr1LabelX = lerp(115, 287, t1);
+        const cdr1LabelY = lerp(132, 40, t1);
+        const cdr2LabelX = lerp(215, 464, t1);
+        const cdr2LabelY = lerp(132, 48, t1);
+        const cdr3LabelX = lerp(413, 320, t1);
+        const cdr3LabelY = lerp(132, 56, t1);
+
+        html += `
+          <g class="cdrLab-interactive" data-region="CDR1">
+            <path d="${cdr1Path}" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" />
+            <text x="${cdr1LabelX.toFixed(1)}" y="${cdr1LabelY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">CDR1</text>
+          </g>
+          <g class="cdrLab-interactive" data-region="CDR2">
+            <path d="${cdr2Path}" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" />
+            <text x="${cdr2LabelX.toFixed(1)}" y="${cdr2LabelY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">CDR2</text>
+          </g>
+          <g class="cdrLab-interactive" data-region="CDR3">
+            <path d="${cdr3Path}" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" />
+            <text x="${cdr3LabelX.toFixed(1)}" y="${cdr3LabelY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">CDR3</text>
+          </g>
+        `;
+
+        html += `</g>`;
+      }
+
+      if (bindingOpacity > 0.01) {
+        html += `<g opacity="${bindingOpacity.toFixed(2)}">`;
+
+        if (isIg) {
+          html += `
+            <text x="280" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+              Folded Antibody Variable Region (V<tspan dy="3" font-size="9">H</tspan><tspan dy="-3"> + V</tspan><tspan dy="3" font-size="9">L</tspan><tspan dy="-3">): 6 CDR Loops Bind Antigen</tspan>
+            </text>
+
+            <path d="M 155 46 C 195 36, 365 36, 405 46 C 418 66, 392 92, 355 96 C 325 84, 305 104, 280 104 C 255 104, 235 84, 205 96 C 168 92, 142 66, 155 46 Z"
+              fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+            <text x="280" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">ANTIGEN LIGAND</text>
+            <text x="280" y="83" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e40af">(Affinity determined by complementarity to CDR1–3)</text>
+
+            <g class="cdrLab-interactive" data-region="FR1">
+              <rect x="135" y="148" width="128" height="128" rx="18" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" />
+              <text x="199" y="220" text-anchor="middle" font-size="14" font-weight="800" fill="#854d0e">V<tspan dy="3" font-size="10">L</tspan><tspan dy="-3"> Scaffold</tspan></text>
+              <text x="199" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a16207">(FR1–FR4 β-Barrel)</text>
+            </g>
+
+            <g class="cdrLab-interactive" data-region="FR3">
+              <rect x="297" y="148" width="128" height="128" rx="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+              <text x="361" y="220" text-anchor="middle" font-size="14" font-weight="800" fill="#854d0e">V<tspan dy="3" font-size="10">H</tspan><tspan dy="-3"> Scaffold</tspan></text>
+              <text x="361" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a16207">(FR1–FR4 β-Barrel)</text>
+            </g>
+
+            <g class="cdrLab-interactive" data-region="CDR2">
+              <path d="M 148 150 C 142 110, 174 106, 178 148" fill="none" stroke="#dc2626" stroke-width="7.5" stroke-linecap="round" />
+              <text x="150" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">CDR2<tspan dy="2" font-size="8">L</tspan></text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR1">
+              <path d="M 184 148 C 184 102, 216 102, 216 148" fill="none" stroke="#dc2626" stroke-width="7.5" stroke-linecap="round" />
+              <text x="200" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">CDR1<tspan dy="2" font-size="8">L</tspan></text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR3">
+              <path d="M 222 148 C 224 106, 256 106, 256 148" fill="none" stroke="#b91c1c" stroke-width="8.5" stroke-linecap="round" />
+              <text x="244" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">CDR3<tspan dy="2" font-size="8">L</tspan></text>
+            </g>
+
+            <g class="cdrLab-interactive" data-region="CDR3">
+              <path d="M 304 148 C 304 106, 336 106, 338 148" fill="none" stroke="#b91c1c" stroke-width="8.5" stroke-linecap="round" />
+              <text x="316" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">CDR3<tspan dy="2" font-size="8">H</tspan></text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR1">
+              <path d="M 344 148 C 344 102, 376 102, 376 148" fill="none" stroke="#dc2626" stroke-width="7.5" stroke-linecap="round" />
+              <text x="360" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">CDR1<tspan dy="2" font-size="8">H</tspan></text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR2">
+              <path d="M 382 148 C 386 106, 418 110, 412 150" fill="none" stroke="#dc2626" stroke-width="7.5" stroke-linecap="round" />
+              <text x="410" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">CDR2<tspan dy="2" font-size="8">H</tspan></text>
+            </g>
+
+            <text x="280" y="295" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">
+              All 6 hypervariable loops cluster at the binding tip to recognize intact antigen
+            </text>
+          `;
+        } else {
+          html += `
+            <text x="280" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+              Top-Down &alpha;&beta; TCR Footprint on Peptide–MHC Complex
+            </text>
+
+            <rect x="65" y="54" width="430" height="200" rx="28" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+            <rect x="92" y="72" width="376" height="34" rx="17" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+            <text x="425" y="93" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">MHC Helix</text>
+            <rect x="92" y="202" width="376" height="34" rx="17" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+            <text x="135" y="223" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">MHC Helix</text>
+
+            <rect x="105" y="136" width="350" height="36" rx="18" fill="#fef08a" stroke="#b45309" stroke-width="2" />
+            <text x="280" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350f">
+              LOADED ANTIGENIC PEPTIDE (Central Groove)
+            </text>
+
+            <g class="cdrLab-interactive" data-region="CDR2">
+              <path d="M 155 232 C 155 198, 215 198, 215 232" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" />
+              <rect x="148" y="236" width="74" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+              <text x="185" y="249" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">CDR2&alpha; (MHC)</text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR1">
+              <path d="M 122 182 C 145 142, 185 162, 165 204" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" />
+              <rect x="74" y="168" width="74" height="18" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+              <text x="111" y="181" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">CDR1&alpha; (MHC)</text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR3">
+              <path d="M 225 126 C 248 142, 248 166, 225 182" fill="none" stroke="#15803d" stroke-width="9" stroke-linecap="round" />
+              <rect x="185" y="106" width="90" height="19" rx="4" fill="#15803d" />
+              <text x="230" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">CDR3&alpha; (Peptide)</text>
+            </g>
+
+            <g class="cdrLab-interactive" data-region="CDR2">
+              <path d="M 330 76 C 330 110, 390 110, 390 76" fill="none" stroke="#9333ea" stroke-width="8" stroke-linecap="round" />
+              <rect x="323" y="54" width="74" height="18" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+              <text x="360" y="67" text-anchor="middle" font-size="10" font-weight="800" fill="#7e22ce">CDR2&beta; (MHC)</text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR1">
+              <path d="M 395 104 C 375 146, 415 166, 438 126" fill="none" stroke="#9333ea" stroke-width="8" stroke-linecap="round" />
+              <rect x="412" y="126" width="74" height="18" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+              <text x="449" y="139" text-anchor="middle" font-size="10" font-weight="800" fill="#7e22ce">CDR1&beta; (MHC)</text>
+            </g>
+            <g class="cdrLab-interactive" data-region="CDR3">
+              <path d="M 335 126 C 312 142, 312 166, 335 182" fill="none" stroke="#7e22ce" stroke-width="9" stroke-linecap="round" />
+              <rect x="285" y="183" width="90" height="19" rx="4" fill="#7e22ce" />
+              <text x="330" y="196" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">CDR3&beta; (Peptide)</text>
+            </g>
+
+            <text x="280" y="295" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">
+              CDR1 &amp; CDR2 recognize MHC helices; central CDR3&alpha; &amp; CDR3&beta; recognize loaded peptide
+            </text>
+          `;
+        }
+
+        html += `</g>`;
+      }
+
+      foldSvg.innerHTML = html;
+    }
+
+    function bindRegionHoverEvents() {
+      const items = document.querySelectorAll("[data-region]");
+      items.forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          state.activeRegion = el.getAttribute("data-region");
+          applyHighlightClasses();
+          updateInspector();
+        });
+        el.addEventListener("mouseleave", () => {
+          state.activeRegion = null;
+          applyHighlightClasses();
+          updateInspector();
+        });
+        el.addEventListener("click", () => {
+          const clicked = el.getAttribute("data-region");
+          state.activeRegion = state.activeRegion === clicked ? null : clicked;
+          applyHighlightClasses();
+          updateInspector();
+        });
+      });
+    }
+
+    function renderAll() {
+      const p = state.progress;
+      let stageDesc = "Linear Exon & Germline Segments";
+      if (p >= 25 && p < 75) stageDesc = "Two-Sheet β-Barrel Folding";
+      if (p >= 75) {
+        stageDesc =
+          state.mode === "ig"
+            ? "Active Ig Binding Site (VH + VL → Antigen)"
+            : "Active TCR Footprint (Vα + Vβ → Peptide + MHC)";
+      }
+      pctBadge.textContent = `${p}% — ${stageDesc}`;
+
+      if (p < 55) {
+        rightTitle.textContent = "2. Two-Sheet β-Sandwich Folding Topology";
+        rightSub.textContent =
+          "Scrub past 50% to see how strands D–E–B–A and G–F–C–C'–C'' bring CDR1, CDR2, and CDR3 together at one tip.";
+      } else if (state.mode === "ig") {
+        rightTitle.textContent = "2. Paired Antibody Binding Site (VH + VL)";
+        rightSub.textContent =
+          "All six CDR loops cluster into a continuous surface that determines antibody affinity for its antigen ligand.";
+      } else {
+        rightTitle.textContent = "2. Paired αβ TCR Binding Site (Vα + Vβ on Peptide–MHC)";
+        rightSub.textContent =
+          "Germline CDR1 & CDR2 frame the outer MHC helices while junctional CDR3α & CDR3β sit in the center over the peptide.";
+      }
+
+      stageBtns.forEach((btn) => {
+        const target = Number(btn.getAttribute("data-cdr-stage"));
+        btn.classList.toggle("active", Math.abs(p - target) <= 15);
+      });
+
+      renderLinearSVG();
+      renderFoldSVG();
+      bindRegionHoverEvents();
+      applyHighlightClasses();
+      updateInspector();
+    }
+
+    slider.addEventListener("input", (e) => {
+      state.progress = Number(e.target.value);
+      renderAll();
+    });
+
+    stageBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.progress = Number(btn.getAttribute("data-cdr-stage"));
+        slider.value = state.progress;
+        renderAll();
+      });
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.getAttribute("data-cdr-mode");
+        renderAll();
+      });
+    });
+
+    toggleFR.addEventListener("change", (e) => {
+      state.showFR = e.target.checked;
+      renderAll();
+    });
+
+    toggleSS.addEventListener("change", (e) => {
+      state.showSS = e.target.checked;
+      renderAll();
+    });
+
+    renderAll();
+  })();
   </script>
 </body>
 </html>
