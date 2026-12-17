@@ -41,189 +41,197 @@
       border-radius: 9999px;
     }
     /* === CDR LINEAR-TO-3D FOLDING SCRUBBER & SYNCED INSPECTOR === */
-.cdrLab-container {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  font-family: inherit;
-}
-
-.cdrLab-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-}
-
-.cdrLab-mode-group,
-.cdrLab-stage-btns,
-.cdrLab-layer-toggles {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.cdrLab-btn {
-  padding: 0.45rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #334155;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.cdrLab-btn:hover {
-  background: #f1f5f9;
-  border-color: #94a3b8;
-}
-
-.cdrLab-btn.active {
-  color: #ffffff;
-  background: #1e3a8a;
-  border-color: #1e3a8a;
-}
-
-.cdrLab-slider-box {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.9rem 1.25rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-}
-
-.cdrLab-slider-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.cdrLab-slider-label {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.cdrLab-slider-pct {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.15rem 0.55rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #1e3a8a;
-  background: #dbeafe;
-  border-radius: 999px;
-}
-
-.cdrLab-range {
-  width: 100%;
-  accent-color: #1e3a8a;
-  cursor: pointer;
-}
-
-.cdrLab-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 1.25rem;
-}
-
-@media (max-width: 920px) {
-  .cdrLab-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.cdrLab-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.1rem;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-}
-
-.cdrLab-card-title {
-  margin: 0 0 0.25rem 0;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.cdrLab-card-sub {
-  margin: 0 0 0.85rem 0;
-  font-size: 0.82rem;
-  color: #475569;
-  line-height: 1.4;
-}
-
-.cdrLab-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
-
-.cdrLab-interactive {
-  cursor: pointer;
-  transition: opacity 0.15s ease, filter 0.15s ease;
-}
-
-.cdrLab-dimmed {
-  opacity: 0.28;
-}
-
-.cdrLab-highlighted {
-  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.75));
-}
-
-.cdrLab-inspector {
-  padding: 1rem 1.25rem;
-  background: #f8fafc;
-  border-left: 4px solid #dc2626;
-  border-top: 1px solid #cbd5e1;
-  border-right: 1px solid #cbd5e1;
-  border-bottom: 1px solid #cbd5e1;
-  border-radius: 8px;
-}
-
-.cdrLab-inspector-title {
-  margin: 0 0 0.35rem 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.cdrLab-inspector-body {
-  margin: 0;
-  font-size: 0.86rem;
-  color: #334155;
-  line-height: 1.5;
-}
-
-.cdrLab-toggle-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #334155;
-  cursor: pointer;
-}
+    .cdrLab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      font-family: inherit;
+    }
+    .cdrLab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .cdrLab-mode-group,
+    .cdrLab-stage-btns,
+    .cdrLab-layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cdrLab-btn {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cdrLab-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .cdrLab-btn.active {
+      color: #ffffff;
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+    }
+    .cdrLab-slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.9rem 1.25rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .cdrLab-slider-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cdrLab-slider-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .cdrLab-slider-pct {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #dbeafe;
+      border-radius: 999px;
+    }
+    .cdrLab-range {
+      width: 100%;
+      accent-color: #1e3a8a;
+      cursor: pointer;
+    }
+    .cdrLab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 920px) {
+      .cdrLab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cdrLab-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.1rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .cdrLab-card-title {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .cdrLab-card-sub {
+      margin: 0 0 0.85rem 0;
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+    .cdrLab-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .cdrLab-interactive {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+    .cdrLab-dimmed {
+      opacity: 0.28;
+    }
+    .cdrLab-highlighted {
+      filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.75));
+    }
+    .cdrLab-inspector {
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+      border-left: 4px solid #dc2626;
+      border-top: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .cdrLab-inspector-title {
+      margin: 0 0 0.35rem 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .cdrLab-inspector-body {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .cdrLab-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    /* === SELF-ASSESSMENT FLASHCARD 3D FLIP === */
+    .flashcard-scene {
+      perspective: 1200px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -253,34 +261,25 @@
           Explore somatic recombination, CDR loop folding &amp; antigen/MHC recognition, the 12/23 RSS rule, <span class="text-amber-300 font-semibold">RAG1/2</span> &amp; <span class="text-emerald-300 font-semibold">TdT</span> mechanics, and repertoire mathematics.
         </p>
       </div>
-
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="copySourceCode()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-sm font-semibold shadow-md transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          Copy Single-File Code for GitHub
-        </button>
-      </div>
     </div>
 
     <!-- Navigation Tabs -->
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1">
       <div class="flex overflow-x-auto gap-2 pb-3 no-scrollbar" role="tablist">
         <button id="tab-btn-1" onclick="switchTab(1)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-900 shadow">
-          1. CDR Folding &amp; Antigen/MHC Binding
+          CDR folding
         </button>
         <button id="tab-btn-2" onclick="switchTab(2)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
-          2. 12/23 Rule &amp; RAG1/2 + TdT Sandbox
+          12/23 Rule
         </button>
         <button id="tab-btn-3" onclick="switchTab(3)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
-          3. Repertoire Math: Adding vs. Recombination + TdT
+          Repertoire calculation
         </button>
         <button id="tab-btn-4" onclick="switchTab(4)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
-          4. Student Concept Check
+          Knockout &amp; Clinical Simulator
         </button>
         <button id="tab-btn-5" onclick="switchTab(5)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
-          5. RAG1/2 vs. TdT Knockout (KO) Lab
+          Self-Assessment
         </button>
       </div>
     </nav>
@@ -290,7 +289,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: CDR FOLDING & ANTIGEN / MHC BINDING                          -->
+    <!-- TAB 1: CDR FOLDING                                                  -->
     <!-- =================================================================== -->
     <section id="tab-panel-1" class="space-y-6">
       <div class="cdrLab-container">
@@ -388,7 +387,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: 12/23 RULE & RAG1/2 + TdT RECOMBINATION SANDBOX              -->
+    <!-- TAB 2: 12/23 RULE                                                   -->
     <!-- =================================================================== -->
     <section id="tab-panel-2" class="hidden space-y-6">
       <!-- Top Locus Selector & RSS Anatomy Toggle -->
@@ -481,7 +480,7 @@
           <!-- Populated dynamically by JS -->
         </div>
 
-        <!-- Validation Banner (Shows Invalid 12/12 or 23/23 errors OR Valid 12/23 match) -->
+        <!-- Validation Banner -->
         <div id="recomb-feedback" class="p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 flex items-center gap-3">
           <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center shrink-0">?</span>
           <div>
@@ -489,7 +488,7 @@
           </div>
         </div>
 
-        <!-- Interactive 4-Step Molecular Mechanism (Unlocked on Valid 12/23 Pair) -->
+        <!-- Interactive 4-Step Molecular Mechanism -->
         <div id="mechanism-stepper" class="hidden border-t border-slate-200 pt-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -513,7 +512,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: REPERTOIRE MATH: ADDING VS. RECOMBINATION + TdT              -->
+    <!-- TAB 3: REPERTOIRE CALCULATION                                       -->
     <!-- =================================================================== -->
     <section id="tab-panel-3" class="hidden space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -534,7 +533,7 @@
         </div>
       </div>
 
-      <!-- Sliders for Functional Gene Segments (Exact Lecture Slide Ranges) -->
+      <!-- Sliders for Functional Gene Segments -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -564,7 +563,7 @@
               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">
                 Method A: Simply Adding Genes (No Recombination)
               </span>
-              <span id="math-sum-total" class="text-2xl font-extrabold text-rose-700 font-mono-code">143 chains</span>
+              <span id="math-sum-total" class="text-2xl font-extrabold text-rose-700 font-mono-code">141 segments</span>
             </div>
             <p id="math-sum-formula" class="text-xs text-slate-600 mt-2 font-mono-code bg-slate-50 p-2 rounded-lg border border-slate-200"></p>
             <p class="text-xs text-slate-600 mt-2">
@@ -578,7 +577,7 @@
               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800">
                 Method B: Combinatorial Somatic Recombination (V &times; D &times; J &times; Chain Pairing)
               </span>
-              <span id="math-comb-total" class="text-2xl font-extrabold text-indigo-700 font-mono-code">1,634,640</span>
+              <span id="math-comb-total" class="text-2xl font-extrabold text-indigo-700 font-mono-code">1,573,200</span>
             </div>
             <p id="math-comb-formula" class="text-xs text-slate-600 mt-2 font-mono-code bg-slate-50 p-2 rounded-lg border border-slate-200"></p>
             <p class="text-xs text-slate-600 mt-2">
@@ -586,7 +585,7 @@
             </p>
           </div>
 
-          <!-- Method C: Adding TdT Junctional Diversity (+ SHM for B Cells) -->
+          <!-- Method C: Adding TdT Junctional Diversity -->
           <div class="bg-slate-900 text-white rounded-2xl shadow-md border border-slate-800 p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
@@ -603,8 +602,6 @@
                   <div class="text-slate-300 mt-0.5">TdT adds 2–5 random nucleotides per coding end at junctions (CDR3), multiplying diversity by &gt;10<sup>4</sup>–10<sup>5</sup>&times;.</div>
                 </div>
               </label>
-
-              
             </div>
 
             <!-- Visual Comparison Bar -->
@@ -628,33 +625,9 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: STUDENT CONCEPT CHECK                                        -->
+    <!-- TAB 4: KNOCKOUT & CLINICAL SIMULATOR                                -->
     <!-- =================================================================== -->
     <section id="tab-panel-4" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900">Lecture Concept Check</h2>
-          <p class="text-sm text-slate-600 mt-1">Test your understanding of the lecture slides. Immediate explanations are provided for every question.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm font-extrabold">
-            Score: <span id="quiz-score">0</span> / <span id="quiz-total">6</span>
-          </div>
-          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
-            Reset Quiz
-          </button>
-        </div>
-      </div>
-
-      <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populated dynamically by JS -->
-      </div>
-    </section>
-
-<!-- =================================================================== -->
-    <!-- TAB 5: RAG1/2 VS. TdT KNOCKOUT (KO) EXPLORER                        -->
-    <!-- =================================================================== -->
-    <section id="tab-panel-5" class="hidden space-y-6">
       <!-- Header & Genotype Selector -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -770,13 +743,150 @@
         </div>
       </div>
     </section>
-    
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: SELF-ASSESSMENT (FLASHCARDS + MULTIPLE CHOICE)                -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-5" class="hidden space-y-6">
+      <!-- Top Self-Assessment Header -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800">
+            Active Recall &amp; Mastery Check
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Self-Assessment: Flashcards &amp; Multiple Choice</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Review core definitions with interactive flip flashcards, then check your understanding with multiple-choice questions strictly covering the lab modules.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-extrabold">
+            Flashcards Mastered: <span id="fc-mastered-count">0</span> / <span id="fc-total-count">10</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-extrabold">
+            MCQ Score: <span id="quiz-score">0</span> / <span id="quiz-total">8</span>
+          </div>
+          <button onclick="resetSelfAssessment()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- PART 1: INTERACTIVE FLASHCARDS -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Part 1: Concept Flashcards</h3>
+            <p class="text-xs text-slate-500">Click the card to flip between prompt and answer, or switch to grid view to inspect all cards.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="fc-view-deck-btn" onclick="setFlashcardView('deck')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">
+              Deck View
+            </button>
+            <button id="fc-view-grid-btn" onclick="setFlashcardView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              All Cards Grid
+            </button>
+            <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              Shuffle Deck
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Deck Interactive View -->
+        <div id="fc-deck-wrapper" class="max-w-3xl mx-auto space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span id="fc-counter">Card 1 of 10</span>
+            <span id="fc-mastered-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Mastered</span>
+          </div>
+
+          <div class="flashcard-scene">
+            <div id="flashcard-inner" class="flashcard-inner" onclick="flipCurrentFlashcard()">
+              <!-- Front Face -->
+              <div class="flashcard-face bg-slate-900 text-white border border-slate-800 shadow-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fc-front-topic" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                    CDR folding
+                  </span>
+                  <span class="text-[11px] text-slate-400 font-medium">Front &bull; Click to flip</span>
+                </div>
+                <div id="fc-front-text" class="text-base sm:text-lg font-bold text-center px-2 leading-snug">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="text-center text-[11px] text-slate-400">
+                  Tap card to reveal answer
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="flashcard-face flashcard-back bg-indigo-50 text-slate-900 border-2 border-indigo-300 shadow-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fc-back-topic" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white">
+                    Answer
+                  </span>
+                  <span class="text-[11px] text-indigo-700 font-semibold">Back &bull; Click to flip</span>
+                </div>
+                <div id="fc-back-text" class="text-sm sm:text-base text-slate-800 leading-relaxed px-2">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="text-center text-[11px] text-indigo-600 font-medium">
+                  Tap card to return to question
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deck Navigation & Mastery Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+              &larr; Previous
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="flipCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm cursor-pointer">
+                Flip Card
+              </button>
+              <button id="fc-toggle-master-btn" onclick="toggleMasterCurrentCard()" class="px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer">
+                Mark as Mastered
+              </button>
+            </div>
+
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+              Next &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- All Cards Grid View -->
+        <div id="fc-grid-wrapper" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- PART 2: MULTIPLE CHOICE QUESTIONS -->
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Part 2: Multiple-Choice Concept Check</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Select an option for each question to receive immediate feedback and explanations.</p>
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold self-start sm:self-auto cursor-pointer">
+            Reset Multiple Choice
+          </button>
+        </div>
+
+        <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>Ig &amp; TCR Gene Rearrangement Interactive Study Tool &bull; Strictly aligned with Lecture 2.3</span>
+      <span>Ig &amp; TCR Gene Rearrangement Interactive Study Tool</span>
       <span>Enzymes covered: <strong>RAG1/2</strong> &amp; <strong>TdT</strong></span>
     </div>
   </footer>
@@ -786,7 +896,7 @@
   <!-- ===================================================================== -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. TAB NAVIGATION & GITHUB SINGLE-FILE COPY UTILITY
+    // 1. TAB NAVIGATION & TOAST UTILITY
     // -------------------------------------------------------------------------
     function switchTab(tabIndex) {
       for (let i = 1; i <= 5; i++) {
@@ -818,152 +928,8 @@
       }, 2800);
     }
 
-    function copySourceCode() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const textarea = document.createElement('textarea');
-      textarea.value = fullHtml;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Full single-file HTML code copied! Ready to paste into GitHub.');
-      } catch (err) {
-        showToast('Unable to copy automatically—please select and copy from page source.');
-      }
-      document.body.removeChild(textarea);
-    }
-
     // -------------------------------------------------------------------------
-    // 2. TAB 1: CDR FOLDING & ANTIGEN / MHC BINDING
-    // -------------------------------------------------------------------------
-    let igIsFolded = true;
-    let tcrIsDocked = true;
-
-    function setCdrMode(mode) {
-      const igBtn = document.getElementById('cdr-mode-ig');
-      const tcrBtn = document.getElementById('cdr-mode-tcr');
-      const igContainer = document.getElementById('cdr-ig-container');
-      const tcrContainer = document.getElementById('cdr-tcr-container');
-
-      if (mode === 'ig') {
-        igBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-        igBtn.classList.remove('text-slate-600');
-        tcrBtn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-        tcrBtn.classList.add('text-slate-600');
-        igContainer.classList.remove('hidden');
-        tcrContainer.classList.add('hidden');
-        tcrContainer.classList.remove('grid');
-      } else {
-        tcrBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-        tcrBtn.classList.remove('text-slate-600');
-        igBtn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-        igBtn.classList.add('text-slate-600');
-        igContainer.classList.add('hidden');
-        tcrContainer.classList.remove('hidden');
-        tcrContainer.classList.add('grid');
-      }
-    }
-
-    function updateIgFold(val) {
-      const num = parseInt(val, 10);
-      const foldedGroup = document.getElementById('ig-folded-group');
-      const unfoldedGroup = document.getElementById('ig-unfolded-group');
-      const toggleBtn = document.getElementById('fold-toggle-btn');
-
-      foldedGroup.setAttribute('opacity', (num / 100).toFixed(2));
-      unfoldedGroup.setAttribute('opacity', ((100 - num) / 100).toFixed(2));
-
-      if (num >= 50) {
-        igIsFolded = true;
-        toggleBtn.textContent = 'Unfold to Linear';
-      } else {
-        igIsFolded = false;
-        toggleBtn.textContent = 'Fold into 3D V-Domain';
-      }
-    }
-
-    function toggleIgFold() {
-      const slider = document.getElementById('fold-slider');
-      const target = igIsFolded ? 0 : 100;
-      slider.value = target;
-      updateIgFold(target);
-    }
-
-    const igPartDetails = {
-      CDR1: {
-        badge: 'HV1 / CDR1 Loop',
-        badgeClass: 'bg-rose-100 text-rose-800',
-        title: 'CDR1 (HV1): Encoded Within the V Gene Segment',
-        desc: 'CDR1 is located between framework &beta;-strands B and C. Although it is encoded directly inside the inherited <strong>V gene segment</strong>, protein folding brings it right alongside CDR2 and CDR3 at the tip of the variable domain to contact the antigen.'
-      },
-      CDR2: {
-        badge: 'HV2 / CDR2 Loop',
-        badgeClass: 'bg-rose-100 text-rose-800',
-        title: 'CDR2 (HV2): Encoded Within the V Gene Segment',
-        desc: 'CDR2 connects &beta;-strands C\' and C\'\'. Like CDR1, its sequence is encoded within the germline <strong>V gene segment</strong>, and 3D folding brings it into the antigen-binding site.'
-      },
-      CDR3: {
-        badge: 'HV3 / CDR3 Loop',
-        badgeClass: 'bg-rose-600 text-white',
-        title: 'CDR3: Highest Diversity & Junctional Origin',
-        desc: 'In light chains, <strong>CDR3</strong> is encoded at the <strong>V–J junction</strong> with additional nucleotides added during recombination. In heavy chains, CDR3 is composed of the entire <strong>D gene segment</strong> plus additional junctional DNA on both ends (V–D and D–J junctions).'
-      },
-      FR1: {
-        badge: 'Framework Regions FR1–FR4',
-        badgeClass: 'bg-amber-100 text-amber-900',
-        title: 'FR1–FR4: Antiparallel &beta;-Strands (A, B, C, C\', C\'\', D, E, F, G)',
-        desc: 'The less-variable framework regions (FR1, FR2, FR3, FR4) fold into two antiparallel &beta;-sheets linked by a conserved disulfide bond between strands B and F. This rigid &beta;-barrel scaffold projects the three non-contiguous CDR loops together to bind antigen.'
-      }
-    };
-    igPartDetails.FR2 = igPartDetails.FR1;
-    igPartDetails.FR3 = igPartDetails.FR1;
-    igPartDetails.FR4 = igPartDetails.FR1;
-
-    function selectIgPart(partKey) {
-      const info = igPartDetails[partKey];
-      if (!info) return;
-      const badge = document.getElementById('ig-detail-badge');
-      badge.textContent = info.badge;
-      badge.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase ${info.badgeClass}`;
-      document.getElementById('ig-detail-title').textContent = info.title;
-      document.getElementById('ig-detail-desc').innerHTML = info.desc;
-    }
-
-    function toggleTcrDock() {
-      const group = document.getElementById('tcr-loops-group');
-      const btn = document.getElementById('tcr-dock-btn');
-      tcrIsDocked = !tcrIsDocked;
-      if (tcrIsDocked) {
-        group.setAttribute('transform', 'translate(380, 185)');
-        btn.textContent = 'Separate TCR from Peptide-MHC';
-      } else {
-        group.setAttribute('transform', 'translate(380, 130)');
-        btn.textContent = 'Dock TCR onto Peptide-MHC';
-      }
-    }
-
-    function selectTcrPart(type) {
-      const badge = document.getElementById('tcr-detail-badge');
-      const title = document.getElementById('tcr-detail-title');
-      const desc = document.getElementById('tcr-detail-desc');
-
-      if (type === 'MHC_CDR') {
-        badge.textContent = 'Outer Loops: CDR1 & CDR2 (α and β)';
-        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800';
-        title.textContent = 'CDR1 and CDR2 Allow Recognition of MHC Molecules';
-        desc.innerHTML = 'Like Ig genes, TCR <strong>CDR1 and CDR2</strong> (on both &alpha; and &beta; chains) are less variable because they are encoded directly within the inherited <strong>V gene segments</strong>. Spatially, they sit over the &alpha;-helices of the <strong>MHC molecule</strong> to anchor MHC restriction.';
-      } else {
-        badge.textContent = 'Central Loops: CDR3α & CDR3β';
-        badge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase bg-purple-100 text-purple-800';
-        title.textContent = 'CDR3α and CDR3β Recognize the Peptide Loaded on MHC';
-        desc.innerHTML = 'Located directly in the center of the TCR variable region, <strong>CDR3&alpha;</strong> (V&alpha;–J&alpha; junction) and <strong>CDR3&beta;</strong> (V&beta;–D&beta;–J&beta; junctions) are hyper-diversified by <strong>TdT</strong> random nucleotide addition and directly contact the <strong>peptide loaded on the MHC</strong>.';
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // 3. TAB 2: 12/23 RULE & RAG1/2 + TdT SANDBOX
+    // 2. TAB 2: 12/23 RULE & RAG1/2 + TdT SANDBOX
     // -------------------------------------------------------------------------
     const lociData = {
       IgH: {
@@ -1003,7 +969,7 @@
       },
       TCRB: {
         title: 'Human TCR β-Chain Locus (Germline DNA — Thymus)',
-        subtitle: 'Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ has 12-bp on 5\' and 23-bp on 3\'!',
+        subtitle: 'Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ has 12-bp on 5' and 23-bp on 3'!',
         segments: [
           { id: 'VB1', label: 'Vβ1', type: 'V', leftRss: null, rightRss: 23, color: 'bg-rose-600 text-white' },
           { id: 'VB2', label: 'Vβ2', type: 'V', leftRss: null, rightRss: 23, color: 'bg-rose-600 text-white' },
@@ -1063,13 +1029,11 @@
         const isSelected = selectedSegIndices.includes(idx);
         const ringClass = isSelected ? 'ring-4 ring-indigo-500 scale-105' : '';
 
-        // Left RSS triangle if present
         if (seg.leftRss) {
           const rssBg = seg.leftRss === 23 ? 'bg-purple-600 text-white' : 'bg-orange-500 text-white';
           html += `<div class="px-2 py-2 ${rssBg} text-[11px] font-extrabold rounded-l-lg shadow-sm select-none" title="${seg.leftRss}-bp spacer RSS">&lt;${seg.leftRss}</div>`;
         }
 
-        // Gene Segment Box
         const roundedLeft = seg.leftRss ? '' : 'rounded-l-xl';
         const roundedRight = seg.rightRss ? '' : 'rounded-r-xl';
         html += `
@@ -1078,13 +1042,11 @@
           </button>
         `;
 
-        // Right RSS triangle if present
         if (seg.rightRss) {
           const rssBg = seg.rightRss === 23 ? 'bg-purple-600 text-white' : 'bg-orange-500 text-white';
           html += `<div class="px-2 py-2 ${rssBg} text-[11px] font-extrabold rounded-r-lg shadow-sm select-none" title="${seg.rightRss}-bp spacer RSS">${seg.rightRss}&gt;</div>`;
         }
 
-        // DNA Intron Line connector
         if (idx < locus.segments.length - 1) {
           html += `<div class="w-8 h-1.5 bg-slate-300 mx-1 rounded-full"></div>`;
         }
@@ -1161,7 +1123,6 @@
       const seg2 = locus.segments[secondIdx];
       const fb = document.getElementById('recomb-feedback');
 
-      // 1. Check same segment type (e.g. V1 + V2, D1 + D2, J1 + J2)
       if (seg1.type === seg2.type) {
         fb.className = 'p-4 rounded-xl bg-rose-50 border border-rose-300 text-sm text-rose-900 flex items-center gap-3';
         fb.innerHTML = `
@@ -1175,11 +1136,8 @@
         return;
       }
 
-      // The 3' RSS of the upstream segment (seg1.rightRss) pairs with the 5' RSS of the downstream segment (seg2.leftRss)
       const rss1 = seg1.rightRss;
       const rss2 = seg2.leftRss;
-
-      // 2. Check 12/23 compatibility
       const isCompatible = (rss1 === 12 && rss2 === 23) || (rss1 === 23 && rss2 === 12);
 
       if (!isCompatible) {
@@ -1195,7 +1153,6 @@
         return;
       }
 
-      // 3. Valid 12/23 pair!
       fb.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm text-emerald-950 flex items-center gap-3';
       fb.innerHTML = `
         <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0">&check;</span>
@@ -1211,8 +1168,8 @@
 
     function randomizeTdT() {
       const bases = ['A', 'T', 'C', 'G'];
-      const len1 = Math.floor(Math.random() * 4) + 2; // 2 to 5 nucleotides per slide
-      const len2 = Math.floor(Math.random() * 4) + 2; // 2 to 5 nucleotides per slide
+      const len1 = Math.floor(Math.random() * 4) + 2;
+      const len2 = Math.floor(Math.random() * 4) + 2;
       tdtLeftBases = Array.from({ length: len1 }, () => bases[Math.floor(Math.random() * 4)]);
       tdtRightBases = Array.from({ length: len2 }, () => bases[Math.floor(Math.random() * 4)]);
       setMechStep(3);
@@ -1247,23 +1204,18 @@
               The <strong>RAG1/2</strong> complex recognizes the ${seg1.rightRss}-bp RSS next to <strong>${seg1.label}</strong> and the ${seg2.leftRss}-bp RSS next to <strong>${seg2.label}</strong>. Alignment of the two RSS regions loops out all intervening germline DNA between them.
             </p>
             <svg viewBox="0 0 680 190" class="w-full h-auto bg-slate-950 rounded-xl border border-slate-800 p-2">
-              <!-- Looped intervening DNA -->
               <path d="M295,125 C240,20 440,20 385,125" fill="none" stroke="#64748b" stroke-width="6" stroke-dasharray="6 4" />
               <text x="340" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">Intervening DNA Loop (to be deleted)</text>
-              <!-- Chromosome arms -->
               <line x1="60" y1="145" x2="295" y2="145" stroke="#cbd5e1" stroke-width="6" />
               <line x1="385" y1="145" x2="620" y2="145" stroke="#cbd5e1" stroke-width="6" />
-              <!-- Seg 1 & RSS -->
               <rect x="200" y="128" width="70" height="34" rx="6" fill="#e11d48" />
               <text x="235" y="149" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${seg1.label}</text>
               <polygon points="270,128 305,145 270,162" fill="${seg1.rightRss === 23 ? '#9333ea' : '#f97316'}" />
               <text x="283" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${seg1.rightRss}</text>
-              <!-- Seg 2 & RSS -->
               <polygon points="410,128 375,145 410,162" fill="${seg2.leftRss === 23 ? '#9333ea' : '#f97316'}" />
               <text x="397" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${seg2.leftRss}</text>
               <rect x="410" y="128" width="70" height="34" rx="6" fill="#eab308" />
               <text x="445" y="149" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${seg2.label}</text>
-              <!-- RAG1/2 Complex Halo -->
               <ellipse cx="340" cy="145" rx="78" ry="32" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 3" />
               <text x="340" y="185" text-anchor="middle" font-size="11" font-weight="800" fill="#38bdf8">RAG1/2 Complex Synapsing 12-RSS &amp; 23-RSS</text>
             </svg>
@@ -1368,7 +1320,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 4. TAB 3: REPERTOIRE MATH: ADDING VS. RECOMBINATION + TdT
+    // 3. TAB 3: REPERTOIRE CALCULATION
     // -------------------------------------------------------------------------
     let mathMode = 'ig';
     const mathValues = {
@@ -1503,142 +1455,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. TAB 4: STUDENT CONCEPT CHECK (STRICTLY LECTURE-BASED)
-    // -------------------------------------------------------------------------
-    const quizQuestions = [
-      {
-        q: '1. According to the 12/23 rule, why can a VH gene segment NOT join directly to a JH gene segment in the human Ig heavy-chain locus?',
-        options: [
-          'Both VH and JH are flanked by 23-bp spacer RSSs, and RAG1/2 can only join a 12-bp spacer RSS to a 23-bp spacer RSS.',
-          'Both VH and JH are flanked by 12-bp spacer RSSs.',
-          'TdT blocks VH from binding to JH until somatic hypermutation occurs.',
-          'JH segments are located on a different chromosome from VH segments.'
-        ],
-        answer: 0,
-        explanation: 'In the heavy chain, VH has a 23-bp RSS and JH also has a 23-bp RSS, whereas DH is flanked on both sides by 12-bp RSSs. The 12/23 rule enforces proper VDJ order (D-J then V-DJ).'
-      },
-      {
-        q: '2. Which enzyme adds 2–5 random N-nucleotides to single-stranded coding ends during V(D)J recombination to dramatically expand CDR3 diversity?',
-        options: [
-          'RAG1/2',
-          'Terminal deoxynucleotidyl transferase (TdT)',
-          'RNA Polymerase',
-          'Reverse transcriptase'
-        ],
-        answer: 1,
-        explanation: 'RAG1/2 recognizes the 12/23 RSSs and cleaves the DNA, whereas TdT adds 2–5 random N-nucleotides per end at the coding junctions.'
-      },
-      {
-        q: '3. When a forward-oriented V segment recombines with a downstream J segment, what happens to the intervening germline DNA and the two RSSs?',
-        options: [
-          'They are translated into the constant (C) region.',
-          'They are looped out and excised from the chromosome as extrachromosomal circular DNA containing the signal joint.',
-          'They become CDR1 and CDR2.',
-          'They are converted into the leader peptide (L).'
-        ],
-        answer: 1,
-        explanation: 'Alignment of the 12-RSS and 23-RSS loops out the intervening DNA, which is excised as extrachromosomal circular DNA carrying the precise signal joint.'
-      },
-      {
-        q: '4. In an αβ T-cell receptor (TCR), which CDR loops recognize the MHC molecule versus the loaded antigenic peptide?',
-        options: [
-          'CDR3α and CDR3β recognize the MHC molecule; CDR1 and CDR2 recognize the peptide.',
-          'CDR1 and CDR2 recognize the MHC molecule; central CDR3α and CDR3β recognize the peptide loaded on the MHC.',
-          'Only the β chain contacts peptide-MHC; the α chain remains unbound.',
-          'TCRs bind free soluble antigen without MHC.'
-        ],
-        answer: 1,
-        explanation: 'Like Ig genes, TCR CDR1 and CDR2 are V-encoded and less variable, allowing recognition of the MHC molecule. Central CDR3 loops recognize the peptide loaded in the MHC groove.'
-      },
-      {
-        q: '5. Which chains contain a Diversity (D) gene segment in addition to V and J segments?',
-        options: [
-          'Ig κ light chain and TCR α chain',
-          'Ig Heavy (H) chain and TCR β chain',
-          'Ig λ light chain and TCR α chain',
-          'All Ig and TCR chains contain D segments'
-        ],
-        answer: 1,
-        explanation: 'Ig Heavy (H) chain and TCR β chain undergo two joining events (D–J then V–DJ), whereas Ig κ, Ig λ, and TCR α undergo a single V–J joining event.'
-      },
-      {
-        q: '6. In mature activated B cells, what additional process further enhances immunoglobulin diversity after V(D)J rearrangement?',
-        options: [
-          'Somatic hypermutation',
-          'Thymic selection',
-          'Addition of new D gene segments to germline DNA',
-          'Deletion of the constant region'
-        ],
-        answer: 0,
-        explanation: 'As noted on Slide 1, Ig diversity generated by somatic recombination during B-cell formation in the bone marrow is further enhanced by somatic hypermutation in mature activated B cells.'
-      }
-    ];
-
-    let quizAnswered = {};
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      document.getElementById('quiz-total').textContent = quizQuestions.length;
-      container.innerHTML = quizQuestions.map((item, qIdx) => {
-        const chosen = quizAnswered[qIdx];
-        const optionsHtml = item.options.map((opt, oIdx) => {
-          let btnClass = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
-          if (chosen !== undefined) {
-            if (oIdx === item.answer) {
-              btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
-            } else if (oIdx === chosen) {
-              btnClass = 'bg-rose-50 border-rose-500 text-rose-950';
-            } else {
-              btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
-            }
-          }
-          return `
-            <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
-              <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
-            </button>
-          `;
-        }).join('');
-
-        const feedbackHtml = chosen !== undefined ? `
-          <div class="mt-3 p-3 rounded-xl text-xs ${chosen === item.answer ? 'bg-emerald-100/70 text-emerald-950' : 'bg-rose-100/70 text-rose-950'}">
-            <strong>${chosen === item.answer ? 'Correct!' : 'Not quite.'}</strong> ${item.explanation}
-          </div>
-        ` : '';
-
-        return `
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 leading-snug mb-3">${item.q}</h3>
-              <div class="space-y-2">${optionsHtml}</div>
-            </div>
-            ${feedbackHtml}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function answerQuiz(qIdx, oIdx) {
-      if (quizAnswered[qIdx] !== undefined) return;
-      quizAnswered[qIdx] = oIdx;
-      let score = 0;
-      Object.keys(quizAnswered).forEach(k => {
-        if (quizAnswered[k] === quizQuestions[k].answer) score++;
-      });
-      document.getElementById('quiz-score').textContent = score;
-      renderQuiz();
-    }
-
-    function resetQuiz() {
-      quizAnswered = {};
-      document.getElementById('quiz-score').textContent = '0';
-      renderQuiz();
-    }
-
-    // -------------------------------------------------------------------------
-    // INITIALIZATION ON LOAD
-    // -------------------------------------------------------------------------
-    // -------------------------------------------------------------------------
-    // 6. TAB 5: RAG1/2 VS. TdT KNOCKOUT (KO) LAB
+    // 4. TAB 4: KNOCKOUT & CLINICAL SIMULATOR
     // -------------------------------------------------------------------------
     const koGenotypes = {
       WT: {
@@ -1664,7 +1481,7 @@
       RAG_KO: {
         badge: 'RAG1/2 Knockout (RAG1/2⁻/⁻)',
         bannerClass: 'bg-rose-50 border-rose-300 text-rose-950',
-        summary: 'Complete failure to initiate V(D)J somatic recombination in both bone marrow (Ig) and thymus (TCR). lymphocytes arrest early and undergo apoptosis.',
+        summary: 'Complete failure to initiate V(D)J somatic recombination in both bone marrow (Ig) and thymus (TCR). Lymphocytes arrest early and undergo apoptosis.',
         ragStatus: 'KNOCKED OUT — Cannot recognize 12/23 RSSs or cleave DNA. No hairpins or extrachromosomal DNA circles are formed.',
         ragOk: false,
         tdtStatus: 'IDLE (NO SUBSTRATE) — Even though TdT enzyme is present, RAG1/2 never generates cut coding ends for TdT to modify.',
@@ -1884,15 +1701,390 @@
     }
 
     // -------------------------------------------------------------------------
+    // 5. TAB 5: SELF-ASSESSMENT (FLASHCARDS + MULTIPLE CHOICE — STRICTLY FROM TABS 1-4)
+    // -------------------------------------------------------------------------
+    const baseFlashcards = [
+      {
+        id: 1,
+        topic: 'CDR folding',
+        front: 'Where are CDR1, CDR2, and CDR3 encoded in DNA, and how do they compare in variability?',
+        back: '<strong>CDR1 and CDR2</strong> are encoded directly within the germline <strong>V gene segment</strong> (lower variability). <strong>CDR3</strong> does not exist intact in germline DNA; it is assembled across the rearranged <strong>V–J</strong> or <strong>V–D–J</strong> junction via <strong>RAG1/2</strong> and <strong>TdT</strong> (highest variability).'
+      },
+      {
+        id: 2,
+        topic: 'CDR folding',
+        front: 'What are Framework Regions (FR1–FR4), and what structural fold do they form?',
+        back: '<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from the V segment; FR4 / &beta;-strand G from the J segment) that fold into two antiparallel <strong>&beta;-sheets</strong> (<strong>D–E–B–A</strong> and <strong>G–F–C–C'–C''</strong>) stabilized by a conserved <strong>disulfide bond (S–S)</strong> between &beta;-strands <strong>B and F</strong>.'
+      },
+      {
+        id: 3,
+        topic: 'CDR folding',
+        front: 'In an &alpha;&beta; TCR bound to a peptide–MHC complex, which CDR loops contact the MHC helices versus the loaded peptide?',
+        back: 'Outer germline-encoded <strong>CDR1 and CDR2</strong> (&alpha; and &beta;) recognize the <strong>MHC molecule</strong> (&alpha;-helices), whereas central junctional <strong>CDR3&alpha; and CDR3&beta;</strong> recognize the <strong>loaded antigenic peptide</strong>.'
+      },
+      {
+        id: 4,
+        topic: '12/23 Rule',
+        front: 'What are the three parts of a Recombination Signal Sequence (RSS), and what is the 12/23 Rule?',
+        back: 'An RSS consists of a conserved <strong>7-nt Heptamer</strong> (<code>CACAGTG</code>), a non-conserved <strong>12-bp or 23-bp Spacer</strong>, and a conserved <strong>9-nt Nonamer</strong> (<code>ACAAAAACC</code>). Under the <strong>12/23 Rule</strong>, RAG1/2 can <em>only</em> join a <strong>12-bp spacer RSS</strong> to a <strong>23-bp spacer RSS</strong>.'
+      },
+      {
+        id: 5,
+        topic: '12/23 Rule',
+        front: 'Which Ig and TCR chains contain Diversity (D) gene segments, and how are Constant (C) regions joined?',
+        back: '<strong>Ig Heavy (H)</strong> and <strong>TCR &beta;</strong> chains contain <strong>D segments</strong> (undergoing two joins: D–J then V–DJ), whereas <strong>Ig &kappa;, Ig &lambda;, and TCR &alpha;</strong> have only V and J segments. <strong>Constant (C) regions</strong> lack RSSs and are joined later via <strong>RNA splicing</strong> of the primary transcript RNA.'
+      },
+      {
+        id: 6,
+        topic: '12/23 Rule',
+        front: 'What happens during Step 2 and Step 3 of RAG1/2 + TdT recombination?',
+        back: '<strong>RAG1/2</strong> cleaves the coding/RSS borders, forming <strong>DNA hairpins</strong> at chromosomal coding ends and excising the intervening DNA as <strong>extrachromosomal circular DNA</strong> (signal joint). When hairpins open, palindromic <strong>P-nucleotides</strong> form and <strong>TdT</strong> adds <strong>2–5 random N-nucleotides</strong> per coding end.'
+      },
+      {
+        id: 7,
+        topic: 'Repertoire calculation',
+        front: 'Why does simply adding inherited gene segments fail to explain the ~10¹¹ receptor repertoire, and how do recombination + TdT reach it?',
+        back: 'Simply adding inherited segments yields only <strong>~141–203 segments</strong>. Multiplying <strong>V &times; (D) &times; J across paired chains</strong> produces <strong>~10<sup>6</sup></strong> combinations, and <strong>TdT N-nucleotide addition</strong> multiplies diversity by <strong>&gt;10<sup>4</sup>–10<sup>5</sup>&times;</strong> to reach <strong>&ge; 10<sup>11</sup></strong> receptors.'
+      },
+      {
+        id: 8,
+        topic: 'Repertoire calculation',
+        front: 'What are the functional human gene segment counts for TCR &alpha; and TCR &beta; chains?',
+        back: '<strong>TCR &alpha;</strong>: 70–80 V&alpha; and 61 J&alpha;. <strong>TCR &beta;</strong>: 52 V&beta;, 2 D&beta; (D&beta;1 + D&beta;2), and 13 J&beta; (J&beta;1&times;6 + J&beta;2&times;7).'
+      },
+      {
+        id: 9,
+        topic: 'Knockout & Clinical Simulator',
+        front: 'What is the cellular and repertoire outcome in a RAG1/2 knockout (RAG1/2⁻/⁻)?',
+        back: '<strong>12/23 RSS cleavage is abolished</strong>, loci stay in germline DNA, no extrachromosomal DNA circles or functional Ig/TCR proteins form, and both <strong>mature B cells and mature T cells are absent</strong> (<strong>SCID</strong>, repertoire = <strong>0</strong>).'
+      },
+      {
+        id: 10,
+        topic: 'Knockout & Clinical Simulator',
+        front: 'Why do TdT knockout (TdT⁻/⁻) individuals still generate mature B and &alpha;&beta; T cells (not SCID) despite having a smaller repertoire?',
+        back: '<strong>RAG1/2</strong> still performs normal 12/23 V(D)J joining and signal-circle excision, and germline <strong>CDR1/CDR2</strong> still bind MHC. However, <strong>0 random N-nucleotides</strong> are added to CDR3, shrinking the repertoire from <strong>&ge; 10<sup>11</sup></strong> to <strong>~10<sup>6</sup></strong>.'
+      }
+    ];
+
+    let flashcards = [...baseFlashcards];
+    let currentCardIdx = 0;
+    let isCardFlipped = false;
+    let masteredCardIds = new Set();
+    let gridFlippedIds = new Set();
+
+    function renderFlashcardDeck() {
+      const card = flashcards[currentCardIdx];
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIdx + 1} of ${flashcards.length}`;
+      document.getElementById('fc-front-topic').textContent = card.topic;
+      document.getElementById('fc-back-topic').textContent = `${card.topic} — Answer`;
+      document.getElementById('fc-front-text').innerHTML = card.front;
+      document.getElementById('fc-back-text').innerHTML = card.back;
+
+      const inner = document.getElementById('flashcard-inner');
+      if (isCardFlipped) {
+        inner.classList.add('is-flipped');
+      } else {
+        inner.classList.remove('is-flipped');
+      }
+
+      const isMastered = masteredCardIds.has(card.id);
+      const badge = document.getElementById('fc-mastered-badge');
+      const masterBtn = document.getElementById('fc-toggle-master-btn');
+      if (isMastered) {
+        badge.classList.remove('hidden');
+        masterBtn.textContent = 'Unmark Mastered';
+        masterBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer';
+      } else {
+        badge.classList.add('hidden');
+        masterBtn.textContent = 'Mark as Mastered';
+        masterBtn.className = 'px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer';
+      }
+
+      document.getElementById('fc-mastered-count').textContent = masteredCardIds.size;
+      document.getElementById('fc-total-count').textContent = flashcards.length;
+    }
+
+    function flipCurrentFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      renderFlashcardDeck();
+    }
+
+    function nextFlashcard() {
+      currentCardIdx = (currentCardIdx + 1) % flashcards.length;
+      isCardFlipped = false;
+      renderFlashcardDeck();
+    }
+
+    function prevFlashcard() {
+      currentCardIdx = (currentCardIdx - 1 + flashcards.length) % flashcards.length;
+      isCardFlipped = false;
+      renderFlashcardDeck();
+    }
+
+    function toggleMasterCurrentCard() {
+      const id = flashcards[currentCardIdx].id;
+      if (masteredCardIds.has(id)) {
+        masteredCardIds.delete(id);
+      } else {
+        masteredCardIds.add(id);
+      }
+      renderFlashcardDeck();
+      renderFlashcardGrid();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+      }
+      currentCardIdx = 0;
+      isCardFlipped = false;
+      renderFlashcardDeck();
+      renderFlashcardGrid();
+      showToast('Flashcards shuffled!');
+    }
+
+    function setFlashcardView(mode) {
+      const deckWrap = document.getElementById('fc-deck-wrapper');
+      const gridWrap = document.getElementById('fc-grid-wrapper');
+      const deckBtn = document.getElementById('fc-view-deck-btn');
+      const gridBtn = document.getElementById('fc-view-grid-btn');
+
+      if (mode === 'deck') {
+        deckWrap.classList.remove('hidden');
+        gridWrap.classList.add('hidden');
+        deckBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      } else {
+        deckWrap.classList.add('hidden');
+        gridWrap.classList.remove('hidden');
+        gridBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        deckBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        renderFlashcardGrid();
+      }
+    }
+
+    function toggleGridCard(id) {
+      if (gridFlippedIds.has(id)) {
+        gridFlippedIds.delete(id);
+      } else {
+        gridFlippedIds.add(id);
+      }
+      renderFlashcardGrid();
+    }
+
+    function toggleMasterById(id, event) {
+      event.stopPropagation();
+      if (masteredCardIds.has(id)) {
+        masteredCardIds.delete(id);
+      } else {
+        masteredCardIds.add(id);
+      }
+      renderFlashcardDeck();
+      renderFlashcardGrid();
+    }
+
+    function renderFlashcardGrid() {
+      const gridWrap = document.getElementById('fc-grid-wrapper');
+      gridWrap.innerHTML = flashcards.map((card, idx) => {
+        const isFlipped = gridFlippedIds.has(card.id);
+        const isMastered = masteredCardIds.has(card.id);
+        return `
+          <div onclick="toggleGridCard(${card.id})" class="p-4 rounded-2xl border transition cursor-pointer flex flex-col justify-between min-h-[175px] ${isFlipped ? 'bg-indigo-50 border-indigo-300' : 'bg-slate-900 text-white border-slate-800'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isFlipped ? 'bg-indigo-600 text-white' : 'bg-indigo-500/20 text-indigo-300'}">
+                #${idx + 1} &bull; ${card.topic}
+              </span>
+              <button onclick="toggleMasterById(${card.id}, event)" class="px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${isMastered ? 'bg-emerald-500 text-slate-950' : (isFlipped ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300')}">
+                ${isMastered ? '✓ Mastered' : 'Mark Mastered'}
+              </button>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed ${isFlipped ? 'text-slate-800' : 'font-semibold text-white'}">
+              ${isFlipped ? card.back : card.front}
+            </div>
+            <div class="mt-3 text-[10px] ${isFlipped ? 'text-indigo-600 font-semibold' : 'text-slate-400'}">
+              ${isFlipped ? 'Showing Answer (Click to show prompt)' : 'Click card to flip'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const quizQuestions = [
+      {
+        q: '1. According to the 12/23 rule, why can a VH gene segment NOT join directly to a JH gene segment in the human Ig heavy-chain locus?',
+        options: [
+          'Both VH and JH are flanked by 23-bp spacer RSSs, and RAG1/2 can only join a 12-bp spacer RSS to a 23-bp spacer RSS.',
+          'Both VH and JH are flanked by 12-bp spacer RSSs.',
+          'Constant (Cμ) regions block VH from binding to JH.',
+          'JH segments lack a heptamer and nonamer.'
+        ],
+        answer: 0,
+        explanation: 'In the heavy chain, VH has a 23-bp RSS and JH also has a 23-bp RSS, whereas DH is flanked on both sides by 12-bp RSSs. The 12/23 rule enforces proper VDJ order (D–J then V–DJ).'
+      },
+      {
+        q: '2. When a forward-oriented V segment recombines with a downstream J segment, what happens to the intervening germline DNA and the two RSSs?',
+        options: [
+          'They are translated into the constant (C) region.',
+          'They are looped out and excised from the chromosome as extrachromosomal circular DNA containing the signal joint.',
+          'They become CDR1 and CDR2.',
+          'They are converted into the leader peptide (L).'
+        ],
+        answer: 1,
+        explanation: 'Alignment of the 12-RSS and 23-RSS loops out the intervening DNA, which is excised as extrachromosomal circular DNA carrying the precise signal joint.'
+      },
+      {
+        q: '3. Which framework β-strands carry the conserved cysteines that form the stabilizing disulfide (S–S) bond in the two-sheet variable domain fold?',
+        options: [
+          'Strands A and G',
+          'Strands B (in FR1) and F (in FR3)',
+          'Strands C' and C''',
+          'Strands D and E'
+        ],
+        answer: 1,
+        explanation: 'FR1 (strands A and B) and FR3 (strands C'', D, E, and F) are linked by a conserved disulfide bond between strands B and F to stabilize the two-sheet β-barrel.'
+      },
+      {
+        q: '4. In an αβ T-cell receptor (TCR), which CDR loops recognize the MHC molecule versus the loaded antigenic peptide?',
+        options: [
+          'CDR3α and CDR3β recognize the MHC molecule; CDR1 and CDR2 recognize the peptide.',
+          'CDR1 and CDR2 recognize the MHC molecule; central CDR3α and CDR3β recognize the peptide loaded on the MHC.',
+          'Only the β chain contacts peptide–MHC; the α chain remains unbound.',
+          'All six CDR loops bind free soluble antigen ligand without MHC.'
+        ],
+        answer: 1,
+        explanation: 'TCR CDR1 and CDR2 are germline-encoded in V segments and frame the outer MHC helices, while central junctional CDR3α and CDR3β recognize the loaded antigenic peptide.'
+      },
+      {
+        q: '5. Using the functional human Ig segment counts (40 VH, 23 DH, 6 JH, 33 Vκ, 5 Jκ, 30 Vλ, 4 Jλ), how does combinatorial somatic recombination calculate total paired Ig combinations before TdT?',
+        options: [
+          'Adding all segments together: 40 + 23 + 6 + 33 + 5 + 30 + 4 = 141',
+          'Multiplying Heavy × Light: (40 × 23 × 6) × [(33 × 5) + (30 × 4)] = 1,573,200 (~10⁶)',
+          'Adding within chains then multiplying: (40 + 23 + 6) × (33 + 5 + 30 + 4) = 4,968',
+          'Multiplying all seven segment counts together directly'
+        ],
+        answer: 1,
+        explanation: 'Selecting 1 V, 1 D, and 1 J for the heavy chain (40 × 23 × 6 = 5,520) and pairing with either κ (33 × 5 = 165) or λ (30 × 4 = 120) light chains yields 5,520 × 285 = 1,573,200 combinations.'
+      },
+      {
+        q: '6. Which enzyme adds 2–5 random N-nucleotides per single-stranded coding end at V(D)J junctions, multiplying diversity by >10⁴–10⁵× to reach ≥ 10¹¹?',
+        options: [
+          'RAG1/2',
+          'Terminal deoxynucleotidyl transferase (TdT)',
+          'RNA splicing enzyme',
+          'Leader peptidase'
+        ],
+        answer: 1,
+        explanation: 'RAG1/2 recognizes the 12/23 RSSs and cleaves DNA, whereas TdT adds 2–5 random N-nucleotides per coding end to expand CDR3 diversity to ≥ 10¹¹.'
+      },
+      {
+        q: '7. You analyze developing lymphocytes and peripheral blood from a RAG1/2⁻/⁻ knockout mouse. Which set of findings matches this genotype?',
+        options: [
+          'Normal extrachromosomal DNA circles, shorter CDR3 loops, and normal B and T cell counts.',
+          'Loci remain in unrearranged germline DNA, no extrachromosomal signal circles form, and both mature B and T cells are absent (SCID; repertoire = 0).',
+          'Only mature B cells are absent; αβ T cells develop normally in the thymus.',
+          'V(D)J recombination succeeds, but 0 random N-nucleotides are added to CDR3.'
+        ],
+        answer: 1,
+        explanation: 'Without RAG1/2, 12/23 RSS cleavage never occurs, so neither Ig nor TCR exons are assembled, eliminating both mature B and T cells (SCID).'
+      },
+      {
+        q: '8. Why does a RAG1/2⁻/⁻ TdT⁻/⁻ double knockout produce the exact same phenotype as a RAG1/2⁻/⁻ single knockout?',
+        options: [
+          'Because TdT is required to open DNA hairpins before RAG1/2 can bind RSSs.',
+          'Because RAG1/2 acts upstream of TdT to cleave 12/23 RSSs and create broken coding ends; without RAG1/2, TdT has no substrate anyway.',
+          'Because TdT⁻/⁻ single knockouts also develop SCID with 0 mature B or T cells.',
+          'Because TdT splices the constant (C) region onto the J segment.'
+        ],
+        answer: 1,
+        explanation: 'Classic epistasis: RAG1/2 acts first to create broken coding ends, so knocking out TdT in a RAG1/2⁻/⁻ background causes no additional block.'
+      }
+    ];
+
+    let quizAnswered = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      document.getElementById('quiz-total').textContent = quizQuestions.length;
+      container.innerHTML = quizQuestions.map((item, qIdx) => {
+        const chosen = quizAnswered[qIdx];
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let btnClass = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
+          if (chosen !== undefined) {
+            if (oIdx === item.answer) {
+              btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            } else if (oIdx === chosen) {
+              btnClass = 'bg-rose-50 border-rose-500 text-rose-950';
+            } else {
+              btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
+            }
+          }
+          return `
+            <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
+              <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = chosen !== undefined ? `
+          <div class="mt-3 p-3 rounded-xl text-xs ${chosen === item.answer ? 'bg-emerald-100/70 text-emerald-950' : 'bg-rose-100/70 text-rose-950'}">
+            <strong>${chosen === item.answer ? 'Correct!' : 'Not quite.'}</strong> ${item.explanation}
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug mb-3">${item.q}</h3>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswered[qIdx] !== undefined) return;
+      quizAnswered[qIdx] = oIdx;
+      let score = 0;
+      Object.keys(quizAnswered).forEach(k => {
+        if (quizAnswered[k] === quizQuestions[k].answer) score++;
+      });
+      document.getElementById('quiz-score').textContent = score;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswered = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+    }
+
+    function resetSelfAssessment() {
+      flashcards = [...baseFlashcards];
+      currentCardIdx = 0;
+      isCardFlipped = false;
+      masteredCardIds.clear();
+      gridFlippedIds.clear();
+      renderFlashcardDeck();
+      renderFlashcardGrid();
+      resetQuiz();
+      showToast('Self-Assessment flashcards and multiple choice reset!');
+    }
+
+    // -------------------------------------------------------------------------
     // INITIALIZATION ON LOAD
     // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       renderLocusTrack();
       renderMathSliders();
       recalculateRepertoire();
-      renderQuiz();
       selectKoGenotype('WT');
       renderKoPredictions();
+      renderFlashcardDeck();
+      renderFlashcardGrid();
+      renderQuiz();
     });
   </script>
 
