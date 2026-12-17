@@ -279,6 +279,9 @@
         <button id="tab-btn-4" onclick="switchTab(4)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
           4. Student Concept Check
         </button>
+        <button id="tab-btn-5" onclick="switchTab(5)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+          5. RAG1/2 vs. TdT Knockout (KO) Lab
+        </button>
       </div>
     </nav>
   </header>
@@ -648,6 +651,126 @@
       </div>
     </section>
 
+<!-- =================================================================== -->
+    <!-- TAB 5: RAG1/2 VS. TdT KNOCKOUT (KO) EXPLORER                        -->
+    <!-- =================================================================== -->
+    <section id="tab-panel-5" class="hidden space-y-6">
+      <!-- Header & Genotype Selector -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800">
+              Loss-of-Function Genetics
+            </span>
+            <h2 class="text-xl font-bold text-slate-900 mt-1">
+              Outcomes of RAG1/2 Knockout vs. TdT Knockout
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Select a genotype below to trace how losing <strong>RAG1/2</strong> versus <strong>TdT</strong> affects 12/23 V(D)J recombination, CDR3 junctional diversity, B &amp; &alpha;&beta; T cell development, and repertoire size.
+            </p>
+          </div>
+        </div>
+
+        <!-- Genotype Switcher Buttons -->
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button onclick="selectKoGenotype('WT')" id="ko-btn-WT" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">
+            Wild-Type (RAG1/2⁺/⁺ TdT⁺/⁺)
+          </button>
+          <button onclick="selectKoGenotype('RAG_KO')" id="ko-btn-RAG_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            RAG1/2 Knockout (RAG1/2⁻/⁻)
+          </button>
+          <button onclick="selectKoGenotype('TdT_KO')" id="ko-btn-TdT_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            TdT Knockout (TdT⁻/⁻)
+          </button>
+          <button onclick="selectKoGenotype('DOUBLE_KO')" id="ko-btn-DOUBLE_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Double KO (RAG1/2⁻/⁻ TdT⁻/⁻)
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic 4-Stage Molecular & Cellular Outcome Pipeline -->
+      <div id="ko-outcome-display" class="space-y-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Side-by-Side Comparison Reference Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 overflow-x-auto">
+        <h3 class="text-base font-bold text-slate-900 mb-3">
+          Side-by-Side Comparison: Wild-Type vs. RAG1/2 KO vs. TdT KO
+        </h3>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 border-b border-slate-300">
+              <th class="p-3 font-extrabold">Biological Feature</th>
+              <th class="p-3 font-extrabold text-indigo-800">Wild-Type (WT)</th>
+              <th class="p-3 font-extrabold text-rose-800">RAG1/2 Knockout (RAG1/2⁻/⁻)</th>
+              <th class="p-3 font-extrabold text-amber-800">TdT Knockout (TdT⁻/⁻)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3 font-bold text-slate-900">12/23 RSS Recognition &amp; DNA Cleavage</td>
+              <td class="p-3">Normal (RAG1/2 cleaves 12/23 RSS borders)</td>
+              <td class="p-3 bg-rose-50/60 font-semibold text-rose-900">Completely abolished; loci stay in germline DNA</td>
+              <td class="p-3 bg-emerald-50/60 font-semibold text-emerald-900">Intact (RAG1/2 still cleaves &amp; joins V, D, J)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-900">Excised Extrachromosomal DNA Circles</td>
+              <td class="p-3">Present (signal joints excised)</td>
+              <td class="p-3 bg-rose-50/60 font-semibold text-rose-900">Absent (no DNA looping or excision)</td>
+              <td class="p-3">Present (normal signal joint excision)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-900">Random N-Nucleotides at Coding Ends</td>
+              <td class="p-3">Present (+2–5 random nt per end by TdT)</td>
+              <td class="p-3 bg-rose-50/60 font-semibold text-rose-900">None (no cut coding ends created)</td>
+              <td class="p-3 bg-amber-50/60 font-semibold text-amber-900">Absent (0 N-nucleotides; only germline + P-nt)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-900">CDR1, CDR2 &amp; CDR3 Loops</td>
+              <td class="p-3">All 3 CDRs expressed; hypervariable CDR3</td>
+              <td class="p-3 bg-rose-50/60 font-semibold text-rose-900">No functional V(D)J exon or receptor protein</td>
+              <td class="p-3 bg-amber-50/60 font-semibold text-amber-900">CDR1 &amp; CDR2 intact; CDR3 shorter &amp; less diverse</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-900">Mature B Cells &amp; &alpha;&beta; T Cells</td>
+              <td class="p-3">Normal B cells (Ig) and &alpha;&beta; T cells (TCR)</td>
+              <td class="p-3 bg-rose-50/60 font-semibold text-rose-900">Absent (arrested in bone marrow &amp; thymus &rarr; SCID)</td>
+              <td class="p-3 bg-emerald-50/60 font-semibold text-emerald-900">Present in normal numbers (NOT SCID)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-900">Receptor Repertoire Size</td>
+              <td class="p-3 font-mono-code font-bold text-indigo-700">&ge; 10<sup>11</sup></td>
+              <td class="p-3 font-mono-code font-bold text-rose-700">0 (No Ig or TCR)</td>
+              <td class="p-3 font-mono-code font-bold text-amber-700">~10<sup>6</sup> (Combinatorial V&times;D&times;J only; lacks TdT boost)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Student Prediction Challenge -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Predict the Experimental Outcome</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Apply what you explored above to predict lab and clinical findings in knockout mice/patients.</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-extrabold">
+              Predictions: <span id="ko-pred-score">0</span> / <span id="ko-pred-total">4</span>
+            </span>
+            <button onclick="resetKoPredictions()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="ko-predictions-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+    
   </main>
 
   <!-- Footer -->
@@ -666,7 +789,7 @@
     // 1. TAB NAVIGATION & GITHUB SINGLE-FILE COPY UTILITY
     // -------------------------------------------------------------------------
     function switchTab(tabIndex) {
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 5; i++) {
         const panel = document.getElementById(`tab-panel-${i}`);
         const btn = document.getElementById(`tab-btn-${i}`);
         if (i === tabIndex) {
@@ -1514,11 +1637,262 @@
     // -------------------------------------------------------------------------
     // INITIALIZATION ON LOAD
     // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 6. TAB 5: RAG1/2 VS. TdT KNOCKOUT (KO) LAB
+    // -------------------------------------------------------------------------
+    const koGenotypes = {
+      WT: {
+        badge: 'Wild-Type Genotype (RAG1/2⁺/⁺ TdT⁺/⁺)',
+        bannerClass: 'bg-indigo-50 border-indigo-200 text-indigo-950',
+        summary: 'Both RAG1/2 and TdT are active. Developing B cells (bone marrow) and T cells (thymus) complete 12/23 V(D)J recombination and add random N-nucleotides at CDR3 junctions.',
+        ragStatus: 'ACTIVE — Recognizes 12/23 RSSs, loops out intervening DNA, cleaves coding borders, and excises signal-joint DNA circles.',
+        ragOk: true,
+        tdtStatus: 'ACTIVE — Adds 2–5 random N-nucleotides per single-stranded coding end after DNA hairpins open.',
+        tdtOk: true,
+        seqHtml: `
+          <span class="px-3 py-1.5 bg-rose-600 text-white font-bold rounded-l-lg">V<sub>H</sub> (Germline)</span>
+          <span class="px-2 py-1.5 bg-sky-700 text-sky-100 font-bold">TCGA (P)</span>
+          <span class="px-3 py-1.5 bg-emerald-500 text-slate-950 font-extrabold">GCTAG (TdT N-nt)</span>
+          <span class="px-3 py-1.5 bg-emerald-600 text-white font-bold">D<sub>H</sub></span>
+          <span class="px-3 py-1.5 bg-emerald-500 text-slate-950 font-extrabold">CATA (TdT N-nt)</span>
+          <span class="px-2 py-1.5 bg-sky-700 text-sky-100 font-bold">ATAT (P)</span>
+          <span class="px-3 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-r-lg">J<sub>H</sub> (Germline)</span>
+        `,
+        seqCaption: 'Full-length hypervariable CDR3 loop with both combinatorial V(D)J and TdT junctional diversity.',
+        cellularOutcome: 'Normal mature B cells (surface & secreted Ig) and normal αβ T cells (peptide–MHC recognition). Full repertoire ≥ 10¹¹.'
+      },
+      RAG_KO: {
+        badge: 'RAG1/2 Knockout (RAG1/2⁻/⁻)',
+        bannerClass: 'bg-rose-50 border-rose-300 text-rose-950',
+        summary: 'Complete failure to initiate V(D)J somatic recombination in both bone marrow (Ig) and thymus (TCR). lymphocytes arrest early and undergo apoptosis.',
+        ragStatus: 'KNOCKED OUT — Cannot recognize 12/23 RSSs or cleave DNA. No hairpins or extrachromosomal DNA circles are formed.',
+        ragOk: false,
+        tdtStatus: 'IDLE (NO SUBSTRATE) — Even though TdT enzyme is present, RAG1/2 never generates cut coding ends for TdT to modify.',
+        tdtOk: false,
+        seqHtml: `
+          <span class="px-3 py-1.5 bg-rose-600 text-white font-bold rounded-lg">V<sub>H</sub> [23&gt;]</span>
+          <span class="px-3 py-1.5 bg-slate-700 text-slate-300 font-mono-code">--- Unrearranged Germline Intron ---</span>
+          <span class="px-3 py-1.5 bg-emerald-600 text-white font-bold rounded-lg">[&lt;12] D<sub>H</sub> [12&gt;]</span>
+          <span class="px-3 py-1.5 bg-slate-700 text-slate-300 font-mono-code">--- Unrearranged Germline Intron ---</span>
+          <span class="px-3 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-lg">[&lt;23] J<sub>H</sub></span>
+        `,
+        seqCaption: 'No variable exon is ever assembled → no functional Ig or TCR mRNA or protein can be translated.',
+        cellularOutcome: 'Complete absence of mature B cells and mature T cells → Severe Combined Immunodeficiency (SCID). Repertoire = 0.'
+      },
+      TdT_KO: {
+        badge: 'TdT Knockout (TdT⁻/⁻)',
+        bannerClass: 'bg-amber-50 border-amber-300 text-amber-950',
+        summary: 'RAG1/2 still joins V, D, and J segments normally, so mature B and T cells still develop—but CDR3 loops lack random N-nucleotide insertions.',
+        ragStatus: 'ACTIVE — Normal 12/23 RSS synapsis, hairpin cleavage, and excision of extrachromosomal circular DNA.',
+        ragOk: true,
+        tdtStatus: 'KNOCKED OUT — Zero random N-nucleotides added (0 nt instead of 2–5 nt per end) before coding ends are ligated.',
+        tdtOk: false,
+        seqHtml: `
+          <span class="px-3 py-1.5 bg-rose-600 text-white font-bold rounded-l-lg">V<sub>H</sub> (Germline)</span>
+          <span class="px-2 py-1.5 bg-sky-700 text-sky-100 font-bold">TCGA (P)</span>
+          <span class="px-2.5 py-1.5 bg-slate-700 text-amber-300 font-extrabold border border-dashed border-amber-400">0 N-nt (No TdT)</span>
+          <span class="px-3 py-1.5 bg-emerald-600 text-white font-bold">D<sub>H</sub></span>
+          <span class="px-2.5 py-1.5 bg-slate-700 text-amber-300 font-extrabold border border-dashed border-amber-400">0 N-nt (No TdT)</span>
+          <span class="px-2 py-1.5 bg-sky-700 text-sky-100 font-bold">ATAT (P)</span>
+          <span class="px-3 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-r-lg">J<sub>H</sub> (Germline)</span>
+        `,
+        seqCaption: 'Functional V(D)J exon is produced, but CDR3 is shorter and restricted to germline V/D/J + minor P-nucleotides.',
+        cellularOutcome: 'Mature B cells and αβ T cells ARE present (no SCID; CDR1/2 still bind MHC), but repertoire shrinks from ~10¹¹ to ~10⁶.'
+      },
+      DOUBLE_KO: {
+        badge: 'Double Knockout (RAG1/2⁻/⁻ TdT⁻/⁻)',
+        bannerClass: 'bg-rose-50 border-rose-300 text-rose-950',
+        summary: 'Identical phenotype to RAG1/2⁻/⁻ alone! Because RAG1/2 acts upstream of TdT to create DNA breaks, losing TdT on top of RAG1/2 causes no further block.',
+        ragStatus: 'KNOCKED OUT — V(D)J rearrangement is completely blocked at step 1.',
+        ragOk: false,
+        tdtStatus: 'KNOCKED OUT — Downstream of RAG1/2; no broken coding ends ever form anyway.',
+        tdtOk: false,
+        seqHtml: `
+          <span class="px-3 py-1.5 bg-rose-600 text-white font-bold rounded-lg">V<sub>H</sub> [23&gt;]</span>
+          <span class="px-3 py-1.5 bg-slate-700 text-slate-300 font-mono-code">--- Blocked in Germline Configuration (Same as RAG1/2⁻/⁻) ---</span>
+          <span class="px-3 py-1.5 bg-amber-400 text-slate-950 font-bold rounded-lg">[&lt;23] J<sub>H</sub></span>
+        `,
+        seqCaption: 'Classic epistasis: RAG1/2 acts first, so RAG1/2⁻/⁻ TdT⁻/⁻ is indistinguishable from RAG1/2⁻/⁻.',
+        cellularOutcome: 'Complete absence of mature B cells and T cells (SCID). Repertoire = 0.'
+      }
+    };
+
+    const koPredictions = [
+      {
+        q: '1. You analyze peripheral blood from a RAG1/2⁻/⁻ knockout mouse by flow cytometry. Which lymphocyte populations will be missing?',
+        options: [
+          'Only mature B cells are missing; αβ T cells develop normally in the thymus.',
+          'Both mature B cells AND mature αβ T cells are completely absent.',
+          'Neither B nor T cells are missing; only CDR3 length is slightly shorter.',
+          'Only NK cells are missing; B and T cells are unaffected.'
+        ],
+        answer: 1,
+        explanation: 'Both B-cell Ig loci and T-cell TCR loci require RAG1/2 to recognize 12/23 RSSs and cleave DNA. Without RAG1/2, neither Ig nor TCR can be assembled, eliminating both B and T cells (SCID).'
+      },
+      {
+        q: '2. You sequence rearranged TCRβ junctions from a TdT⁻/⁻ knockout mouse. What will you observe compared to a Wild-Type mouse?',
+        options: [
+          'TCRβ loci remain completely unrearranged in germline DNA.',
+          'Vβ–Dβ–Jβ rearrangement still occurs, but CDR3β junctions lack random N-nucleotides and are shorter.',
+          'CDR1β and CDR2β are deleted while CDR3β becomes twice as long.',
+          'Extrachromosomal signal-joint DNA circles fail to form.'
+        ],
+        answer: 1,
+        explanation: 'RAG1/2 does not need TdT to cleave and join V, D, and J segments. In TdT⁻/⁻ mice, V(D)J recombination and signal-circle excision proceed normally, but 0 random N-nucleotides are added to CDR3.'
+      },
+      {
+        q: '3. Why do TdT⁻/⁻ knockout mice still generate functional αβ T cells capable of binding MHC molecules?',
+        options: [
+          'Because RAG1/2 takes over N-nucleotide addition in the thymus.',
+          'Because CDR1 and CDR2 (which recognize MHC helices) are germline-encoded in V segments, and combinatorial V×D×J rearrangement still builds functional TCRs.',
+          'Because TCRs do not require V(D)J rearrangement.',
+          'Because somatic hypermutation replaces TdT in the thymus.'
+        ],
+        answer: 1,
+        explanation: 'CDR1 and CDR2 are encoded directly inside inherited V gene segments and recognize the MHC molecule, while combinatorial V(D)J joining still creates functional (though less diverse) CDR3 loops.'
+      },
+      {
+        q: '4. If you assay developing thymocytes for excised extrachromosomal circular DNA (signal joints), which genotype will STILL show normal circles?',
+        options: [
+          'RAG1/2⁻/⁻ single knockout',
+          'TdT⁻/⁻ single knockout',
+          'RAG1/2⁻/⁻ TdT⁻/⁻ double knockout',
+          'None of the knockouts produce circular DNA'
+        ],
+        answer: 1,
+        explanation: 'Excised extrachromosomal DNA circles are produced when RAG1/2 loops out and cleaves the DNA between 12-RSS and 23-RSS. This step is completely intact in TdT⁻/⁻ cells.'
+      }
+    ];
+
+    let koPredAnswered = {};
+
+    function selectKoGenotype(genoKey) {
+      document.querySelectorAll('.ko-geno-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const active = document.getElementById(`ko-btn-${genoKey}`);
+      if (active) {
+        active.classList.remove('bg-slate-100', 'text-slate-700');
+        active.classList.add('bg-indigo-600', 'text-white', 'shadow');
+      }
+
+      const data = koGenotypes[genoKey];
+      const container = document.getElementById('ko-outcome-display');
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl border ${data.bannerClass}">
+          <div class="text-xs font-extrabold uppercase tracking-wider">${data.badge}</div>
+          <p class="text-sm font-medium mt-1">${data.summary}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-extrabold uppercase text-slate-500">Step 1: RAG1/2 Complex</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${data.ragOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${data.ragOk ? 'Functional' : 'Blocked'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${data.ragStatus}</p>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-extrabold uppercase text-slate-500">Step 2: TdT Polymerase</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${data.tdtOk ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${data.tdtOk ? 'Functional' : 'Inactive / Absent'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${data.tdtStatus}</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+            Step 3: Resulting Heavy-Chain / TCR&beta; Locus &amp; CDR3 Junction Structure
+          </div>
+          <div class="overflow-x-auto py-1">
+            <div class="flex items-center gap-1.5 min-w-max font-mono-code text-xs">
+              ${data.seqHtml}
+            </div>
+          </div>
+          <p class="text-xs text-slate-300">${data.seqCaption}</p>
+          <div class="pt-2 border-t border-slate-800 text-xs">
+            <strong class="text-emerald-300">Step 4 — Cellular &amp; Repertoire Outcome:</strong>
+            <span class="text-slate-200 ml-1">${data.cellularOutcome}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKoPredictions() {
+      const container = document.getElementById('ko-predictions-container');
+      document.getElementById('ko-pred-total').textContent = koPredictions.length;
+      container.innerHTML = koPredictions.map((item, qIdx) => {
+        const chosen = koPredAnswered[qIdx];
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let btnClass = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
+          if (chosen !== undefined) {
+            if (oIdx === item.answer) {
+              btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            } else if (oIdx === chosen) {
+              btnClass = 'bg-rose-50 border-rose-500 text-rose-950';
+            } else {
+              btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
+            }
+          }
+          return `
+            <button onclick="answerKoPrediction(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
+              <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = chosen !== undefined ? `
+          <div class="mt-3 p-3 rounded-xl text-xs ${chosen === item.answer ? 'bg-emerald-100/70 text-emerald-950' : 'bg-rose-100/70 text-rose-950'}">
+            <strong>${chosen === item.answer ? 'Correct!' : 'Not quite.'}</strong> ${item.explanation}
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-slate-50/70 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <h4 class="text-xs font-bold text-slate-900 leading-snug mb-2.5">${item.q}</h4>
+              <div class="space-y-1.5">${optionsHtml}</div>
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerKoPrediction(qIdx, oIdx) {
+      if (koPredAnswered[qIdx] !== undefined) return;
+      koPredAnswered[qIdx] = oIdx;
+      let score = 0;
+      Object.keys(koPredAnswered).forEach(k => {
+        if (koPredAnswered[k] === koPredictions[k].answer) score++;
+      });
+      document.getElementById('ko-pred-score').textContent = score;
+      renderKoPredictions();
+    }
+
+    function resetKoPredictions() {
+      koPredAnswered = {};
+      document.getElementById('ko-pred-score').textContent = '0';
+      renderKoPredictions();
+    }
+
+    // -------------------------------------------------------------------------
+    // INITIALIZATION ON LOAD
+    // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       renderLocusTrack();
       renderMathSliders();
       recalculateRepertoire();
       renderQuiz();
+      selectKoGenotype('WT');
+      renderKoPredictions();
     });
   </script>
 
