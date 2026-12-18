@@ -14,6 +14,9 @@
       background-color: #f1f5f9;
       color: #0f172a;
     }
+    .hidden {
+      display: none;
+    }
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
@@ -266,19 +269,19 @@
     <!-- Navigation Tabs -->
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1">
       <div class="flex overflow-x-auto gap-2 pb-3 no-scrollbar" role="tablist">
-        <button id="tab-btn-1" onclick="switchTab(1)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-900 shadow">
+        <button type="button" id="tab-btn-1" data-tab="1" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-white text-slate-900 shadow">
           CDR folding
         </button>
-        <button id="tab-btn-2" onclick="switchTab(2)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+        <button type="button" id="tab-btn-2" data-tab="2" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
           12/23 Rule
         </button>
-        <button id="tab-btn-3" onclick="switchTab(3)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+        <button type="button" id="tab-btn-3" data-tab="3" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
           Repertoire calculation
         </button>
-        <button id="tab-btn-4" onclick="switchTab(4)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+        <button type="button" id="tab-btn-4" data-tab="4" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
           Knockout &amp; Clinical Simulator
         </button>
-        <button id="tab-btn-5" onclick="switchTab(5)" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+        <button type="button" id="tab-btn-5" data-tab="5" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white">
           Self-Assessment
         </button>
       </div>
@@ -399,7 +402,7 @@
               <strong>12/23 Rule:</strong> A gene segment flanked by a <strong>12-bp spacer RSS</strong> can <em>only</em> be joined to one flanked by a <strong>23-bp spacer RSS</strong>. Click two segments below to test joining!
             </p>
           </div>
-          <button onclick="toggleRssInspector()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold self-start cursor-pointer">
+          <button type="button" onclick="toggleRssInspector()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold self-start cursor-pointer">
             Inspect RSS Heptamer / Spacer / Nonamer
           </button>
         </div>
@@ -445,19 +448,19 @@
 
         <!-- Locus Selection Buttons -->
         <div class="mt-5 flex flex-wrap gap-2">
-          <button onclick="selectLocus('IgH')" id="locus-btn-IgH" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">
+          <button type="button" onclick="selectLocus('IgH')" id="locus-btn-IgH" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">
             Ig Heavy Chain (H) — Bone Marrow
           </button>
-          <button onclick="selectLocus('IgK')" id="locus-btn-IgK" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectLocus('IgK')" id="locus-btn-IgK" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             Ig &kappa; Light Chain — Bone Marrow
           </button>
-          <button onclick="selectLocus('IgL')" id="locus-btn-IgL" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectLocus('IgL')" id="locus-btn-IgL" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             Ig &lambda; Light Chain — Bone Marrow
           </button>
-          <button onclick="selectLocus('TCRB')" id="locus-btn-TCRB" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectLocus('TCRB')" id="locus-btn-TCRB" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             TCR &beta; Chain — Thymus
           </button>
-          <button onclick="selectLocus('TCRA')" id="locus-btn-TCRA" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectLocus('TCRA')" id="locus-btn-TCRA" class="locus-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             TCR &alpha; Chain — Thymus
           </button>
         </div>
@@ -470,7 +473,7 @@
             <h3 id="locus-title" class="text-base font-bold text-slate-900">Human Ig Heavy-Chain Locus (Germline DNA)</h3>
             <p id="locus-subtitle" class="text-xs text-slate-500">Click any TWO gene segments below to test if RAG1/2 can synapse and join them.</p>
           </div>
-          <button onclick="resetLocusSelection()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+          <button type="button" onclick="resetLocusSelection()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
             Reset Selection
           </button>
         </div>
@@ -496,10 +499,10 @@
               <h4 class="text-base font-bold text-slate-900">Step-by-Step RAG1/2 Cleavage &amp; TdT Junctional Diversification</h4>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="setMechStep(1)" id="mech-btn-1" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">1. RAG1/2 Looping</button>
-              <button onclick="setMechStep(2)" id="mech-btn-2" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">2. Cleavage &amp; Loop Excision</button>
-              <button onclick="setMechStep(3)" id="mech-btn-3" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">3. Hairpin Open + TdT</button>
-              <button onclick="setMechStep(4)" id="mech-btn-4" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">4. Coding Joint &rarr; Protein</button>
+              <button type="button" onclick="setMechStep(1)" id="mech-btn-1" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">1. RAG1/2 Looping</button>
+              <button type="button" onclick="setMechStep(2)" id="mech-btn-2" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">2. Cleavage &amp; Loop Excision</button>
+              <button type="button" onclick="setMechStep(3)" id="mech-btn-3" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">3. Hairpin Open + TdT</button>
+              <button type="button" onclick="setMechStep(4)" id="mech-btn-4" class="mech-step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">4. Coding Joint &rarr; Protein</button>
             </div>
           </div>
 
@@ -524,10 +527,10 @@
         </div>
 
         <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start">
-          <button id="math-mode-ig" onclick="setMathMode('ig')" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+          <button type="button" id="math-mode-ig" onclick="setMathMode('ig')" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
             Immunoglobulin (B Cell)
           </button>
-          <button id="math-mode-tcr" onclick="setMathMode('tcr')" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+          <button type="button" id="math-mode-tcr" onclick="setMathMode('tcr')" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
             TCR (&alpha;&beta; T Cell)
           </button>
         </div>
@@ -646,16 +649,16 @@
 
         <!-- Genotype Switcher Buttons -->
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <button onclick="selectKoGenotype('WT')" id="ko-btn-WT" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">
+          <button type="button" onclick="selectKoGenotype('WT')" id="ko-btn-WT" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow cursor-pointer">
             Wild-Type (RAG1/2⁺/⁺ TdT⁺/⁺)
           </button>
-          <button onclick="selectKoGenotype('RAG_KO')" id="ko-btn-RAG_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectKoGenotype('RAG_KO')" id="ko-btn-RAG_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             RAG1/2 Knockout (RAG1/2⁻/⁻)
           </button>
-          <button onclick="selectKoGenotype('TdT_KO')" id="ko-btn-TdT_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectKoGenotype('TdT_KO')" id="ko-btn-TdT_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             TdT Knockout (TdT⁻/⁻)
           </button>
-          <button onclick="selectKoGenotype('DOUBLE_KO')" id="ko-btn-DOUBLE_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <button type="button" onclick="selectKoGenotype('DOUBLE_KO')" id="ko-btn-DOUBLE_KO" class="ko-geno-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
             Double KO (RAG1/2⁻/⁻ TdT⁻/⁻)
           </button>
         </div>
@@ -732,7 +735,7 @@
             <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-extrabold">
               Predictions: <span id="ko-pred-score">0</span> / <span id="ko-pred-total">4</span>
             </span>
-            <button onclick="resetKoPredictions()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+            <button type="button" onclick="resetKoPredictions()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
               Reset
             </button>
           </div>
@@ -767,7 +770,7 @@
           <div class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-extrabold">
             MCQ Score: <span id="quiz-score">0</span> / <span id="quiz-total">8</span>
           </div>
-          <button onclick="resetSelfAssessment()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+          <button type="button" onclick="resetSelfAssessment()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
             Reset All
           </button>
         </div>
@@ -781,13 +784,13 @@
             <p class="text-xs text-slate-500">Click the card to flip between prompt and answer, or switch to grid view to inspect all cards.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="fc-view-deck-btn" onclick="setFlashcardView('deck')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">
+            <button type="button" id="fc-view-deck-btn" onclick="setFlashcardView('deck')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">
               Deck View
             </button>
-            <button id="fc-view-grid-btn" onclick="setFlashcardView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button type="button" id="fc-view-grid-btn" onclick="setFlashcardView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
               All Cards Grid
             </button>
-            <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button type="button" onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
               Shuffle Deck
             </button>
           </div>
@@ -838,20 +841,20 @@
 
           <!-- Deck Navigation & Mastery Controls -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+            <button type="button" onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
               &larr; Previous
             </button>
 
             <div class="flex items-center gap-2">
-              <button onclick="flipCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm cursor-pointer">
+              <button type="button" onclick="flipCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm cursor-pointer">
                 Flip Card
               </button>
-              <button id="fc-toggle-master-btn" onclick="toggleMasterCurrentCard()" class="px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer">
+              <button type="button" id="fc-toggle-master-btn" onclick="toggleMasterCurrentCard()" class="px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold cursor-pointer">
                 Mark as Mastered
               </button>
             </div>
 
-            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+            <button type="button" onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
               Next &rarr;
             </button>
           </div>
@@ -870,7 +873,7 @@
             <h3 class="text-base font-bold text-slate-900">Part 2: Multiple-Choice Concept Check</h3>
             <p class="text-xs text-slate-600 mt-0.5">Select an option for each question to receive immediate feedback and explanations.</p>
           </div>
-          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold self-start sm:self-auto cursor-pointer">
+          <button type="button" onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold self-start sm:self-auto cursor-pointer">
             Reset Multiple Choice
           </button>
         </div>
@@ -899,10 +902,12 @@
     // 1. TAB NAVIGATION & TOAST UTILITY
     // -------------------------------------------------------------------------
     function switchTab(tabIndex) {
+      const idx = Number(tabIndex);
       for (let i = 1; i <= 5; i++) {
         const panel = document.getElementById(`tab-panel-${i}`);
         const btn = document.getElementById(`tab-btn-${i}`);
-        if (i === tabIndex) {
+        if (!panel || !btn) continue;
+        if (i === idx) {
           panel.classList.remove('hidden');
           btn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700', 'hover:text-white');
           btn.classList.add('bg-white', 'text-slate-900', 'shadow');
@@ -913,6 +918,13 @@
         }
       }
     }
+    window.switchTab = switchTab;
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchTab(Number(btn.getAttribute('data-tab')));
+      });
+    });
 
     function showToast(message) {
       const banner = document.getElementById('toast-banner');
@@ -969,7 +981,7 @@
       },
       TCRB: {
         title: 'Human TCR β-Chain Locus (Germline DNA — Thymus)',
-subtitle: "Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ has 12-bp on 5' and 23-bp on 3'!",
+        subtitle: "Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ has 12-bp on 5' and 23-bp on 3'!",
         segments: [
           { id: 'VB1', label: 'Vβ1', type: 'V', leftRss: null, rightRss: 23, color: 'bg-rose-600 text-white' },
           { id: 'VB2', label: 'Vβ2', type: 'V', leftRss: null, rightRss: 23, color: 'bg-rose-600 text-white' },
@@ -1037,7 +1049,7 @@ subtitle: "Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ ha
         const roundedLeft = seg.leftRss ? '' : 'rounded-l-xl';
         const roundedRight = seg.rightRss ? '' : 'rounded-r-xl';
         html += `
-          <button onclick="handleSegmentClick(${idx})" class="segment-btn px-4 py-3 ${seg.color} ${roundedLeft} ${roundedRight} ${ringClass} font-bold text-sm shadow-sm cursor-pointer">
+          <button type="button" onclick="handleSegmentClick(${idx})" class="segment-btn px-4 py-3 ${seg.color} ${roundedLeft} ${roundedRight} ${ringClass} font-bold text-sm shadow-sm cursor-pointer">
             ${seg.label}
           </button>
         `;
@@ -1261,7 +1273,7 @@ subtitle: "Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ ha
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h5 class="text-base font-bold text-emerald-300">Step 3: Hairpins Open (P-Nucleotides) + TdT Adds Random N-Nucleotides</h5>
-              <button onclick="randomizeTdT()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow cursor-pointer">
+              <button type="button" onclick="randomizeTdT()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow cursor-pointer">
                 Add Random Nucleotides with TdT (2–5 nt)
               </button>
             </div>
@@ -1659,7 +1671,7 @@ subtitle: "Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ ha
             }
           }
           return `
-            <button onclick="answerKoPrediction(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
+            <button type="button" onclick="answerKoPrediction(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
               <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
             </button>
           `;
@@ -1714,7 +1726,7 @@ subtitle: "Flanking RSSs: Vβ [23] — [12] Dβ [23] — [12] Jβ. Notice Dβ ha
         id: 2,
         topic: 'CDR folding',
         front: 'What are Framework Regions (FR1–FR4), and what structural fold do they form?',
-back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from the V segment; FR4 / &beta;-strand G from the J segment) that fold into two antiparallel <strong>&beta;-sheets</strong> (<strong>D–E–B–A</strong> and <strong>G–F–C–C'–C''</strong>) stabilized by a conserved <strong>disulfide bond (S–S)</strong> between &beta;-strands <strong>B and F</strong>."
+        back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from the V segment; FR4 / &beta;-strand G from the J segment) that fold into two antiparallel <strong>&beta;-sheets</strong> (<strong>D–E–B–A</strong> and <strong>G–F–C–C'–C''</strong>) stabilized by a conserved <strong>disulfide bond (S–S)</strong> between &beta;-strands <strong>B and F</strong>."
       },
       {
         id: 3,
@@ -1895,7 +1907,7 @@ back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from 
               <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isFlipped ? 'bg-indigo-600 text-white' : 'bg-indigo-500/20 text-indigo-300'}">
                 #${idx + 1} &bull; ${card.topic}
               </span>
-              <button onclick="toggleMasterById(${card.id}, event)" class="px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${isMastered ? 'bg-emerald-500 text-slate-950' : (isFlipped ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300')}">
+              <button type="button" onclick="toggleMasterById(${card.id}, event)" class="px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${isMastered ? 'bg-emerald-500 text-slate-950' : (isFlipped ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300')}">
                 ${isMastered ? '✓ Mastered' : 'Mark Mastered'}
               </button>
             </div>
@@ -1938,7 +1950,7 @@ back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from 
         options: [
           'Strands A and G',
           'Strands B (in FR1) and F (in FR3)',
-"Strands C' and C''",
+          "Strands C' and C''",
           'Strands D and E'
         ],
         answer: 1,
@@ -2020,7 +2032,7 @@ back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from 
             }
           }
           return `
-            <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
+            <button type="button" onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border text-xs transition cursor-pointer ${btnClass}">
               <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
             </button>
           `;
@@ -2076,7 +2088,7 @@ back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from 
     // -------------------------------------------------------------------------
     // INITIALIZATION ON LOAD
     // -------------------------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
       renderLocusTrack();
       renderMathSliders();
       recalculateRepertoire();
@@ -2085,7 +2097,13 @@ back: "<strong>FR1–FR4</strong> are the less-variable regions (FR1–FR3 from 
       renderFlashcardDeck();
       renderFlashcardGrid();
       renderQuiz();
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 
   <script>
