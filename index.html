@@ -621,15 +621,15 @@
     <!-- =================================================================== -->
     <!-- TAB 5: STUDENT CONCEPT CHECK                                        -->
     <!-- =================================================================== -->
-    <section id="tab-panel-5" class="hidden space-y-6">
+   <section id="tab-panel-5" class="hidden space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Lecture Concept Check</h2>
-          <p class="text-sm text-slate-600 mt-1">Test your understanding of the lecture slides. Immediate explanations are provided for every question.</p>
+          <h2 class="text-xl font-bold text-slate-900">Self-Assessment</h2>
+          <p class="text-sm text-slate-600 mt-1">Test your understanding of CDR folding, the 12/23 rule, repertoire calculations, and RAG1/2 vs. TdT knockouts.</p>
         </div>
         <div class="flex items-center gap-3">
           <div class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm font-extrabold">
-            Score: <span id="quiz-score">0</span> / <span id="quiz-total">6</span>
+            Score: <span id="quiz-score">0</span> / <span id="quiz-total">8</span>
           </div>
           <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
             Reset Quiz
@@ -1494,7 +1494,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. TAB 4: STUDENT CONCEPT CHECK (STRICTLY LECTURE-BASED)
+    // 5. TAB 5: SELF-ASSESSMENT (STRICTLY MODULE CONTENT)
     // -------------------------------------------------------------------------
     const quizQuestions = [
       {
@@ -1502,47 +1502,47 @@
         options: [
           'Both VH and JH are flanked by 23-bp spacer RSSs, and RAG1/2 can only join a 12-bp spacer RSS to a 23-bp spacer RSS.',
           'Both VH and JH are flanked by 12-bp spacer RSSs.',
-          'TdT blocks VH from binding to JH until somatic hypermutation occurs.',
-          'JH segments are located on a different chromosome from VH segments.'
+          'TdT blocks VH from binding to JH until hairpins open.',
+          'JH segments lack a heptamer and nonamer sequence.'
         ],
         answer: 0,
-        explanation: 'In the heavy chain, VH has a 23-bp RSS and JH also has a 23-bp RSS, whereas DH is flanked on both sides by 12-bp RSSs. The 12/23 rule enforces proper VDJ order (D-J then V-DJ).'
+        explanation: 'In the Ig heavy chain, VH has a 23-bp RSS and JH also has a 23-bp RSS, whereas DH is flanked on both sides by 12-bp RSSs. The 12/23 rule ensures D–J joining occurs before V–DJ joining.'
       },
       {
-        q: '2. Which enzyme adds 2–5 random N-nucleotides to single-stranded coding ends during V(D)J recombination to dramatically expand CDR3 diversity?',
+        q: '2. Which enzyme adds 2–5 random N-nucleotides to single-stranded coding ends during V(D)J recombination to expand CDR3 diversity?',
         options: [
           'RAG1/2',
           'Terminal deoxynucleotidyl transferase (TdT)',
           'RNA Polymerase',
-          'Reverse transcriptase'
+          'DNA Ligase'
         ],
         answer: 1,
-        explanation: 'RAG1/2 recognizes the 12/23 RSSs and cleaves the DNA, whereas TdT adds 2–5 random N-nucleotides per end at the coding junctions.'
+        explanation: 'RAG1/2 recognizes the 12/23 RSSs and cleaves DNA into hairpins, whereas TdT adds 2–5 random N-nucleotides per coding end after the hairpins open.'
       },
       {
-        q: '3. When a forward-oriented V segment recombines with a downstream J segment, what happens to the intervening germline DNA and the two RSSs?',
+        q: '3. When V and J segments recombine, what happens to the intervening germline DNA and the two RSSs between them?',
         options: [
           'They are translated into the constant (C) region.',
-          'They are looped out and excised from the chromosome as extrachromosomal circular DNA containing the signal joint.',
-          'They become CDR1 and CDR2.',
-          'They are converted into the leader peptide (L).'
+          'They are looped out and excised as extrachromosomal circular DNA containing the precise signal joint.',
+          'They fold into β-strands A and B of FR1.',
+          'They become palindromic P-nucleotides.'
         ],
         answer: 1,
-        explanation: 'Alignment of the 12-RSS and 23-RSS loops out the intervening DNA, which is excised as extrachromosomal circular DNA carrying the precise signal joint.'
+        explanation: 'Alignment of the 12-RSS and 23-RSS loops out the intervening DNA, which is excised as extrachromosomal circular DNA carrying the signal joint.'
       },
       {
         q: '4. In an αβ T-cell receptor (TCR), which CDR loops recognize the MHC molecule versus the loaded antigenic peptide?',
         options: [
-          'CDR3α and CDR3β recognize the MHC molecule; CDR1 and CDR2 recognize the peptide.',
-          'CDR1 and CDR2 recognize the MHC molecule; central CDR3α and CDR3β recognize the peptide loaded on the MHC.',
-          'Only the β chain contacts peptide-MHC; the α chain remains unbound.',
-          'TCRs bind free soluble antigen without MHC.'
+          'CDR3α and CDR3β recognize the MHC helices; CDR1 and CDR2 recognize the peptide.',
+          'CDR1 and CDR2 recognize the MHC helices; central CDR3α and CDR3β recognize the peptide loaded on the MHC.',
+          'Only CDR1β and CDR2β contact peptide–MHC; the α chain does not bind.',
+          'CDR1, CDR2, and CDR3 all bind soluble antigen without MHC.'
         ],
         answer: 1,
-        explanation: 'Like Ig genes, TCR CDR1 and CDR2 are V-encoded and less variable, allowing recognition of the MHC molecule. Central CDR3 loops recognize the peptide loaded in the MHC groove.'
+        explanation: 'TCR CDR1 and CDR2 are germline-encoded in the V segments and frame the outer MHC α-helices, while central CDR3α and CDR3β contact the peptide loaded in the MHC groove.'
       },
       {
-        q: '5. Which chains contain a Diversity (D) gene segment in addition to V and J segments?',
+        q: '5. Which receptor chains contain a Diversity (D) gene segment in addition to V and J segments?',
         options: [
           'Ig κ light chain and TCR α chain',
           'Ig Heavy (H) chain and TCR β chain',
@@ -1553,15 +1553,37 @@
         explanation: 'Ig Heavy (H) chain and TCR β chain undergo two joining events (D–J then V–DJ), whereas Ig κ, Ig λ, and TCR α undergo a single V–J joining event.'
       },
       {
-        q: '6. In mature activated B cells, what additional process further enhances immunoglobulin diversity after V(D)J rearrangement?',
+        q: '6. How are Constant (C) regions joined to the rearranged V(D)J exon?',
         options: [
-          'Somatic hypermutation',
-          'Thymic selection',
-          'Addition of new D gene segments to germline DNA',
-          'Deletion of the constant region'
+          'By RAG1/2 cleavage at a 12-bp RSS flanking the C segment',
+          'By RNA splicing of the primary transcript RNA after transcription',
+          'By TdT adding N-nucleotides between J and C',
+          'By disulfide bonding between J and C polypeptides'
         ],
-        answer: 0,
-        explanation: 'As noted on Slide 1, Ig diversity generated by somatic recombination during B-cell formation in the bone marrow is further enhanced by somatic hypermutation in mature activated B cells.'
+        answer: 1,
+        explanation: 'Constant (C) regions do not have RSSs; they are joined to the rearranged V(D)J exon later via RNA splicing of the primary transcript RNA.'
+      },
+      {
+        q: '7. Which two framework β-strands are linked by a conserved disulfide bond to stabilize the variable domain β-barrel fold?',
+        options: [
+          'Strands A and G',
+          'Strands B (in FR1) and F (in FR3)',
+          'Strands C and C\' (in FR2)',
+          'Strands D and E (in FR3)'
+        ],
+        answer: 1,
+        explanation: 'Framework regions FR1–FR4 form two antiparallel β-sheets stabilized by a conserved disulfide bond between strand B (FR1) and strand F (FR3).'
+      },
+      {
+        q: '8. How does a TdT⁻/⁻ knockout differ from a RAG1/2⁻/⁻ knockout?',
+        options: [
+          'TdT⁻/⁻ causes SCID with zero mature B or T cells, whereas RAG1/2⁻/⁻ has normal lymphocyte counts.',
+          'TdT⁻/⁻ still produces mature B and αβ T cells (repertoire ~10^6, lacking N-nucleotides in CDR3), whereas RAG1/2⁻/⁻ blocks all V(D)J recombination and eliminates mature B and T cells (SCID).',
+          'Both knockouts fail to form extrachromosomal signal-joint DNA circles.',
+          'TdT⁻/⁻ deletes CDR1 and CDR2, while RAG1/2⁻/⁻ only shortens CDR3.'
+        ],
+        answer: 1,
+        explanation: 'In TdT⁻/⁻ cells, RAG1/2 still joins V, D, and J segments and excises signal circles, so mature B and αβ T cells develop without N-nucleotides (~10^6 repertoire). Without RAG1/2, V(D)J rearrangement never starts, causing SCID.'
       }
     ];
 
