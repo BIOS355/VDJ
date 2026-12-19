@@ -224,6 +224,32 @@
   color: #334155;
   cursor: pointer;
 }
+/* === SELF-ASSESSMENT 3D FLASHCARDS === */
+.flashcard-scene {
+  perspective: 1200px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -622,23 +648,107 @@
     <!-- TAB 5: STUDENT CONCEPT CHECK                                        -->
     <!-- =================================================================== -->
    <section id="tab-panel-5" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <!-- Header + Mode Toggle -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Self-Assessment</h2>
-          <p class="text-sm text-slate-600 mt-1">Test your understanding of CDR folding, the 12/23 rule, repertoire calculations, and RAG1/2 vs. TdT knockouts.</p>
+          <p class="text-sm text-slate-600 mt-1">Switch between the Multiple-Choice Quiz and active-recall Flashcards covering all modules.</p>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm font-extrabold">
-            Score: <span id="quiz-score">0</span> / <span id="quiz-total">8</span>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Mode Toggle Pill -->
+          <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200" role="group" aria-label="Self-assessment mode">
+            <button id="sa-mode-quiz" onclick="setSelfAssessMode('quiz')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+              Multiple-Choice Quiz
+            </button>
+            <button id="sa-mode-flashcards" onclick="setSelfAssessMode('flashcards')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Flashcards
+            </button>
           </div>
-          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
-            Reset Quiz
-          </button>
+
+          <!-- Quiz Controls -->
+          <div id="sa-quiz-controls" class="flex items-center gap-2.5">
+            <div class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm font-extrabold">
+              Score: <span id="quiz-score">0</span> / <span id="quiz-total">8</span>
+            </div>
+            <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+              Reset Quiz
+            </button>
+          </div>
+
+          <!-- Flashcard Controls -->
+          <div id="sa-fc-controls" class="hidden flex items-center gap-2.5">
+            <div class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-sm font-extrabold">
+              Card <span id="fc-counter">1</span> / <span id="fc-total">12</span>
+            </div>
+            <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+              Shuffle Deck
+            </button>
+          </div>
         </div>
       </div>
 
+      <!-- View 1: Multiple-Choice Quiz -->
       <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- View 2: Interactive Flashcards -->
+      <div id="flashcards-view" class="hidden max-w-3xl mx-auto space-y-4">
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 8.33%;"></div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="flashcard-scene cursor-pointer select-none" onclick="flipFlashcard()" title="Click card to flip">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <!-- Front Face (Prompt) -->
+            <div class="flashcard-face bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-topic" class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  Topic
+                </span>
+                <span class="text-xs font-semibold text-slate-400">Click card to flip &orarr;</span>
+              </div>
+              <div id="fc-front-text" class="text-lg sm:text-xl font-bold text-slate-900 text-center leading-relaxed my-auto py-4">
+                Prompt
+              </div>
+              <div class="text-center text-xs font-semibold text-indigo-600">
+                Question / Concept
+              </div>
+            </div>
+
+            <!-- Back Face (Answer) -->
+            <div class="flashcard-face flashcard-back bg-slate-900 text-white rounded-2xl shadow-md border border-slate-800 p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-back-topic" class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  Answer
+                </span>
+                <span class="text-xs font-semibold text-slate-400">Click card to flip back &orarr;</span>
+              </div>
+              <div id="fc-back-text" class="text-base sm:text-lg text-slate-100 text-center leading-relaxed my-auto py-4">
+                Answer
+              </div>
+              <div class="text-center text-xs font-semibold text-emerald-400">
+                Key Takeaway
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+            &larr; Previous
+          </button>
+          <button onclick="flipFlashcard()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            Flip Card
+          </button>
+          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+            Next &rarr;
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1647,6 +1757,147 @@
       renderQuiz();
     }
 
+    const flashcardsData = [
+      {
+        topic: 'CDR Folding',
+        front: 'Where are CDR1 and CDR2 encoded in Ig and TCR genes, and how does their variability compare to CDR3?',
+        back: '<strong>CDR1 and CDR2</strong> are encoded directly within the germline <strong>V gene segment</strong>. They are <strong>less variable</strong> than CDR3 and fold alongside CDR3 at the tip of the variable domain.'
+      },
+      {
+        topic: 'CDR Folding',
+        front: 'How is CDR3 formed in Ig and TCR chains, and why does it have the highest variability?',
+        back: '<strong>CDR3</strong> is assembled across the rearranged <strong>V–J</strong> (light / TCR&alpha;) or <strong>V–D–J</strong> (heavy / TCR&beta;) junction by <strong>RAG1/2</strong> recombination plus random N-nucleotide additions by <strong>TdT</strong>.'
+      },
+      {
+        topic: 'CDR Folding',
+        front: 'What structure do Framework Regions (FR1–FR4) form, and which &beta;-strands are linked by a conserved disulfide bond?',
+        back: 'FR1–FR4 fold into two antiparallel <strong>&beta;-sheets</strong> (D–E–B–A and G–F–C–C&prime;–C&Prime;) forming a &beta;-barrel scaffold, stabilized by a conserved disulfide bond between <strong>strand B (FR1)</strong> and <strong>strand F (FR3)</strong>.'
+      },
+      {
+        topic: 'CDR Folding',
+        front: 'In an &alpha;&beta; TCR, which CDR loops recognize the MHC molecule versus the loaded antigenic peptide?',
+        back: 'Outer germline-encoded <strong>CDR1 and CDR2</strong> (&alpha; and &beta;) recognize the <strong>MHC &alpha;-helices</strong>, whereas central hypervariable <strong>CDR3&alpha; and CDR3&beta;</strong> contact the <strong>peptide</strong> loaded in the MHC groove.'
+      },
+      {
+        topic: '12/23 Rule',
+        front: 'What is the 12/23 Rule in V(D)J somatic recombination?',
+        back: 'A gene segment flanked by a <strong>12-bp spacer RSS</strong> can <em>only</em> be joined by <strong>RAG1/2</strong> to a segment flanked by a <strong>23-bp spacer RSS</strong> (preventing V–V, D–D, J–J, or direct V<sub>H</sub>–J<sub>H</sub> joins).'
+      },
+      {
+        topic: '12/23 Rule',
+        front: 'What are the three sequence elements of a Recombination Signal Sequence (RSS)?',
+        back: 'A conserved <strong>7-nt heptamer</strong> (<code>CACAGTG</code>), a non-conserved <strong>12-bp or 23-bp spacer</strong>, and a conserved <strong>9-nt nonamer</strong> (<code>ACAAAAACC</code>).'
+      },
+      {
+        topic: '12/23 Rule',
+        front: 'Which Ig and TCR chains contain a Diversity (D) gene segment, and which contain only V and J?',
+        back: '<strong>With D segments (2 joins):</strong> Ig Heavy (H) chain and TCR &beta; chain.<br/><strong>V and J only (1 join):</strong> Ig &kappa; light chain, Ig &lambda; light chain, and TCR &alpha; chain.'
+      },
+      {
+        topic: '12/23 Rule',
+        front: 'What does RAG1/2 do during recombination, and what happens to the intervening germline DNA?',
+        back: '<strong>RAG1/2</strong> synapses 12-RSS and 23-RSS, loops out intervening DNA, and cleaves coding borders into <strong>DNA hairpins</strong>. The excised loop forms <strong>extrachromosomal circular DNA</strong> carrying the precise <strong>signal joint</strong>.'
+      },
+      {
+        topic: '12/23 Rule',
+        front: 'How do P-nucleotides differ from N-nucleotides at coding junctions?',
+        back: '<strong>P-nucleotides:</strong> Short palindromic nucleotides formed when DNA hairpins open.<br/><strong>N-nucleotides:</strong> <strong>2–5 random nucleotides</strong> per coding end added by <strong>TdT</strong>.'
+      },
+      {
+        topic: '12/23 Rule',
+        front: 'Why do Constant (C) regions lack RSSs, and how are they joined to the rearranged V(D)J exon?',
+        back: 'Constant (C) regions do not undergo DNA recombination; they are joined to the rearranged V(D)J exon after transcription via <strong>RNA splicing</strong> of the primary transcript RNA.'
+      },
+      {
+        topic: 'Repertoire Calculation',
+        front: 'Why does simply adding germline segments (~140) fail to explain the 10<sup>11</sup> repertoire, and how is 10<sup>11</sup> reached?',
+        back: 'Simply adding segments yields only ~140 chains. <strong>Combinatorial V&times;D&times;J rearrangement &amp; chain pairing</strong> multiplies diversity to <strong>~10<sup>6</sup></strong>, and <strong>TdT N-nucleotide addition</strong> expands it to <strong>&ge; 10<sup>11</sup></strong>.'
+      },
+      {
+        topic: 'Knockout Simulator',
+        front: 'Compare the outcomes of a RAG1/2<sup>&minus;/&minus;</sup> knockout versus a TdT<sup>&minus;/&minus;</sup> knockout.',
+        back: '<strong>RAG1/2<sup>&minus;/&minus;</sup>:</strong> Blocks V(D)J recombination completely; zero mature B or &alpha;&beta; T cells (<strong>SCID</strong>; repertoire = 0).<br/><strong>TdT<sup>&minus;/&minus;</sup>:</strong> V(D)J joining &amp; signal circles stay intact; mature B and &alpha;&beta; T cells develop (not SCID), but CDR3 lacks N-nucleotides (repertoire shrinks from ~10<sup>11</sup> to <strong>~10<sup>6</sup></strong>).'
+      }
+    ];
+
+    let activeDeck = [...flashcardsData];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function setSelfAssessMode(mode) {
+      const quizBtn = document.getElementById('sa-mode-quiz');
+      const fcBtn = document.getElementById('sa-mode-flashcards');
+      const quizControls = document.getElementById('sa-quiz-controls');
+      const fcControls = document.getElementById('sa-fc-controls');
+      const quizContainer = document.getElementById('quiz-container');
+      const fcView = document.getElementById('flashcards-view');
+
+      if (mode === 'quiz') {
+        quizBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        quizBtn.classList.remove('text-slate-600');
+        fcBtn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        fcBtn.classList.add('text-slate-600');
+
+        quizControls.classList.remove('hidden');
+        fcControls.classList.add('hidden');
+        quizContainer.classList.remove('hidden');
+        fcView.classList.add('hidden');
+      } else {
+        fcBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        fcBtn.classList.remove('text-slate-600');
+        quizBtn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        quizBtn.classList.add('text-slate-600');
+
+        fcControls.classList.remove('hidden');
+        quizControls.classList.add('hidden');
+        fcView.classList.remove('hidden');
+        quizContainer.classList.add('hidden');
+        renderFlashcard();
+      }
+    }
+
+    function renderFlashcard() {
+      const card = activeDeck[fcIndex];
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('is-flipped', fcFlipped);
+
+      document.getElementById('fc-counter').textContent = fcIndex + 1;
+      document.getElementById('fc-total').textContent = activeDeck.length;
+      document.getElementById('fc-front-topic').textContent = card.topic;
+      document.getElementById('fc-back-topic').textContent = `${card.topic} — Answer`;
+      document.getElementById('fc-front-text').innerHTML = card.front;
+      document.getElementById('fc-back-text').innerHTML = card.back;
+      document.getElementById('fc-progress-bar').style.width = `${((fcIndex + 1) / activeDeck.length) * 100}%`;
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function nextFlashcard() {
+      fcFlipped = false;
+      fcIndex = (fcIndex + 1) % activeDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcFlipped = false;
+      fcIndex = (fcIndex - 1 + activeDeck.length) % activeDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = activeDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeDeck[i], activeDeck[j]] = [activeDeck[j], activeDeck[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('Flashcard deck shuffled!');
+    }
+
     // -------------------------------------------------------------------------
     // INITIALIZATION ON LOAD
     // -------------------------------------------------------------------------
@@ -1904,6 +2155,7 @@
       renderMathSliders();
       recalculateRepertoire();
       renderQuiz();
+      renderFlashcard();
       selectKoGenotype('WT');
       renderKoPredictions();
     });
